@@ -42,13 +42,13 @@ is the time-independent \schr equation for the radial solution.
 
 Of particular importance is the behaviour of such solutions under parity $\vec{x} \mapsto -\vec{x}$. This is equivalent to (in spherical polar coordinates):
 \begin{align*}
-    r &\mapsto r & \theta &\mapsto -\theta & \phi &\mapsto \phi + \pi
+    r &\mapsto r & \theta &\mapsto \pi -\theta & \phi &\mapsto \phi + \pi
 \end{align*}
 This tells us that the change comes only from the spherical harmonics:
 \begin{equation*}
     Y_{lm}(\pi - \theta, \phi + \pi) = (-1)^l Y_{lm}(\theta, \phi)
 \end{equation*}
-hence $\psi_{lm} (-\vec x) = (-1)^l \psi(\vec x)$.
+hence $\psi_{lm} (-\vec x) = (-1)^l \psi_{lm}(\vec x)$.
 \begin{example}
     Consider a system of two particles interacting through a potential which depends only on their relative separation. Here subscripts $1, 2$ will represent the different particles.
     \begin{equation*}
@@ -70,7 +70,7 @@ hence $\psi_{lm} (-\vec x) = (-1)^l \psi(\vec x)$.
     \begin{equation*}
         \Psi(\vec{X}, \vec{x}) = e^{i \vec{k} \cdot \vec{X}} \psi_{lm}(\vec{x})
     \end{equation*}
-    and note that under $\vec{x} \mapsto -\vec{x}$ (particle exchange), $\Psi \mapsto (-1)^l\psi$.
+    and note that under $\vec{x} \mapsto -\vec{x}$ (particle exchange), $\Psi \mapsto (-1)^l\Psi$.
 \end{example}
 \section{General Analysis of Angular Momentum Eigenstates}
 Consider an operator:
@@ -106,7 +106,7 @@ and also note that $J_+ J_- = \vec J^2 - J_3^2 + \hbar J_3$, $J_- J_+ = \vec J^2
 
 Now, given any state $\ket{j~m}$, we notice that:
 \begin{itemize}
-    \item $J_{\pm} \ket{j~m}$ is an eigenstate of $\vec{J}^2$ with eigenvalue $j$ (unchanged),
+    \item $J_{\pm} \ket{j~m}$ is an eigenstate of $\vec{J}^2$ with eigenvalue $\hbar^2 j (j + 1)$ (unchanged),
     \item $J_{\pm} \ket{j~m}$ is an eigenstate of $J_3$ with eigenvalue $m \pm 1$,
 \end{itemize}
 as long as the new states are non-zero. To check this:
@@ -142,7 +142,7 @@ which yields ranges of values for $m$:
 \end{equation*}
 In addition, consider starting from some normalised state $\ket{j~m}$, If the states $J^n_+ \ket{j~m}$ are non-vanishing, then they have $J_3$ eigenvalues $\hbar(m + n)$,and these are subject to the bound $j \geq m + n$.
 
-Similarly to the oscillator, to avoid a contradiction we must have an integer $k$ such that $j = m + k$ and $J^n_+ \ket{j~m} = 0$ for all $n > k$, otherwise we could apply $J_+$ once more and violate the bound. This must also apply to $J_-$: if $J_-^n \ket{j~m}$ are non-vanishing then they have $J_3$ eigenvalues $\hbar(m-n)$ and $m-n \geq -j$ and there is an integer $k'$ for which $J_-^n \ket{j~m} = 0$ for $k' > n$.
+Similarly to the oscillator, to avoid a contradiction we must have an integer $k$ such that $j = m + k$ and $J^n_+ \ket{j~m} = 0$ for all $n > k$, otherwise we could apply $J_+$ once more and violate the bound. This must also apply to $J_-$: if $J_-^n \ket{j~m}$ are non-vanishing then they have $J_3$ eigenvalues $\hbar(m-n)$ and $m-n \geq -j$ and there is an integer $k'$ for which $J_-^n \ket{j~m} = 0$ for $n > k'$.
 
 These tell us:
 \begin{equation*}
@@ -313,17 +313,18 @@ Other important consequences of spin:
     \item Stern-Gerlach experiment -- already mentioned -- form of interaction requires inhomogeneous $\vec B$ field to produce beams of particles separated in space.
     \item Fine structure of atoms -- for the electron the $\vec L$ and $\vec S$ operators each behave themselves like a dipole, giving a term proportional to $\vec{L} \cdot \vec{S}$. The effect is of the same order as the first relativistic correction to the electron kinetic energy,
         \begin{equation*}
-            \frac38 \frac{p^4}{m^3}c^2.
+            -\frac18 \frac{p^4}{m^3c^2}.
         \end{equation*}
         Together they produce small splittings of the energy levels.
-    \item In the atom, the are tiny interactions, even when $\vec B = \vec0$ and $\vec L = \vec 0$, between the proton spin $\vec{I}$ and the spin of the electron $\vec{E}$. This gives a small interaction term of the form $\vec{I} \cdot \vec{S}$. Its effect is very small, but it does split the energy levels of the hydrogen atom into two narrowly-spaced levels. The radiation emitted from a transition between them has a wavelength of $21~cm$, and can be observed from interstellar hydrogen and used to study, for example, the structure of the Milky Way.
+    \item In the atom, there are tiny interactions, even when $\vec B = \vec0$ and $\vec L = \vec 0$, between the proton spin $\vec{I}$ and the spin of the electron $\vec{E}$. This gives a small interaction term of the form $\vec{I} \cdot \vec{S}$. Its effect is very small, but it does split the energy levels of the hydrogen atom into two narrowly-spaced levels. The radiation emitted from a transition between them has a wavelength of $21~cm$, and can be observed from interstellar hydrogen and used to study, for example, the structure of the Milky Way.
 \end{itemize}
-\section{Addition of Angular momentum}
+\section{Addition of Angular Momentum}
 Choose units in which $\hbar = 1$ and recall the standard relation for a set of angular momentum states:
 \begin{align*}
     \vec J^2 \ket{j~m} &= j(j+1)\ket{j~m} \\
     J_3 \ket{j~m} &= m \ket{j~m} \\
-    J_\pm \ket{j~m} &= \sqrt{(j\mp m)(j \pm m + 1)} \ket{j~m\pm 1}.
+    J_+ \ket{j~m} &= \sqrt{(j - m)(j + m + 1)} \ket{j~m + 1} \\
+    J_- \ket{j~m} &= \sqrt{(j + m)(j - m + 1)} \ket{j~m - 1}.
 \end{align*}
 Consider two independent systems with angular momentum operators $\vec J^{(1)}$ and $\vec J^{(2)}$ acting on spaces of states $V^{(1)}$ and $V^{(2)}$, each with standard basis $\{\ket{j_i~m_i}\}$ consisting of joint eigenstates of $(J^{(i)})^2$ and $J_3^{(i)}$ for $i = 1, 2$.
 
@@ -333,7 +334,16 @@ Construct a space of states for the combined system as $V = V^{(1)} \otimes V^{(
 \end{equation*}
 if $j_1$ and $j_2$ are fixed.
 
-The sum of angular momentum operator is $\vec J = J^{(1)} \otimes 1 + 1 \otimes \vec J^{(2)}$, often written as $\vec J = J^{(1)} + \vec J^{(2)}$. Recall that $j_i \geq m_i \geq -j_i$ for each subsystem in integer steps so we have $(2j_1 + 1)(2j_2 + 1)$ basis states in total for $V$. We want to find a new basis for $V$ consisting of joint eigenstates $\ket{J~M}$ of $\vec J^2$ and $J_3$.
+The sum of angular momentum operator is $\vec J = (\vec J^{(1)} \otimes 1) + (1 \otimes \vec J^{(2)})$, often written as $\vec J = \vec J^{(1)} + \vec J^{(2)}$. Recall that $j_i \geq m_i \geq -j_i$ for each subsystem in integer steps so we have $(2j_1 + 1)(2j_2 + 1)$ basis states in total for $V$. We want to find a new basis for $V$ consisting of joint eigenstates $\ket{J~M}$ of $\vec J^2$ and $J_3$.
+
+\par\medskip\noindent\underline{\textbf{Notation:}}
+\begin{leftbartext}
+    \begin{itemize}
+        \item $\ket{j~m}$ (space) is a state with total angular momentum $j$ and $J_3$ eigenvalue $m$. For the combined system we write this as $\ket{J~M}$.
+        \item $\ket{m_1;m_2}$ (semicolon) is the product state $\ket{j_1~m_1} \otimes \ket{j_2~m_2}$. Both labels are $J_3$ eigenvalues; $j_1$ and $j_2$ are fixed and so are not written.
+    \end{itemize}
+    Note that $j_1$ and $j_2$ can appear as values of $m_1$ and $m_2$: $\ket{j_1;j_2}$ is the state with $m_1 = j_1$ and $m_2 = j_2$. Also, $\ket{1~0}$ (combined, $J = 1$ and $M = 0$) is not the same as $\ket{1;0}$ (product, $m_1 = 1$ and $m_2 = 0$).
+\end{leftbartext}
 
 Since $J_3 = J_3^{(1)} + J_3^{(2)}$, we simply have:
 \begin{equation*}
@@ -347,49 +357,49 @@ so we expect to find basis states with $J = j_1 + j_2$, but this would not give 
 \begin{equation*}
     \ket{J~M} = \sum_{m_1 + m_2 = M} C^J_{m_1 m_2} \ket{m_1;m_2}
 \end{equation*}
-For this to work we need to know which values of $J$ are allowed, and what the value of the \underline{Clebsch-Gordon coefficients},
+For this to work we need to know which values of $J$ are allowed, and what the value of the \underline{Clebsch-Gordan coefficients},
 \begin{equation*}
-    C^J_{m_1m_2} \inn{m_1;m_2}{J~M},
+    C^J_{m_1m_2} = \inn{m_1;m_2}{J~M},
 \end{equation*}
 are. To begin, note that we can seek the top states for $\vec J$ which will satisfy $J_+ \ket{J~M} = 0 \iff J = M$. Then we can apply $J_-$ to get the rest of the states. Starting from the largest possible value for $M$, $\ket{j_1~j_1} \otimes \ket{j_2~j_2}$ must be the unique $\ket{J~M}$ with $M = j_1 + j_2$. Applying $J_-$:
 \begin{equation*}
-    \sqrt{2(j_1 + j_2)} \ket{j_1 + j_2~~k_1 + j_2 - 1} = \sqrt{2j_1} \ket{j_1 = 1}\ket{j_2} \sqrt{2j_2} \ket{j_1}\ket{j_2 - 1} %TODO: I have got confused by the different states here
+    \sqrt{2(j_1 + j_2)} \ket{j_1 + j_2~~j_1 + j_2 - 1} = \sqrt{2j_1} \ket{j_1 - 1;j_2} + \sqrt{2j_2} \ket{j_1;j_2 - 1}
 \end{equation*}
-using the standard formulas for $V$ (on the left) and $V^{(1)}$ and $V^{(2)}$ (on the right). Hence,
+where we apply $J_-$ on the left, and generate two terms on the right by applying $(J^{(1)}_- \otimes 1) + (1 \otimes J_-^{(2)})$. Rearranging,
 \begin{equation*}
-    \ket{j_1 + j_2~~j_1 + j_2 - 1} = \sqrt{\frac{j_1}{j_1 + j_2}} \ket{j_1 - 1}\ket{j_2} + \sqrt{\frac{j_2}{j_1 + j_2}} \ket{j_1} \ket{j_2 - 1}.
+    \ket{j_1 + j_2~~j_1 + j_2 - 1} = \sqrt{\frac{j_1}{j_1 + j_2}} \ket{j_1 - 1;j_2} + \sqrt{\frac{j_2}{j_1 + j_2}} \ket{j_1;j_2 - 1}.
 \end{equation*}
 Repeated application of $J_-$ will generate states of the form $\ket{j_1 + j_2~~M}$ for $j_1 + j_2 \geq M \geq -(j_1 + j_2)$.
 
-We have not found all the eigenstates of combined angular momentum. To continue, we look at the level with $M = j_1 + j_2 - 1$ -- there are two linearly independent states $\ket{j_1 - 1}\ket{j_2}$, $\ket{j_1}{j_2 - 1}$. Take the combination orthogonal to the one we found above, given by:
+We have not found all the eigenstates of combined angular momentum. To continue, we look at the level with $M = j_1 + j_2 - 1$ -- there are two linearly independent states $\ket{j_1 - 1;j_2}$, $\ket{j_1;j_2 - 1}$. Take the combination orthogonal to the one we found above, given by:
 \begin{equation*}
-    \ket{j_1 + j_2 - 1~~j_1 + j_2 - 1} = \sqrt{\frac{j_1}{j_1 + j_2}} \ket{j_1}\ket{j_2 - 1} - \sqrt{\frac{j_2}{j_1 + j_2}} \ket{j_1 - 1}\ket{j_2}
+    \ket{j_1 + j_2 - 1~~j_1 + j_2 - 1} = \sqrt{\frac{j_1}{j_1 + j_2}} \ket{j_1;j_2 - 1} - \sqrt{\frac{j_2}{j_1 + j_2}} \ket{j_1 - 1;j_2}
 \end{equation*}
 This must be a new top state, and we can check that $J_+$ acts on it to give zero. We can proceed as before applying $J_-$ to get another set of states.
 \begin{example}[Addition of angular momentum for two spin-$\frac12$ particles]
-    Set $j_1 = j_2 = \frac12$. There are four states of the form $\ket{m_1}\ket{m_2}$.
+    Set $j_1 = j_2 = \frac12$. There are four states of the form $\ket{m_1;m_2}$.
 
     In the summed angular momentum basis, we find:
     \begin{equation*}
-        \ket{1~1} = \ket{\frac12} \ket{\frac12}
+        \ket{1~1} = \ket{\frac12;\frac12}
     \end{equation*}
     applying $J_-$:
     \begin{align*}
-        \sqrt{2} \ket{1~0} &= \ket{-\frac12} \ket{\frac12} + \ket{\frac12} \ket{-\frac12} \\
-        \implies \ket{1~0} &= \frac1{\sqrt{2}} \left(\ket{-\frac12} \ket{\frac12} + \ket{\frac12} \ket{-\frac12}\right)
+        \sqrt{2} \ket{1~0} &= \ket{-\frac12;\frac12} + \ket{\frac12;-\frac12} \\
+        \implies \ket{1~0} &= \frac1{\sqrt{2}} \left(\ket{-\frac12;\frac12} + \ket{\frac12;-\frac12}\right)
     \end{align*}
     Applying $J_-$ again:
     \begin{align*}
-        \sqrt{2} \ket{1~~-1} &= \frac1{\sqrt{2}} \left(\ket{-\frac12}\ket{-\frac12} + \ket{-\frac12} \ket{-\frac12}\right) \\
-        \implies \ket{1~~-1} &= \ket{-\frac12} \ket{-\frac12}
+        \sqrt{2} \ket{1~~-1} &= \frac1{\sqrt{2}} \left(\ket{-\frac12;-\frac12} + \ket{-\frac12;-\frac12}\right) \\
+        \implies \ket{1~~-1} &= \ket{-\frac12;-\frac12}
     \end{align*}
 
     To find the rest of the states, we need to find another linearly independent state at the level $M = 0$.
     \begin{equation*}
-        \ket{0~0} = \frac1{\sqrt{2}} \left(\ket{\frac12} \ket{-\frac12} - \ket{-\frac12} \ket{\frac12}\right)
+        \ket{0~0} = \frac1{\sqrt{2}} \left(\ket{\frac12;-\frac12} - \ket{-\frac12;\frac12}\right)
     \end{equation*}
 
-    We found the top state as a symmetric state, then applying $J_-$ gave two more symmetric states. All of these had total spin $1$. Then we found the unique antisymmetric state which had total spin $0$. This is directly comparable with our earlier discussion of spin, where we found linear combinations of $\upst$ and $\dnst$ (corresponding to $\ket{1/2}$ and $\ket{-1/2}$ here). This process is represented in figure~\ref{figAddJSpinHalf}
+    We found the top state as a symmetric state, then applying $J_-$ gave two more symmetric states. All of these had total spin $1$. Then we found the unique antisymmetric state which had total spin $0$. This is directly comparable with our earlier discussion of spin, where we found linear combinations of $\upst$ and $\dnst$ (corresponding to $\ket{\frac12~\frac12}$ and $\ket{\frac12~-\frac12}$ here). This process is represented in figure~\ref{figAddJSpinHalf}
 \end{example}
 \begin{figure}
     \centering
@@ -422,21 +432,21 @@ This must be a new top state, and we can check that $J_+$ acts on it to give zer
 \begin{example}[Addition of angular momentum for a spin-$1/2$ and spin-$1$ particle]
     Set $j_1 = 1$, $j_2 = \frac12$. The top state is:
     \begin{equation*}
-        \ket{\frac32~\frac32} = \ket1 \ket{\frac12}
+        \ket{\frac32~\frac32} = \ket{1;\frac12}
     \end{equation*}
-    The other states with $J = \frac32$ is:
+    The other states with $J = \frac32$ are:
     \begin{align*}
-        \ket{\frac32~\frac12} &= \sqrt{\frac23} \ket0 \ket{\frac12} + \frac1{\sqrt{3}} \ket1 \ket{-\frac12} \\
-        \ket{\frac32~~-\frac12} &= \sqrt{\frac23}\ket0\ket{-\frac12} + \frac1{\sqrt{3}} \ket{-1} \ket{\frac12} \\
-        \ket{\frac32~~-\frac32} &= \ket{-1}\ket{-\frac12}
+        \ket{\frac32~\frac12} &= \sqrt{\frac23} \ket{0;\frac12} + \frac1{\sqrt{3}} \ket{1;-\frac12} \\
+        \ket{\frac32~~-\frac12} &= \sqrt{\frac23}\ket{0;-\frac12} + \frac1{\sqrt{3}} \ket{-1;\frac12} \\
+        \ket{\frac32~~-\frac32} &= \ket{-1;-\frac12}
     \end{align*}
     Then finding a state orthogonal to $\ket{\frac32~\frac12}$ gives the new top state:
     \begin{equation*}
-        \ket{\frac12~\frac12} = \sqrt{\frac23}\ket1 \ket{-\frac12} - \frac1{\sqrt{3}} \ket0 \ket{\frac12}
+        \ket{\frac12~\frac12} = \sqrt{\frac23}\ket{1;-\frac12} - \frac1{\sqrt{3}} \ket{0;\frac12}
     \end{equation*}
     which yields the final missing state:
     \begin{equation*}
-        \ket{\frac12~-\frac12} = \frac1{\sqrt{3}} \ket 0 \ket{-\frac12} - \sqrt{\frac23} \ket{-1} \ket{\frac12}
+        \ket{\frac12~-\frac12} = \frac1{\sqrt{3}} \ket{0;-\frac12} - \sqrt{\frac23} \ket{-1;\frac12}
     \end{equation*}
 
     This process is represented in figure~\ref{figAddJSpinOne}
@@ -462,11 +472,12 @@ This must be a new top state, and we can check that $J_+$ acts on it to give zer
         \node[circle, draw, fill, inner sep=2.5pt] (c) at (0, -5.5) {};
         \node[circle, draw, inner sep=2.5pt] (d) at (3, -3.5) {};
         \node[circle, draw, fill, inner sep=2.5pt] (e) at (3, -5.5) {};
+        \node[circle, draw, fill, inner sep=2.5pt] (f) at (0, -7.5) {};
 
         % Arrows
         \draw[-{Stealth}] (a) -- node[left] {$J_-$} (b);
         \draw[-{Stealth}] (b) -- node[left] {$J_-$} (c);
-        \draw[-{Stealth}] (c) -- node[left] {$J_-$} (0, -7.5);
+        \draw[-{Stealth}] (c) -- node[left] {$J_-$} (f);
         \draw[-{Stealth}] (b) -- node[above] {$\perp$} (d);
         \draw[-{Stealth}] (d) -- node[left] {$J_-$} (e);
     \end{tikzpicture}
@@ -476,7 +487,7 @@ This must be a new top state, and we can check that $J_+$ acts on it to give zer
 
 \begin{figure}
     \centering
-    \begin{tikzpicture}[scale=0.7]
+    \begin{tikzpicture}[xscale=0.65, yscale=0.55]
         % Column labels
         \node at (0, 0) {$j_1 + j_2$};
         \node at (3, 0) {$j_1 + j_2 - 1$};
@@ -486,57 +497,74 @@ This must be a new top state, and we can check that $J_+$ acts on it to give zer
         \node[anchor=east] at (-2, -1.5) {$j_1 + j_2$};
         \node[anchor=east] at (-2, -3.5) {$j_1 + j_2 - 1$};
         \node[anchor=east] at (-2, -5.5) {$j_1 + j_2 - 2$};
-        \node[anchor=east] at (-2, -9.5) {$\vdots$};
-        \node[anchor=east] at (-2, -11.5) {$-(j_1 + j_2) + 1$};
-        \node[anchor=east] at (-2, -13.5) {$-(j_1 + j_2)$};
+        \node[anchor=east] at (-2, -7.5) {$\vdots$};
+        \node[anchor=east] at (-2, -9.5) {$|j_1 - j_2|$};
+        \node[anchor=east] at (-2, -11.5) {$\vdots$};
+        \node[anchor=east] at (-2, -13.5) {$-|j_1 - j_2|$};
+        \node[anchor=east] at (-2, -15.5) {$\vdots$};
+        \node[anchor=east] at (-2, -17.5) {$-(j_1 + j_2) + 1$};
+        \node[anchor=east] at (-2, -19.5) {$-(j_1 + j_2)$};
         % Corner cell with diagonal
-        \node at (-3.75, 0.2) {$J$};
-        \node at (-4.1, -0.3) {$M$};
-        \draw (-4.3, 0.3) -- (-3.5, -0.5);
+        \node at (-3.75, 0.3) {$J$};
+        \node at (-4.3, -0.5) {$M$};
+        \draw (-4.5, 0.5) -- (-3.5, -0.7);
 
         % Nodes
         \node[circle, draw, inner sep=2.5pt] (a1) at (0, -1.5) {};
         \node[circle, draw, fill, inner sep=2.5pt] (a2) at (0, -3.5) {};
         \node[circle, draw, fill, inner sep=2.5pt] (a3) at (0, -5.5) {};
-        \node[circle, draw, fill, inner sep=2.5pt] (a4) at (0, -7.5) {};
+        \node[circle, draw, fill, inner sep=2.5pt] at (0, -9.5) {};
+        \node[circle, draw, fill, inner sep=2.5pt] at (0, -13.5) {};
+        \node[circle, draw, fill, inner sep=2.5pt] (a5) at (0, -17.5) {};
+        \node[circle, draw, fill, inner sep=2.5pt] (a6) at (0, -19.5) {};
         \node[circle, draw, inner sep=2.5pt] (b2) at (3, -3.5) {};
         \node[circle, draw, fill, inner sep=2.5pt] (b3) at (3, -5.5) {};
-        \node[circle, draw, fill, inner sep=2.5pt] (b4) at (3, -7.5) {};
+        \node[circle, draw, fill, inner sep=2.5pt] at (3, -9.5) {};
+        \node[circle, draw, fill, inner sep=2.5pt] at (3, -13.5) {};
+        \node[circle, draw, fill, inner sep=2.5pt] at (3, -17.5) {};
         \node[circle, draw, inner sep=2.5pt] (c3) at (6, -5.5) {};
-        \node[circle, draw, fill, inner sep=2.5pt] (c4) at (6, -7.5) {};
-        \node[circle, draw, fill, inner sep=2.5pt] (a5) at (0, -11.5) {};
-        \node[circle, draw, fill, inner sep=2.5pt] (a6) at (0, -13.5) {};
-        \node[circle, draw, fill, inner sep=2.5pt] at (3, -11.5) {};
         \node[circle, draw, inner sep=2.5pt] at (9, -9.5) {};
-        \node[circle, draw, fill, inner sep=2.5pt] at (9, -11.5) {};
+        \node[circle, draw, fill, inner sep=2.5pt] at (9, -13.5) {};
+
+        % Continuation
+        \node (av) at (0, -7.5) {$\vdots$};
+        \node (bv) at (3, -7.5) {$\vdots$};
+        \node (cv) at (6, -7.5) {$\vdots$};
+        \node at (0, -11.5) {$\vdots$};
+        \node at (3, -11.5) {$\vdots$};
+        \node at (9, -11.5) {$\vdots$};
+        \node at (0, -15.5) {$\vdots$};
+        \node at (3, -15.5) {$\vdots$};
+        \node at (7.5, -5.5) {$\cdots$};
+        \node at (6, -9.5) {$\cdots$};
+        \node at (6, -13.5) {$\cdots$};
 
         % Arrows
         \draw[-{Stealth}] (a1) -- node[left] {$J_-$} (a2);
         \draw[-{Stealth}] (a2) -- node[left] {$J_-$} (a3);
-        \draw[-{Stealth}] (a3) -- (a4);
         \draw[-{Stealth}] (b2) -- node[left] {$J_-$} (b3);
-        \draw[-{Stealth}] (b3) -- (b4);
-        \draw[-{Stealth}] (c3) -- (c4);
+        % Short lines leaving the circle above each \vdots
+        \foreach \x/\y in {0/-5.5, 3/-5.5, 6/-5.5, 0/-9.5, 3/-9.5, 9/-9.5, 0/-13.5, 3/-13.5}
+            \draw (\x, \y - 0.23) -- (\x, \y - 1.15);
+        % Short arrows entering the circle below each \vdots
+        \foreach \x/\y in {0/-9.5, 3/-9.5, 0/-13.5, 3/-13.5, 9/-13.5, 0/-17.5, 3/-17.5}
+            \draw[-{Stealth}] (\x, \y + 1.15) -- (\x, \y + 0.23);
+        % Short arrow entering the last top state from the left
+        \draw[-{Stealth}] (8, -9.5) -- (8.8, -9.5);
         \draw[-{Stealth}] (a5) -- (a6);
         \draw[-{Stealth}] (a2) -- node[above] {$\perp$} (b2);
         \draw[-{Stealth}] (b3) -- node[above] {$\perp$} (c3);
-
-        % Continuation
-        \node at (7.5, -7.5) {$\cdots$};
-        \node at (0, -9.5) {$\vdots$};
-        \node at (3, -9.5) {$\vdots$};
-        \node at (6, -9.5) {$\cdots$};
-        \node at (9, -10.5) {$\vdots$};
     \end{tikzpicture}
     \caption{Diagram of addition of angular momentum in general}
     \label{figAddJGeneral}
 \end{figure}
 
-In general, for arbitrary $j_1$ and $j_2$, we have the picture as in figure~\ref{figAddJGeneral}. Here open circles represent top states and filled circles represent other states. When moving horizontally, $\perp$ represents finding the unique state orthogonal to all other states in the row (all others with same $M$ value).
+In general, for arbitrary $j_1$ and $j_2$, we have the picture as in figure~\ref{figAddJGeneral}. Here open circles represent top states and filled circles represent other states. When moving horizontally, $\perp$ represents finding the unique state (up to phase) orthogonal to all other states in the row (all others with same $M$ value).
 
 The whole process stops when $J = \abs{j_1 - j_2}$ because:
 \begin{align*}
     \sum_{J = \abs{j_1 - j_2}}^{j_1 + j_2} (2J + 1) &= \sum_{J = \abs{j_1 - j_2}}^{j_1 + j_2} \left[(J+1)^2 - J^2\right] \\
-    &= (j_1 + j_2 + 1)^2 - (j_1 - j_2)^2
+    &= (j_1 + j_2 + 1)^2 - (j_1 - j_2)^2 \\
+    &= (2j_1+1)(2j_2+1) = \operatorname{dim}(V)
 \end{align*}
 \end{document}
