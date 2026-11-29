@@ -8,7 +8,7 @@ Chaos generally involves:
     \item even the smallest subsets mix (there are no isolated orbits).
 \end{itemize}
 It is impossible to make long-time predictions for chaotic systems, because any small error in the initial measurement will be propagated into a much larger error in the eventual solution.
-
+\subsection{D-Chaos}
 \begin{definition}{Sensitive dependence on initial conditions}
     Consider a continuous map $F : I \mapsto I$ of a bounded interval $I \subset R$ onto itself. Let $\Lambda$ be a set invariant under $F$. $F$ has \underline{sensitive dependence on}\\\underline{initial conditions} (SDIC) on $\Lambda$ if, for any $\epsilon > 0$ and any $x \in \Lambda$, there exists $y \in \Lambda, \delta > 0$ and $n \in \N$ such that $\abs{x - y} < \epsilon$ and $\abs{F^n(x) - F^n(y)} > \delta$.
 \end{definition} %TODO: check -- I wonder if we can choose any $\delta$ and then it is $n(\delta)$.
@@ -49,4 +49,140 @@ It is impossible to make long-time predictions for chaotic systems, because any 
         \item periodic points are dense in $\Lambda$.
     \end{enumerate}
 \end{definition}
+\subsection{G-Chaos}
+\begin{definition}{Horseshoe}
+    $F : I \mapsto I$ has a \underline{horseshoe} if there exists an open interval $J \subseteq I$ and disjoint open subsets $K_0, K_1 \subset J$ such that $F(K_i) = J$ for $i = 0$ and $1$.
+\end{definition}
+\begin{definition}{G-Chaos}
+    A map $x_{n+1} = F(x_n)$ is \underline{G-chaotic} if $F^n$ has a horseshoe for some $n \geq 1$.
+\end{definition}
+% TODO: diagram?
+\section{Sawtooth Map}
+Recall the sawtooth map,
+\begin{equation*}
+    x_{n+1} = 2 x_n \mod 1
+\end{equation*}
+which is also shown in figure~\ref{figSawtooth}.
+
+\begin{figure}
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+                axis equal image, axis lines=left,
+                xmin=0, xmax=1.1, ymin=0, ymax=1.1,
+                xtick={0,0.5,1}, ytick={0,0.5,1},
+                xlabel={$x_n$}, ylabel={$x_{n+1}$},
+                width=9cm, clip=false,
+                legend pos=outer north east, legend cell align=left,
+            ]
+            % Two branches of x_{n+1} = 2 x_n mod 1
+            \addplot[thick, domain=0:0.5, samples=2] {2*x};
+            \addlegendentry{$x_{n+1} = 2x_n \bmod 1$}
+            \addplot[thick, domain=0.5:1, samples=2, forget plot] {2*x-1};
+
+            % Identity line
+            \addplot[dashed, domain=0:1, samples=2] {x};
+            \addlegendentry{$x_{n+1} = x_n$}
+
+            % Endpoints: filled if included, open if not
+            \addplot[only marks, mark=*, forget plot] coordinates {(0,0) (0.5,0)};
+            \addplot[only marks, mark=*, mark options={fill=white}, forget plot] coordinates {(0.5,1) (1,1)};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Plot of Sawtooth Map}
+    \label{figSawtooth}
+\end{figure}
+
+Note also that we can understand the sawtooth map as a binary shift, writing $x_n$ as an expansion after the binary point gives $x_{n+1}$ as a shift left (and setting the first number to zero).
+\begin{proposition}
+    The sawtooth map is D- and G-chaotic.
+    \label{propSawtoothChaos}
+\end{proposition}
+\begin{proof}
+    \begin{subproof}{The sawtooth map is G-chaotic}
+        Set $J = (0, 1)$, $K_0 = \left(0, \frac12\right)$ and $K_1 = \left(\frac12, 1\right)$ which immediately gives a horseshoe.
+    \end{subproof}
+    \begin{subproof}{The sawtooth map is D-chaotic}
+        First we need SDIC. Choose $\delta < \frac12$ and given any $x$ and $\epsilon > 0$, choose $n$ large enough for $2^{-(n+1)} < \epsilon$. For any $x$, construct $y$ to be the same as $x$ (in binary notation) but with the $(n+1)$th binary digit swapped. Therefore,
+        \begin{equation*}
+            \abs{x-y} = 2^{-(n+1)} < \epsilon.
+        \end{equation*}
+        Then applying the map $n$ times gives a difference:
+        \begin{equation*}
+            \abs{F^n(x) - F^n(y)} = \frac12 > \delta.
+        \end{equation*}
+
+        Next, we need topological transitivity. Take two arbitrary sets $U, V \subset (0, 1)$. Let $u \in U$ have binary representation $0.a_1a_2\cdots$, and $v \in V$ have binary representation $0.b_1b_2\cdots$. Define:
+        \begin{equation*}
+            u_N = 0.a_1a_2a_3\cdots a_{N-1}b_1b_2b_3\cdots.
+        \end{equation*}
+        That means $F^N(u_N) = v$. Note that we can always choose $N$ large enough so that $u_N$ is arbitrarily close to $u$, and so $u_N \in U$.
+
+        Finally, we show that periodic orbits are dense. Given $\omega = 0.a_1a_2 \cdots$, set:
+        \begin{equation*}
+            \omega_N = 0.a_1a_2\cdots a_N a_1a_2\cdots a_N a_1 a_2 \cdots
+        \end{equation*}
+        which is periodic with period $N$. Choosing $N$ large means that $\omega_N$ is arbitrarily close to $\omega$, and so periodic orbits are dense.
+    \end{subproof}
+\end{proof}
+\section{Horseshoe and Shift Map}
+Suppose $F$ has a horseshoe on $J \subset \R$ and accompanying open subsets $K_1, K_2 \subset J$. Define closed intervals $I$ to be $J$ with its ends included, and $I_i$ to be $K_i$ with their ends included. For simplicity assume that $F$ is monotonic in $I_i$. Since $I_1 \cap I_2 = \emptyset$, then if $F(x) \in I$ then $x \in I_1$ or $I_2$. Now, define:
+\begin{equation*}
+    \Lambda = \subsetselect{x}{F^n(x) \in I~\forall n \geq 0}
+\end{equation*}
+which is a \underline{contour-like set}. It is closed, has an uncountable number of points and has measure zero. We can also write it as:
+\begin{equation*}
+    \Lambda = \bigcap_{k=1}^\infty F^{-k}(I).
+\end{equation*}
+where $F^{-1}(I)$ is defined to be the set of points that map to $I$ under $F$.
+\begin{proposition}
+    The contour-like set $\Lambda$ is invariant.
+    \label{propContourLikeInvariant}
+\end{proposition}
+\begin{proof}
+    If $x \in \Lambda$, then $F(x) \in \Lambda$ immediately from the definition. Also, for $x \in \Lambda$ there exists $y$ such that $y \in I$ and $x = F(y)$. This follows from the intermediate value theorem (recall that we required monotonicity in $I_1$ and $I_2$). Then,
+    \begin{equation*}
+        F^n(y) = F^{n-1}(x) \in I \implies y \in \Lambda
+    \end{equation*}
+    which means $\Lambda \in F(\Lambda)$ and so in fact $\Lambda = F(\Lambda)$.
+\end{proof}
+For each $x \in \Lambda$ we have $F^n(x) \in I$ and $F^{n-1}(x) \in I_1$ or $I_2$. Define:
+\begin{equation*}
+    a_n = 
+    \begin{cases}
+        0 & F^{n-1}(x) \in I_1 \\
+        1 & F^{n-1}(x) \in I_2
+    \end{cases}
+\end{equation*}
+and form a correspondence:
+\begin{equation*}
+    x \mapsto 0.a_1a_2a_3\cdots
+\end{equation*}
+Acting on this binary expansion with $F$ results as a shift of the binary expansion, so this correspondence shows that the map $F$ is equivalent to a sawtooth map. In particular, the existence of a horseshoe is then sufficient to show that $F$ is D-chaotic by \thmref{propSawtoothChaos}.
+\section{Period 3 Implies Chaos}
+\begin{theorem}
+    If a continuous map $F : I \mapsto I$ has a 3-cycle, then $F^2$ has a horseshoe and so $F$ is chaotic.
+    \label{thmPeriodThree}
+\end{theorem}
+\begin{proof}
+    Let $x_1 < x_2 < x_3$ be elements of a 3-cycle and assume $F(x_1) = x_2, F(x_2) = x_3$. In particular, note that:
+    \begin{equation*}
+        F(x_2) = x_3 > x_2, \qquad F(x_3) = x_1 < x_3
+    \end{equation*}
+    which means the map $F(x) - x$ changes sign in $(x_2, x_3)$.
+
+    By the intermediate value theorem, we must have $x \in (x_2, x_3)$ such that $F(z) = z$.
+
+    Next, note that $F(x_1) = x_2 < z$ and $F(x_2) = x_3 > z$. Therefore, the function $F(x) - z$ changes sign in the interval $(x_1, x_2)$ and there exists $y \in (x_1, x_2)$ with $F(y) = z$.
+
+    Now consider $F^2$.
+    \begin{align*}
+        F^2(y) &= F(z) = z > y \\
+        F^2(x_2) &= F(x_3) = x_1 < y
+    \end{align*}
+    this means $F^2(x) - y$ changes sign in $(y, x_2)$. There must exist, therefore, a point $r \in (y, x_2)$ with $F(r) = y$. We can also show that $F^2(x) - y$ also changes sign in $(x_2, z)$ and so there exists $s \in (x_2, y)$ such that $F(s) = y$. This means the map must have a horseshoe (see figure~\ref{figHorseshoe}), with $J = (y, z)$ and $K_1 = (y, r), K_2 = (s, z)$.
+
+    By the previous section, we have shown that $F$ is chaotic.
+\end{proof}
+%TODO: draw the diagram of all the different points.
 \end{document}
