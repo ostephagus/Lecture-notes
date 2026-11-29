@@ -78,7 +78,7 @@ jobs:
       if: steps.changes.outputs.main_files != ''
       run: |
         mkdir output
-        export TEXINPUTS=".:${{ github.workspace }}//:"
+        export TEXINPUTS=".:${{ github.workspace }}:"
         IFS=',' read -ra files <<< "${{ steps.changes.outputs.main_files }}"
         for file in "${files[@]}"; do
           [ -z "$file" ] && continue
@@ -92,9 +92,9 @@ jobs:
           echo "::group::Compiling $filename"
           echo "Compiling $file in $dir"
           cd "$dir"
-          latexmk -pdf -shell-escape -interaction=nonstopmode -jobname="$filename" Main.tex || true
+          latexmk -pdf -shell-escape -interaction=nonstopmode Main.tex || true
 
-          cp "$filename.pdf" "${{ github.workspace }}/output/$filename.pdf"
+          cp Main.pdf "${{ github.workspace }}/output/$filename.pdf"
           cd - > /dev/null
           echo "::endgroup::"
         done
