@@ -5,6 +5,7 @@
 We recall Couette flow, as in figure~\ref{figCouetteCell}.
 \begin{figure}
     \centering
+    \tikzpicname{CouetteCell}
     \begin{tikzpicture}[scale=1]
         \pgfmathsetmacro{\h}{2}
         \pgfmathsetmacro{\flowlinespacing}{0.2}
@@ -20,7 +21,6 @@ We recall Couette flow, as in figure~\ref{figCouetteCell}.
         }
     \end{tikzpicture}
     \caption{Diagram of the Couette Cell}
-    \label{figCouetteCell}
 \end{figure}
 In this example we consider 3D flow, and so figure~\ref{figCouetteCell} is a cross-section of flow between two plates. For simple, Newtonian fluids, we find that the force required to move top plate is proportional to speed and area, but inversely proportional to the height:
 \begin{equation*}

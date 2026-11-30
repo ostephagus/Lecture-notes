@@ -48,6 +48,7 @@ along with $\int_{0}^{\infty} \omega dy = U$. This is a problem akin to the heat
 \section{Confinement of Vorticity}
 \begin{figure}
     \centering
+    \tikzpicname{WallSuction}
     \begin{tikzpicture}[scale=1]
         \draw (0, 0) -- (5, 0)
             node[right] {porous wall};
@@ -61,7 +62,6 @@ along with $\int_{0}^{\infty} \omega dy = U$. This is a problem akin to the heat
             node[pos=0.5, below] {$U$};
     \end{tikzpicture}
     \caption{Diagram of flow past a wall with suction}
-    \label{figWallSuction}
 \end{figure}
 \begin{example}[Flow past a porous wall with suction]
     Consider figure~\ref{figWallSuction} -- a rigid porous medium with reduced pressure (suction) which produces a downward volume flux $V$ per unit area.
@@ -94,6 +94,7 @@ along with $\int_{0}^{\infty} \omega dy = U$. This is a problem akin to the heat
 \end{example}
 \begin{figure}
     \centering
+    \tikzpicname{StagnationFlow}
     \begin{tikzpicture}[scale=1]
         \draw[hatch side] (3, 0) -- (-3, 0);
 
@@ -108,7 +109,6 @@ along with $\int_{0}^{\infty} \omega dy = U$. This is a problem akin to the heat
             node[left, pos=0.5] {$\delta$};
     \end{tikzpicture}
     \caption{Diagram of flow near a stagnation point}
-    \label{figStagnationFlow}
 \end{figure}
 \begin{example}[Flow near the forward stagnation point past a body]
     \label{exStagnationPoint}
@@ -164,6 +164,7 @@ along with $\int_{0}^{\infty} \omega dy = U$. This is a problem akin to the heat
 \end{example}
 \begin{figure}
     \centering
+    \tikzpicname{BurgerVortex}
     \begin{tikzpicture}[>=Stealth]
         % z axis
         \draw[black, very thick, ->] (0,-3.2) -- (0,3.4) node[above, black] {$z$};
@@ -185,7 +186,6 @@ along with $\int_{0}^{\infty} \omega dy = U$. This is a problem akin to the heat
         \node[red, right] at (0.9,-0.2) {advection};
     \end{tikzpicture}
     \caption{Diagram of Burger's Vortex}
-    \label{figBurgerVortex}
 \end{figure}
 \begin{example}[Burger's Vortex]
     Consider a superposition of:
