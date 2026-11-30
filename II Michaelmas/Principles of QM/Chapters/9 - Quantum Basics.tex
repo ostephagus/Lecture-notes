@@ -9,6 +9,7 @@ Many aspects of quantum mechanics are still mysterious. For example,
 \end{itemize}
 The obvious question raised by the first point is, could probabilities in QM arise from the ignorance of some hidden, deterministic variables? In classical mechanics, we use a statistical interpretation when we have too many particles to understand their individual motion -- could the same be going on here? We will resolve this at the end of this chapter.
 \section{Classical and Quantum Data}
+\subsection{Qubits}
 Consider the simplest possible system: one measurable quantity $S$ which can be measured either as zero or one. Classically, specifying $S$ is one bit of information. In a quantum mechanical perspective, $S$ must become an operator, with eigenstates $\ket0$ and $\ket1$ (with eigenvalues $0$ and $1$).
 
 However, the general normalised state of the system is:
@@ -17,5 +18,76 @@ However, the general normalised state of the system is:
 \end{equation*}
 which, even after normalisation, has infinitely many possible states (in fact this is the amount of information as parameterising a sphere). This is called a \underline{quantum bit}, or \underline{qubit}.
 
-It seems that this qubit contains lots of information, vastly more than the classical bit. However, it is very difficult to access that information (we can only take one measurement and get one result, $0$ or $1$). Classically, we can inspect $S$ to find that it is either $0$ or $1$, without disturbing the system. In QM, measurement of $S$ also results in $0$ or $1$ but collapses the wavefunction onto $\ket0$ or $\ket1$.
+It seems that this qubit contains lots of information, vastly more than the classical bit. However, it is very difficult to access that information (we can only take one measurement and get one result, $0$ or $1$). Classically, we can inspect $S$ to find that it is either $0$ or $1$, without disturbing the system. In QM, measurement of $S$ also results in $0$ or $1$ but collapses the wavefunction onto $\ket0$ or $\ket1$. We could recover $\abs{\alpha}^2$ and $\abs{\beta}^2$ if we could measure $S$ many times on identical copies of the system.
+\subsection{No-Cloning Theorem}
+Consider a hypothetical quantum copier which, given any state $\state$, can copy it onto a ``blank state'' $\ket b$. Assume this is done by a linear, unitary operator $U$:
+\begin{equation*}
+    U(\state \otimes \ket b) = \state \otimes \state
+\end{equation*}
+where all states are normalised. Note that $U$ unitary is to preserve inner products. Assume we have copied two states $\ket\phi, \state$. Taking the inner products of LHS and RHS of the copying process:
+\begin{align*}
+    \inn\phi\psi \inn b b &= \inn\phi\psi \inn\phi\psi \\
+    \therefore \inn\phi\psi &= \inn\phi\psi \inn\phi\psi
+\end{align*}
+which requires $\inn \phi\psi \in \{0, 1\}$. This shows that copying (in this form) can never work for general states in a space of dimension greater than $1$. Despite this, processing data in terms of quantum states and qubits is a fruitful and active area of research. See the course II Quantum Information and Computing.
+\section{Density Operators and Hidden Sectors}
+Consider ``hidden'' or unobserved parts of some quantum system. With observations confined to some observed subset of the system, we are interested in what effects the rest of the system will have on our measurements. A general framework for handling this is useful in, for example, statistical mechanics.
+\subsection{Hidden Sectors}
+Consider a space of states:
+\begin{equation*}
+    V = U \otimes W
+\end{equation*}
+where $U$ is the space of observed degrees of freedom, and $V$ contains unobserved degrees of freedom. The general state is:
+\begin{equation*}
+    \ket\Psi = \sum_i \sum_a \alpha_{ia} \ket{\psi_i} \otimes \ket{\phi_a}
+\end{equation*}
+where $\{\ket{\psi_i}\}$ and $\{\ket{\phi_a}\}$ are orthonormal bases for $U$ and $W$. Assume normalisation of all states, which requires:
+\begin{equation*}
+    \sum_i\sum_a \abs{\alpha_{ia}} = 1.
+\end{equation*}
+The distinction between $U$ and $W$ is that any observable $Q$ acts on $U$ and not $W$. Then,
+\begin{align*}
+    \E{Q}_\Psi &= \sum_i \sum_a \sum_j \sum_b \alpha_{jb}^* \alpha_{ia} \opbraket{\psi_j}{Q}{\psi_i} \inn{\phi_a}{\phi_b} \\
+    &= \sum_i \sum_j \beta_{ij} \opbraket{\psi_j}{Q}{\psi_i}    
+\end{align*}
+where the matrix $\beta_{ij} = \sum_a \alpha_{ia} \alpha_{ja}^*$ is Hermitian and positive-definite. Further, by normalisation,
+\begin{equation*}
+    \tr(\beta) = \beta_{ii} = \sum_i \sum_a \abs{\alpha_{ia}}^2 = 1.
+\end{equation*}
+Therefore, there exists a unitary $S_{ij}$ which diagonalises $\beta_{ij}$:
+\begin{equation*}
+    S^\dagger \beta S = \operatorname{diag}(p_1, p_2, \cdots)
+\end{equation*}
+where $p_i$ are positive and sum to $1$. Using $S$, we now define the new orthonormal basis for $U$:
+\begin{equation*}
+    \ket{\chi_i} = \sum_j \ket{\psi_j} S_{ji}
+\end{equation*}
+and we find:
+\begin{equation*}
+    \E{Q}_\Psi = \sum_i p_i \E{Q}_{\chi_i}
+\end{equation*}
+and so when working with $U$, the effect of the hidden sector is to produce a probability distribution $\{p_i\}$ for a particular set of states $\ket{\chi_i}$ in $U$.
+
+If there is more than one non-zero probability, we say we have a \underline{mixed state} for $U$. This happens if $\ket\Psi$ cannot be written as a single tensor product (one state from $U$, one from $W$). We say that the states involved in $\Psi$ are \underline{entangled}. The opposite of a mixed state is a \underline{pure state}.
+\subsection{Density Operators}
+\underline{Density operators} (or \underline{density matrices}) give a useful way to reformulate results about measurements in QM. They fit nicely with the ideas above about hidden sectors.
+
+Recall that the trace of an operator $A$ on a space $V$ is defined by:
+\begin{equation*}
+    \tr_V(A) = \sum_{n} \opbraket n A n
+\end{equation*}
+where $\ket n$ are elements of an orthonormal basis for $V$. We can express all aspects of measurements in terms of traces of operators (as opposed to inner products of states). With the notation as in the previous subsection, for $\ket\Psi \in V$ we have:
+\begin{equation*}
+    \E{Q}_\Psi = \opbraket \Psi Q \Psi = \tr_V(Q_\rho)
+\end{equation*}
+where $\rho = \ket\Psi \bra\Psi$ is the \underline{density operator} corresponding to $\ket\Psi$. Note that $\tr_V(P) = 1$.
+
+If we break down the space into $V = U \otimes W$, we have a convenient way of restricting to $U$ using \underline{reduced density operators}:
+\begin{equation*}
+    \overline\rho = \sum_i \sum_j \sum_a \alpha_{ia} \alpha_{ja}^* \ket{\psi_i} \bra{\psi_i} = \sum_i p_i \ket{\chi_i}\bra{\chi_i}.
+\end{equation*}
+For an observable $Q$ acting only on $U$, we then have:
+\begin{equation*}
+    \E{Q} = \tr_U(Q_{\overline\rho}).
+\end{equation*}
 \end{document}
