@@ -1,0 +1,84 @@
+\documentclass[../Main.tex]{subfiles}
+
+\begin{document}
+Many steady laminar flows are unstable at sufficiently high $\Re$ due to advection or stretching of vorticity (and to other forces such as buoyancy and surface tension).
+
+We proceed by perturbation analysis. Starting with a steady base flow, we add a small perturbation and see whether the perturbations grow (and if so, which grow fastest) or decay (which means the flow is stable).
+\section{Kelvin-Helmholtz Instability}
+Consider a simple example of 2D, inviscid, unidirectional, piecewise uniform flow. Let there be a boundary at $y = 0$, with fluid of speed $U_1$ above and of speed $U_2 < U_1$ below. See figure~\ref{figKelvinHelmholtz}. Ignore the details of thin viscous boundary layers between the fluids. Perturb the interface between the flows to $y = \eta(x, t)$. This produces perturbation flows in each of the fluids. We assume that these are also potential flows:
+\begin{equation*}
+    vec u(\vec x) =
+    \begin{cases}
+        (U_1, 0) + \nabla \phi_1 & y > \eta \\
+        (U_2, 0) + \nabla \phi_2 & y < \eta
+    \end{cases}
+\end{equation*}
+Incompressibility gives $\nabla^2 \phi_1 = \nabla^2 \phi_2 = 0$, and we also need $\phi_1 \to 0$ as $y \to\infty$, $\phi_2 \to 0$ as $y \to -\infty$. Requiring small perturbations,
+\begin{equation*}
+    \left|\frac{\partial \eta}{\partial x}\right| \ll 1 \implies \left|\nabla \phi\right| \ll U
+\end{equation*}
+The kinematic boundary condition is $\frac{D}{D t} (\eta(x, t) - y) = 0$ which expands to:
+\begin{equation*}
+    \frac{\partial \eta}{\partial t} + \left(U + \frac{\partial \phi}{\partial x}\right) \frac{\partial \eta}{\partial x} = \frac{\partial \phi}{\partial y}
+\end{equation*}
+To simplify the problem:
+\begin{itemize}
+    \item remove the quadratic term because it is small in comparison to the others;
+    \item expand about $y = 0$ and neglect nonlinear terms.
+\end{itemize}
+This results in:
+\begin{align}
+    \frac{\partial \eta}{\partial t} + U_1 \frac{\partial \eta}{\partial x} &= \frac{\partial \phi_1}{\partial y} \label{eqnKBCAbove} \\
+    \frac{\partial \eta}{\partial t} + U_2 \frac{\partial \eta}{\partial x} &= \frac{\partial \phi_2}{\partial y} \label{eqnKBCBelow}
+\end{align}
+where both are evaluated at $y = 0$ rather than $y = \eta$.
+
+The dynamic boundary condition is simply pressure matching, $p_1 = p_2$ at $y = \eta(x, t)$. For inviscid, irrotational fluids, as we saw in IB Fluid Dynamics, 
+\begin{equation*}
+    \rho \frac{\partial \phi}{\partial t} + \rho |\vec u|^2 + p + \chi = f(t) \text{ independent of $x$}.
+\end{equation*}
+We know $|\vec u|^2 + 2U \frac{\partial \phi}{\partial x} + |\nabla \phi|^2$ and since $\frac12 \rho U^2$ is constant we can absorb it into $f(t)$. Linearising and moving onto $y = 0$ (by Taylor expansion),
+\begin{align*}
+    \rho_1 \frac{\partial \phi_1}{\partial t} + \rho_1 U_1 \frac{\partial \phi_1}{\partial x} + p_1 + \rho_1 g \eta &= f_1(t) \\
+    \rho_2 \frac{\partial \phi_2}{\partial t} + \rho_2 U_2 \frac{\partial \phi_2}{\partial x} + p_2 + \rho_2 g \eta &= f_2(t)
+\end{align*}
+where both are evaluated at $y = 0$. The condition $p_1 = p_2$ then becomes:
+\begin{equation}
+    \rho_1 \left(\frac{\partial \phi_1}{\partial t} + U_1 \frac{\partial \phi_1}{\partial x} + g\eta\right) = \rho_2 \left(\frac{\partial \phi_2}{\partial t} + U_2 \frac{\partial \phi_2}{\partial x} + g\eta\right) + f(t)
+    \label{eqnDBC}
+\end{equation}
+We now have a linear problem for $\phi_1, \phi_2$ and $\eta$. A linear problem on an infinite domain suggests a Fourier transform $x \mapsto k$. Taking each wave number $k$ at a time, look for a solution proportional to $e^{ikx + \sigma t}$ where $\sigma$ is the \underline{growth rate} which will in general be complex. We are therefore interested in its real part, $\Re(\sigma) > 0$ gives growth and instability. $\Im(\sigma)$ relates to the speed of propagation of the wave.
+
+With $\eta = Ae^{ikx + \sigma t}$, the potentials are:
+\begin{align*}
+    \phi_1 &= B_1 e^{-ky} e^{ikx + \sigma t} \\
+    \phi_2 &= B_2 e^{ky} e^{ikx + \sigma t}
+\end{align*}
+The kinematic boundary conditions of equations~\ref{eqnKBCAbove} and \ref{eqnKBCBelow} give:
+\begin{align*}
+    \sigma A + ikU_1 A &= -kB_1 \\
+    \sigma A + i k U_2 A &= kB_2
+\end{align*}
+Consider first the case $\rho_1 = \rho_2$.
+
+In \eqnref{eqnDBC}, note that all terms are proportional to $e^{ikx}$ except $f(t)$, so in fact $f(t) = 0$. This gives:
+\begin{equation*}
+    \sigma B_1 + i k U_1 B_1 = \sigma B_2 + i k U_2 B_2
+\end{equation*}
+Eliminating $B_1$ and $B_2$ gives:
+\begin{equation*}
+    -\left(\sigma + i k U_1\right)^2 = \left(\sigma + i k U_2\right)^2
+\end{equation*}
+which gives, after solving a quadratic,
+\begin{equation}
+    \sigma = -ik \frac{U_1 + U_2}{2} \pm k \left(\frac{U_2 - U_1}{2}\right)
+    \label{eqnDispersionRelation}
+\end{equation}
+which is our \underline{dispersion relation}. Now,
+\begin{equation*}
+    \eta(x, t) = Ae^{ik\left(x - \frac{U_1 + U_2}{2}t\right)} e^{\pm k \frac{U_2 - U_1}{2}t}
+\end{equation*}
+which is saying that the wave propagates at the average speed of the fluid on either side of the plate. The growth/decay term has two roots (one growing and one decaying), with the growing solution shows that the flow is unstable under small propagations in the surface structure. Furthermore, the growth rate is proportional to $k$ so the most unstable perturbations are those with the largest $k$ (small wavelengths).
+
+This sort of unbounded growth rate as $k \to \infty$ is due to the fact that the Navier-Stokes equations are mathematically ill-posed. It is resolved physically by viscosity, which becomes important at small wavelengths.
+\end{document}
