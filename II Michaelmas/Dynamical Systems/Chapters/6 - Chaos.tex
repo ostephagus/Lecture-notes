@@ -185,4 +185,94 @@ Acting on this binary expansion with $F$ results as a shift of the binary expans
     By the previous section, we have shown that $F$ is chaotic.
 \end{proof}
 %TODO: draw the diagram of all the different points.
+\section{Existence of Periodic Orbits}
+\begin{lemma}
+    If $F$ is continuous and $V \in F(U)$ where $U, V$ are closed intervals, then there exists a closed interval $K$ such that $F(K) = V$.
+    \label{lemExpandInterval}
+\end{lemma}
+\begin{theorem}
+    If a continuous map $F$ acting on an interval $I \subseteq \R$ has a 3-cycle, then $F$ has an $N$-cycle for all $N \geq 1$.
+    \label{thmPeriodicOrbits}
+\end{theorem}
+\begin{proof}
+    Assume, as in \thmref{thmPeriodThree}, that we have $x_1 = F(x_3)$, $x_2 = F(x_1)$, $x_3 = F(x_2)$.
+
+    For $N = 1$, an $N$-cycle is a fixed point. We have seen that $F(x) - x$ changes sign in $(x_2, x_3)$, and so there exists $x^* \in (x_2, x_3)$ such that $F(x^*) = x^*$.
+
+    For $N > 1$, define $I_L = [x_1, x_2]$ and $I_R = [x_2, x_3]$. Note that then $F(I_L) \supseteq I_R$. Then also $F(I_R) \supseteq I_L \cup I_R$. We can write these statements as:
+    \begin{align*}
+        F(I_L) &\supseteq I_R \\
+        F(I_R) &\supseteq I_L \\
+        F(I_R) &\supseteq I_R
+    \end{align*}
+
+    Next, choose $J_N = I_R$ and define $J_{N-1}$ by $F(J_{N-1}) = J_N, J_{N-1} \subseteq I_L$. This is by \thmref{lemExpandInterval}. Define $J_{N-2}, \cdots, J_1, J_0 \subseteq I_R$ such that:
+    \begin{equation*}
+        F(J_{i+1}) = F(J_i)
+    \end{equation*}
+
+    Thus, $F^N(J_0) = J_N$, so there exist $a, b \in J_0$ such that $F^N(a) = x_2$ and $F^N(b) = x_3$. But, since $J_0 \subseteq I_R$, we know $a \geq x_2 = F^N(a)$ and $b \leq x^3 = F^N(b)$. Therefore, $F^N(x) - x$ changes sign in $J_0$, so there exists $z \in [a, b]$ such that $F^N(z) - z = 0$, or:
+    \begin{equation*}
+        F^N(z) = z
+    \end{equation*}
+    which implies the existence of a periodic orbit. However, we must still show that $F(z), F^2(z), \cdots, F^{N-1}(z)$ are not equal to $z$. 
+    
+    Because $F^{N-1}(z) \in I_L$, the only way that $F^{N-1}(z)$ can be non-distinct is if in fact $F^{N-1}(z) \in I_L \cap I_R$. However, then $F^N(z) = F(F^{N-1}(z)) = F(x_2) = x_3$ which is a contradiction.
+\end{proof}
+We can represent the logic from this proof using directed graphs. If $I_R \subseteq F(I_L)$, we draw an arrow from $I_L$ to $I_R$. See figure~\ref{figDirGraph}. Then cycles are implied when there are closed paths in such diagrams.
+\begin{example}
+    Consider a map with a 4-cycle, $x_1 < x_3 < x_2 < x_4$ with $F(x_i) = x_{i + 1 \mod 4}$. Defining $I_A = [x_1, x_3], I_B = [x_3, x_2], I_C = [x_2, x_4]$, we draw the directed graph as in figure~\ref{fig4CycleGraph}.
+\end{example}
+\begin{figure}
+    \centering
+    \begin{tikzpicture}[scale=1]
+        % I_A connects to I_C, I_C connects to I_A and I_B, I_B connects to itself.
+    \end{tikzpicture}
+    \caption{Diagram of intervals involved in the 4-cycle}
+    \label{fig4CycleGraph}
+\end{figure}
+\begin{theorem}[Sharkovsky's Theorem]
+    Consider a reordered sequence of the natural numbers:
+    \begin{align*}
+        &1, 2, 2^2, 2^3, \cdots \text{ to $\infty$},
+        &\text{$n$ decreasing from $\infty$} 2^n \times 9, 2^n \times 7, 2^n \times 5, 2^n \times 3 \cdots \\
+        &\cdots, 2^2 \times 9, 2^2 \times 5, 2^2 \times 3,
+        &\cdots, 2 \times 9, 2 \times 5, 2 \times 3,
+        &\cdots, 9 , 7, 5, 3.
+    \end{align*}
+    Use the symbol $\seqlt$ to denote ordering with respect to this sequence.
+
+    IF $F : \R \mapsto \R$ is continuous, with a $k$-cycle and $l \seqlt k$, then $F$ also has an $l$-cycle.
+    \label{thmSharkovsky}
+\end{theorem}
+\begin{proof}
+    The proof of this theorem is \underline{non-examinable}.
+\end{proof}
+\begin{remarks}
+    \item We see that \thmref{thmPeriodicOrbits} is a corollary of this theorem (setting $k = 3$).
+    \item Setting $k = 1$ does not guarantee any periodic orbits.
+    \item For any $k \neq 2^n$, we always have some $l$ such that $3l \seqlt k$, and so $F^l$ has a 3-cycle and so there is chaos.
+\end{remarks}
+\section{Tent Map}
+Recall the Tent map:
+\begin{equation*}
+    F(x) =
+    \begin{cases}
+        \mu x & 0 \leq x \leq \frac12 \\
+        \mu(1-x) & \frac12 < x \leq 1
+    \end{cases}
+\end{equation*}
+defined for $\mu > 0$.
+
+In the case $\mu < 1$, $F$ lies entirely below the line $x_{n+1} = x_n$ and we have a single, stable fixed point at $x = 0$.
+
+In the case $\mu = 1$, we have extremely high degeneracy because all points $[0, \frac12]$ lie on the line $F(x) = x$. For $x > \frac12$ we hit the line of fixed points after just one iteration.
+
+The most interesting case is therefore $\mu > 1$. We split this further into $\mu \in (1, 2)$ and $\mu > 2$.
+
+In the case $\mu > 2$, the maximum point of $F$ is greater than one. We can identify a horseshoe, with $J = (0, 1)$ and:
+\begin{equation*}
+    K_1 = \left(0, \frac1\mu\right),\qquad K_2 = \left(1 - \frac1\mu, 1\right).
+\end{equation*}
+This means $F$ is chaotic.
 \end{document}
