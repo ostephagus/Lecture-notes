@@ -60,6 +60,7 @@ Based on these definitions, it is sensible to define:
 \end{proof}
 \begin{figure}
     \centering
+        \tikzpicname{DeformedContour}
         \begin{tikzpicture}[scale=1]
         \pgfmathsetmacro{\intarrowanglediff}{2 * asin(0.2*sin(10) / 2.8)}
         \pgfmathsetmacro{\restartAngleOne}{80 + \intarrowanglediff}
@@ -82,7 +83,6 @@ Based on these definitions, it is sensible to define:
             pic[rotate=-90] {integration loop={3}};
     \end{tikzpicture}
     \caption{Diagram of a contour encircling multiple fixed points}
-    \label{figDeformedContour}
 \end{figure}
 \begin{proposition}
     The Poincaré index of a hyperbolic sink or source is $1$.
@@ -93,6 +93,7 @@ Based on these definitions, it is sensible to define:
 \end{proof}
 \begin{figure}
     \centering
+    \tikzpicname{SaddleAndContour}
     \begin{tikzpicture}[scale=1.5]
         \draw (-2, 0) -- (2, 0)
             pic[rotate=90, pos=0.3] {patharrow}
@@ -118,7 +119,6 @@ Based on these definitions, it is sensible to define:
         }
     \end{tikzpicture}
     \caption{Diagram of a Saddle and Contour}
-    \label{figSaddleAndContour}
 \end{figure}
 \begin{example}[Poincaré index of a hyperbolic saddle]
     Consider a hyperbolic saddle as in figure~\ref{figSaddleAndContour}, and the green tangent lines. We see that as we go around the blue contour, $\psi$ travels clockwise around which contributes $-2\pi$. Therefore, the Poincaré index of a hyperbolic saddle is $-1$.
@@ -517,6 +517,7 @@ Now consider $\mu \gg 1$ and rescale with the variable $Y = \frac Y \mu$.
 We can consider the phase space of $x$ and $Y$, see figure~\ref{figVanDerPolPS}.
 \begin{figure}
     \centering
+    \tikzpicname{VanDerPolPS}
     \begin{tikzpicture}[scale=1]
         \begin{axis}[
                 axis lines=middle,
@@ -542,7 +543,6 @@ We can consider the phase space of $x$ and $Y$, see figure~\ref{figVanDerPolPS}.
         \end{axis}
     \end{tikzpicture}
     \caption{Phase Space for the Van der Pol oscillator with $\mu$ large}
-    \label{figVanDerPolPS}
 \end{figure}
 
 Starting at a point $\vec{x_0}$ that is $O(1)$ from the cubic curve, we see that $\dot{x} \sim \mu O(1)$ and $\dot{Y} \sim \mu^{-1}O(1)$. Therefore, $\abs{\dot{x}} \gg \abs{\dot{Y}}$, and the movement is mostly horizontal.
@@ -563,6 +563,7 @@ This is an example of relaxation oscillation - we have a slow buildup (motion al
 
 \begin{figure}
     \centering
+    \tikzpicname{VanDerPolXOssc}
     \begin{tikzpicture}
         \pgfmathsetmacro{\T}{1.5-ln(2)} % duration of one slow phase (in units of mu)
         \begin{axis}[
@@ -592,7 +593,6 @@ This is an example of relaxation oscillation - we have a slow buildup (motion al
         \end{axis}
     \end{tikzpicture}
     \caption{Time series $x(t)$ for the Van der Pol oscillator with $\mu$ large}
-    \label{figVanDerPolXOssc}
 \end{figure}
 \subsection{Arbitrary Values of \texorpdfstring{$\mu$}{the Parameter}}
 We analyse the more general case for any $\mu$. We find a fixed points at the origin. Depending on $\mu$ we find that the origin can be different types of fixed point, but in all cases it is unstable. 
@@ -602,6 +602,7 @@ We analyse the more general case for any $\mu$. We find a fixed points at the or
 \end{proposition}
 \begin{figure}
     \centering
+    \tikzpicname{VanDerPolPO}
     \begin{tikzpicture}[x=0.02cm,y=0.02cm,>=stealth,font=\large, scale=0.75]
         % pixel-based coordinates: (px-380, 405-py)
         % axes
@@ -653,7 +654,6 @@ We analyse the more general case for any $\mu$. We find a fixed points at the or
         \node at (452-380,405-748) {$x\!=\!\sqrt{3}$};
         \end{tikzpicture}
     \caption{Diagram for periodic orbits of the Van der Pol Oscillator}
-    \label{figVanDerPolPO}
 \end{figure}
 \begin{proof}[\textbf{non-examinable}, though the techniques are useful]
     We want to use \thmref{thmPoincBendix}, so we need a doubly-connected domain. We use a bounding function:

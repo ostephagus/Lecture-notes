@@ -297,6 +297,7 @@ Recall the ODE we are trying to solve:
 Suppose that $q(a) = q(b) = 0$, with $a < b$. Assume $q'(a) < 0 < q'(b)$. Let the boundary conditions be $y \to 0$ as $\abs{x} \to \infty$, and require $q$ to be well-behaved (differentiable) on $[a, b]$. A good example of this is a potential well as in figure~\ref{figPotentialWell}
 \begin{figure}
     \centering
+    \tikzpicname{PotentialWell}
     \begin{tikzpicture}[scale=1]
         \begin{axis}[
                 axis lines=middle,
@@ -308,7 +309,6 @@ Suppose that $q(a) = q(b) = 0$, with $a < b$. Assume $q'(a) < 0 < q'(b)$. Let th
         \end{axis}
     \end{tikzpicture}
     \caption{Diagram of a Potential Well}
-    \label{figPotentialWell}
 \end{figure}
 
 Let region A be $(-\infty, a)$ where $q$ is positive, let region B be $(a, b)$ where $q$ is negative, and let region C be $(b, \infty)$ where $q$ is positive again. On regions A and C, therefore, we expect exponential decay. On region B, we expect oscillations.

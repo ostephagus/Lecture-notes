@@ -6,6 +6,7 @@
 Consider a general thin layer flow, as in figure~\ref{figThinLayer}.
 \begin{figure}
     \centering
+    \tikzpicname{ThinLayer}
     \begin{tikzpicture}[scale=1.25]
         \draw[->] (-3.5, 0.25) -- (-3.5, 0.75)
             node[above] {$y$};
@@ -26,7 +27,6 @@ Consider a general thin layer flow, as in figure~\ref{figThinLayer}.
             node[pos=0.5, above] {$L$};
     \end{tikzpicture}
     \caption{Diagram of Thin Layer Flow}
-    \label{figThinLayer}
 \end{figure}
 In particular, we need a long and thin geometry: $h \ll L, \frac{\partial h}{\partial x} \ll 1$. To build the governing equations we need the following ingredients:
 
@@ -72,6 +72,7 @@ which is valid as long as:
 With $q = \int u~dy$, consider figure~\ref{figConserveMass}.
 \begin{figure}
     \centering
+    \tikzpicname{ConserveMass}
     \begin{tikzpicture}[>=Stealth, line cap=round]
         % bed
         \draw[hatch side] (8.6, 0) -- (0.2, 0);
@@ -109,7 +110,6 @@ With $q = \int u~dy$, consider figure~\ref{figConserveMass}.
         \node[blue, right] at (4.95,0.52) {$q(x+\delta x)$};
     \end{tikzpicture}
     \caption{Diagram of conservation of mass in 2D lubrication flows}
-    \label{figConserveMass}
 \end{figure}
 Then for conservation of mass in this setup,
 \begin{equation*}
@@ -124,6 +124,7 @@ and the approximation becomes exact in the limit $\delta x \to 0$:
 Consider the setup in figure~\ref{figThrustBearing}. Though in reality the tooth would be moving and the wall stationary, we take the reference frame in which the tooth is stationary.
 \begin{figure}
     \centering
+    \tikzpicname{ThrustBearing}
     \begin{tikzpicture}[scale=0.7, >=Stealth, line width=0.8pt]
         % block
         \draw (0,6.4) -- (0,0.85) -- (8,2.0) -- (8,6.4) -- cycle;
@@ -149,7 +150,6 @@ Consider the setup in figure~\ref{figThrustBearing}. Though in reality the tooth
         \node[align=center] at (10.4,4.2) {Pressure\\[2pt]$p_0$};
     \end{tikzpicture}
     \caption{Diagram of a Thrust bearing}
-    \label{figThrustBearing}
 \end{figure}
 
 The geometry is $h(x) = d_1 + \alpha x$, where $\alpha = \frac{d_2 - d_1}{L}$. The lubrication approximation is then valid if $d_2 \ll L$ and $\frac{Ud_2}{\nu} \frac{d_2}{L} \ll 1$. We then make use of equations~\ref{eqnLubricationX} and \ref{eqnLubricationY}:
@@ -191,6 +191,7 @@ In particular, the pressure gradient goes to zero, and so the pressure is maxima
 At this point we only have the Couette component of flow, so $u$ is linear in $y$. See figure~\ref{figThrustBearingFlow}.
 \begin{figure}
     \centering
+    \tikzpicname{ThrustBearingFlow}
     \begin{tikzpicture}[>=Stealth, line width=0.8pt]
         \draw (0,4.14) -- (0,1.06) -- (7.14,2.5) -- (7.14,4.4);
         \draw[hatch side] (9.3,0) -- (-3, 0);
@@ -226,7 +227,6 @@ At this point we only have the Couette component of flow, so $u$ is linear in $y
         \end{scope}
     \end{tikzpicture}
     \caption{Diagram of flow for the thrust bearing}
-    \label{figThrustBearingFlow}
 \end{figure}
 
 We calculate the normal force:
@@ -270,6 +270,7 @@ this is because the small slope and large pressure combine to give a term on the
 The journal bearing is the above problem wrapped around a circle. See figure~\ref{figJournalBearing}
 \begin{figure}
     \centering
+    \tikzpicname{JournalBearing}
     \begin{tikzpicture}[>=Stealth, line width=0.8pt]
         \def\b{3.1}\def\a{1.95}
         \coordinate (O) at (0,0);          % outer (bearing) centre
@@ -290,7 +291,6 @@ The journal bearing is the above problem wrapped around a circle. See figure~\re
         \node at ($(C)+(-130:0.5)+(0.1,0)$) {$\Omega$};
     \end{tikzpicture}
     \caption{Diagram of a journal bearing}
-    \label{figJournalBearing}
 \end{figure}
 We consider local coordinates $y = r-a, x = a\theta$. Then we can get the same leading-order equations as above, and calculate $u$ and $q_0$ by noticing that the pressure must be continuous (the same at $\theta = 0$ and $2\pi$).
 
@@ -299,6 +299,7 @@ We find that the pressure is high at the bottom of the diagram (where the flow c
 Consider a cylinder of radius $a$ approaching a flat wall at velocity $V$, as in figure~\ref{figCylinderWall}.
 \begin{figure}
     \centering
+    \tikzpicname{CylinderWall}
     \begin{tikzpicture}[>=Stealth, line width=0.8pt]
         % Parameters
         \def\R{9.75}
@@ -332,7 +333,6 @@ Consider a cylinder of radius $a$ approaching a flat wall at velocity $V$, as in
         \draw[->] (1.4,1.1) -- (2.4,1.1) node[right] {$x$};
     \end{tikzpicture}
     \caption{Diagram of a cylinder approaching a wall}
-    \label{figCylinderWall}
 \end{figure}
 Let the angle between a point and the vertical line passing through the centre of the cylinder be $\theta$. We need the assumptions $d \ll a$ and that the reduced Reynold's number is small: $\frac{u d}{\nu} \frac{d}{L} \sim \frac{Vd}{\nu} \ll 1$, where the second $\sim$ is by incompressibility ($u \sim VL / h$).
 
@@ -383,6 +383,7 @@ If the cylinder is settling under its own weight, $F = \Delta p g \pi a^2$ is co
 Consider flow between two parallel plates of separation $h$. Let the flow at $\infty$ be of speed $U$, along the $x$ direction. See figure~\ref{figHeleShaw}.
 \begin{figure}
     \centering
+    \tikzpicname{HeleShaw}
     \begin{tikzpicture}[scale=0.8, x=0.02cm,y=0.02cm,line cap=round,line join=round,>={Stealth[length=2.5mm]}]
         % Plate corners (top plate is an exact parallelogram)
         \coordinate (FL) at (100,120);  % front left
@@ -420,7 +421,6 @@ Consider flow between two parallel plates of separation $h$. Let the flow at $\i
         \draw[->,thick] (595,120) -- (595,175) node[above,font=\large]{$z$};
     \end{tikzpicture}
     \caption{Diagram of Hele-Shaw Flow}
-    \label{figHeleShaw}
 \end{figure}
 
 We assume $h \ll L$, where $L$ is the size of the obstacle in the flow. We also assume that the flow is mainly in the $x-y$ plane, $\vec u = (u, v, w)^T$ where $w$ scales as:
@@ -465,6 +465,7 @@ Consider a viscous fluid spreading out under gravity. We assume that the flow is
 
 \begin{figure}
     \centering
+    \tikzpicname{ViscousGravity}
     \begin{tikzpicture}[>=Stealth, line width=0.8pt]
         % bottom plate
         \draw[hatch side] (6,0) -- (-6,0);
@@ -484,7 +485,6 @@ Consider a viscous fluid spreading out under gravity. We assume that the flow is
         \node[align=center, above left] at (-1.5, 1) {Pressure\\[2pt] $p_0$};
     \end{tikzpicture}
     \caption{Diagram of viscous fluid spreading under gravity}
-    \label{figViscousGravity}
 \end{figure}
 The vertical balance is:
 \begin{align*}

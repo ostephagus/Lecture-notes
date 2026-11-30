@@ -69,6 +69,7 @@ We have been using an eigenvector (or generalised eigenvector) basis throughout 
 
 \begin{figure}
     \centering
+    \tikzpicname{NodePS}
     \begin{tikzpicture}[
         scale=1,
         trajectory/.style={
@@ -125,10 +126,10 @@ We have been using an eigenvector (or generalised eigenvector) basis throughout 
         \fill (0,0) circle (1.5pt);
     \end{tikzpicture}
     \caption{Diagram of an unstable node}
-    \label{figNodePS}
 \end{figure}
 \begin{figure}
     \centering
+    \tikzpicname{ImproperNodePS}
     \begin{tikzpicture}[
         scale=1,
         trajectory/.style={
@@ -167,7 +168,6 @@ We have been using an eigenvector (or generalised eigenvector) basis throughout 
         \fill (0,0) circle (1.5pt);
     \end{tikzpicture}
     \caption{Diagram of an improper node}
-    \label{figImproperNodePS}
 \end{figure}
 \section{Hamiltonian Systems}
 \begin{definition}{Hamiltonian system}
@@ -364,6 +364,7 @@ Now we suppose that at least one eigenvalue has zero real part.
 \end{example}
 \begin{figure}
     \centering
+    \tikzpicname{NLSaddleNode}
     \begin{tikzpicture}[scale=1]
         \tikzset{
             chevron/.pic={
@@ -390,13 +391,13 @@ Now we suppose that at least one eigenvalue has zero real part.
         \end{axis}
     \end{tikzpicture}
     \caption{Diagram of a saddle-node}
-    \label{figNLSaddleNode}
 \end{figure}
 \begin{example}[Both eigenvalues zero]
     In the case $\lambda_1 = \lambda_2 = 0$, we get a line or plane of fixed points. We expect two lines on which $\dot{\theta} = 0$, and then we can describe 3 cases based whether the sign of $\dot{r}$ changes. See figure~\ref{figDoubleZeroEval}.
 \end{example}
 \begin{figure}
     \centering
+    \tikzpicname{DoubleZeroEval}
     \begin{tikzpicture}[
             scale=0.7,
             chalk/.style={black, line width=0.8pt},
@@ -459,7 +460,6 @@ Now we suppose that at least one eigenvalue has zero real part.
         \end{scope}
         \end{tikzpicture}
     \caption{Diagrams of fixed points for both eigenvalues zero}
-    \label{figDoubleZeroEval}
 \end{figure}
 \subsection{Sketching Phase Portraits}
 We can now provide an algorithm for sketching phase portraits.
@@ -533,6 +533,7 @@ For the following definitions, let $\Lambda$ be an invariant set of a general au
 \end{examples}
 \begin{figure}
     \centering
+    \tikzpicname{InterestingStability}
     \begin{tikzpicture}
         \begin{axis}[
                 axis equal, axis lines=middle,
@@ -579,7 +580,6 @@ For the following definitions, let $\Lambda$ be an invariant set of a general au
         \end{axis}
     \end{tikzpicture}
     \caption{Phase portrait of a quasi-asymptotically stable but not Lyapunov stable fixed point}
-    \label{figInterestingStability}
 \end{figure}
 \begin{definition}{Basin of attraction}
     If $\Lambda$ is an asymptotically stable invariant set, its \underline{basin of attraction} or \underline{domain of stability} is the set:

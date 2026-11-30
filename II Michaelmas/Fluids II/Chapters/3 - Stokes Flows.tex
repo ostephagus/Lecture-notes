@@ -36,6 +36,7 @@ We will generally assume that $\vec{f} = \vec0$. This permits the case $\vec{f} 
 \end{example}
 \begin{figure}
     \centering
+    \tikzpicname{SphereFalling}
     \begin{tikzpicture}[scale=1.5]
         \draw[hatch side] (0, -1) -- (0, 2) node[above] {wall};
         \draw (1, 1) circle[radius=0.5];
@@ -44,7 +45,6 @@ We will generally assume that $\vec{f} = \vec0$. This permits the case $\vec{f} 
         \draw[->] (1, 1) -- (1.5, -0.5) node[below] {$\vec{u}$};
     \end{tikzpicture}
     \caption{Diagram of a Sphere and Vertical Wall}
-    \label{figSphereFalling}
 \end{figure}
 \begin{example}
     Consider a sedimenting (falling in Stokes flow) uniform rod, rotating at angular frequency $\Omega$. We show it does not rotate in the same way that we as the previous example. Reverse time so that gravity points the other way. Then rotate the original problem by 180 degrees. This is the same as the time-reversed problem but with $\Omega$ going the other way, so it must be zero.
@@ -58,6 +58,7 @@ We will generally assume that $\vec{f} = \vec0$. This permits the case $\vec{f} 
 \end{example}
 \begin{figure}
     \centering
+    \tikzpicname{ParticlesInChannel}
     \begin{tikzpicture}[scale=1]
         % walls
         \draw (0, -2) -- (10, -2);
@@ -101,7 +102,6 @@ We will generally assume that $\vec{f} = \vec0$. This permits the case $\vec{f} 
         \node[below] at (8.2, -2) {$t>0$};
     \end{tikzpicture}
     \caption{Diagram of two Spheres in a channel}
-    \label{figParticlesInChannel}
 \end{figure}
 \section{Further Properties}
 We can give some further properties of the Stokes' equation, that need more proof.
@@ -239,6 +239,7 @@ We can give some further properties of the Stokes' equation, that need more proo
 \label{sscStationarySphere}
 \begin{figure}
     \centering
+    \tikzpicname{StationarSphere}
     \begin{tikzpicture}[scale=1]
         \draw (0, 0) circle[radius=1];
         \draw (0, 0) -- (45:1)
@@ -250,7 +251,6 @@ We can give some further properties of the Stokes' equation, that need more proo
             node[pos=0.5, below] {$\vec{U}$};
     \end{tikzpicture}
     \caption{Diagram of flow past a stationary sphere}
-    \label{figStationarSphere}
 \end{figure}
 Consider a stationary sphere in a fluid that flows with velocity $\vec{U}$, as in figure~\ref{figStationarSphere}. We solve this by first making use of linearity and then solving the resulting differential equations.
 
@@ -348,6 +348,7 @@ There are many examples of 2D flow in a corner:
 \end{itemize}
 \begin{figure}
     \centering
+    \tikzpicname{FlowCorner}
     \begin{tikzpicture}[scale=1]
         \draw[hatch side] (3, -1) -- (1, -1) -- (1, 0) -- (0, 0);
         \draw[blue, mid arrow] (0, 0.35) .. controls (1.5, 0.35) and (1.0, -0.35) .. (2.5, -0.35);
@@ -355,7 +356,6 @@ There are many examples of 2D flow in a corner:
         \draw[blue, mid arrow] (1.55, -0.27) arc[start angle=90, end angle=-270, radius=0.35];
     \end{tikzpicture}
     \caption{Diagram of fluid flow past a corner}
-    \label{figFlowCorner}
 \end{figure}
 Sufficiently close to the corner, we expect $L \sim r$ and $\Re \ll 1$ (for source flow we need $U \sim \frac1r$ and $UL \sim Q \ll \nu$).
 
@@ -411,6 +411,7 @@ The vorticity is given by $\vec{\omega} = -\nabla^2\psi \vec{e_z}$. Vorticity mu
 \end{example}
 \begin{figure}
     \centering
+    \tikzpicname{SourceFlow}
     \begin{tikzpicture}[scale=1]
         \draw[hatch side] (0, 0) -- (30:2)
             node[pos=1, right] {$\theta = \alpha$};
@@ -421,7 +422,6 @@ The vorticity is given by $\vec{\omega} = -\nabla^2\psi \vec{e_z}$. Vorticity mu
             node[pos=0, right] {$\theta = -\alpha$};
     \end{tikzpicture}
     \caption{Diagram of source flow}
-    \label{figSourceFlow}
 \end{figure}
 \begin{example}[Moffatt Eddies]
     Consider flow in a corner that is not forced locally, but is forced by some disturbance at large $r$. The setup is as in figure~\ref{figSourceFlow}, but without a source.
@@ -463,6 +463,7 @@ The vorticity is given by $\vec{\omega} = -\nabla^2\psi \vec{e_z}$. Vorticity mu
 \end{example}
 \begin{figure}
     \centering
+    \tikzpicname{DoubleEddies}
     \begin{tikzpicture}[scale=2]
         \tikzset{
             eddy/.pic={
@@ -495,6 +496,5 @@ The vorticity is given by $\vec{\omega} = -\nabla^2\psi \vec{e_z}$. Vorticity mu
         \pic[blue, scale=0.35] at (0.5, 0.15) {eddycw};
     \end{tikzpicture}
     \caption{Diagram of double-stacked eddies}
-    \label{figDoubleEddies}
 \end{figure}
 \end{document}

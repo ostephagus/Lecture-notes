@@ -403,6 +403,7 @@ This must be a new top state, and we can check that $J_+$ acts on it to give zer
 \end{example}
 \begin{figure}
     \centering
+    \tikzpicname{AddJSpinHalf}
     \begin{tikzpicture}[scale=0.7]
         % Column and row labels
         \node at (0, 0) {$1$};
@@ -427,7 +428,6 @@ This must be a new top state, and we can check that $J_+$ acts on it to give zer
         \draw[-{Stealth}] (b) -- node[above] {$\perp$} (d);
     \end{tikzpicture}
     \caption{Diagram of addition of angular momentum for two spin-$\frac12$ particles}
-    \label{figAddJSpinHalf}
 \end{figure}
 \begin{example}[Addition of angular momentum for a spin-$1/2$ and spin-$1$ particle]
     Set $j_1 = 1$, $j_2 = \frac12$. The top state is:
@@ -453,6 +453,7 @@ This must be a new top state, and we can check that $J_+$ acts on it to give zer
 \end{example}
 \begin{figure}
     \centering
+    \tikzpicname{AddJSpinOne}
     \begin{tikzpicture}[scale=0.7]
         % Column and row labels
         \node at (0, 0) {$\frac{3}{2}$};
@@ -482,11 +483,11 @@ This must be a new top state, and we can check that $J_+$ acts on it to give zer
         \draw[-{Stealth}] (d) -- node[left] {$J_-$} (e);
     \end{tikzpicture}
     \caption{Diagram of addition of angular momentum for a spin-$1$ and a spin-$\frac12$ particle}
-    \label{figAddJSpinOne}
 \end{figure}
 
 \begin{figure}
     \centering
+    \tikzpicname{AddJGeneral}
     \begin{tikzpicture}[xscale=0.65, yscale=0.55]
         % Column labels
         \node at (0, 0) {$j_1 + j_2$};
@@ -556,7 +557,6 @@ This must be a new top state, and we can check that $J_+$ acts on it to give zer
         \draw[-{Stealth}] (b3) -- node[above] {$\perp$} (c3);
     \end{tikzpicture}
     \caption{Diagram of addition of angular momentum in general}
-    \label{figAddJGeneral}
 \end{figure}
 
 In general, for arbitrary $j_1$ and $j_2$, we have the picture as in figure~\ref{figAddJGeneral}. Here open circles represent top states and filled circles represent other states. When moving horizontally, $\perp$ represents finding the unique state (up to phase) orthogonal to all other states in the row (all others with same $M$ value).

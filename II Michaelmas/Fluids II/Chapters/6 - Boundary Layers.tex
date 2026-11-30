@@ -40,6 +40,7 @@ The Prandtl limit concerns the details of the flow in these thin layers and lead
 
 \begin{figure}
     \centering
+    \tikzpicname{ToyProblem}
     \begin{tikzpicture}[scale=1]
         \begin{axis}[
                 axis lines=middle,
@@ -58,7 +59,6 @@ The Prandtl limit concerns the details of the flow in these thin layers and lead
         %TODO: Perhaps add a key? Also figure out why the blue line does not match
     \end{tikzpicture}
     \caption{Plot of toy problem}
-    \label{figToyProblem}
 \end{figure}
 
 \begin{example}[Illustrative toy model]
@@ -99,11 +99,11 @@ Consider two-dimensional flow with $\Re \gg 1$. Assume the outer inviscid fluid 
 
 \begin{figure}
     \centering
+    \tikzpicname{BoundaryLayer}
     \begin{tikzpicture}[scale=1]
         
     \end{tikzpicture}
     \caption{Diagram of Boundary Layers}
-    \label{figBoundaryLayer}
 \end{figure}
 
 Consider a setup as in figure~\ref{figBoundaryLayer}. Assume that the boundary layer thickness $\delta$ is much less than the length scale $L$ of variation in the $x$ direction (thin layer approximation). Then we can make the following scaling arguments:
@@ -186,6 +186,7 @@ where we note the first answer includes the viscous scaling and $\Re^{\frac12}$,
 Consider a point force at the origin pointing towards the $x$ direction in otherwise stationary fluid (see figure~\ref{figMomentumJet}).
 \begin{figure}
     \centering
+    \tikzpicname{MomentumJet}
     \begin{tikzpicture}[x=1cm, y=1cm, line cap=round, line join=round]
         % Colours
         \colorlet{forcegreen}{green!50!black}
@@ -232,7 +233,6 @@ Consider a point force at the origin pointing towards the $x$ direction in other
         \node[blue, anchor=west] at (7.9,0.4) {$U(x)$};
     \end{tikzpicture}
     \caption{Diagram of the momentum jet}
-    \label{figMomentumJet}
 \end{figure}
 
 Here the point force is the source of momentum. At high Reynolds numbers, the $x$ momentum is advected rapidly in the $x$ direction and diffuses slowly in the $y$ direction to form a thin jet with height $\delta(x) \ll x$. In this thin jet, the boundary layer approximations apply (even though there are no boundaries). This is a good approximation to model fast flow out of a pipe of diameter $d_0$ into a large reservoir, since only the strength of the source (not the details of its geometry) matter as $x \gg \delta \gg d_0$. There is no implied length scale in the $x$ direction so we take $L = x$ again. We now need to find $U(x)$ and $\delta(x)$.
@@ -445,6 +445,7 @@ For a free surface, we find that the boundary layer term is now at most $\mu \le
 \section{Drag on a Steadily Rising Bubble}
 \begin{figure}
     \centering
+    \tikzpicname{RisingBubble}
     \begin{tikzpicture}[scale=1]
         \draw (0, 0) circle[radius=1];
         \node at (0, 0) [below] {$\rho \approx 0$};
@@ -457,7 +458,6 @@ For a free surface, we find that the boundary layer term is now at most $\mu \le
         \draw [->] (1.5, 0.5) -- (1.5, -0.5) node[pos=0.5, right] {$\vec g$};
     \end{tikzpicture}
     \caption{Diagram of a rising bubble}
-    \label{figRisingBubble}
 \end{figure}
 
 Consider a rising bubble as in figure~\ref{figRisingBubble}. The buoyancy force is:

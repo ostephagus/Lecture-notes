@@ -389,6 +389,7 @@ Then the Poynting vector is:
 because the fields are perpendicular.
 \begin{figure}
     \centering
+    \tikzpicname{LightConeTraj}
     \begin{tikzpicture}[scale=1.5]
         % Axes
         \draw[->] (-2, 0) -- (4, 0) node[right] {$\vec{x}$};
@@ -413,7 +414,6 @@ because the fields are perpendicular.
         \node at (0, 2.5)[right, align=left] {Integration\\domain};
     \end{tikzpicture}
     \caption{Diagram of arbitrary trajectory and light cone}
-    \label{figLightConeTraj}
 \end{figure}
 
 By considering figure~\ref{figLightConeTraj}, we integrate the Poynting vector over a sphere of radius $R_{rest}$ centred on $\vec y(\tau_*)$. Since the charge is at rest here, radiation that is emitted in $d\tau_*$ crosses the sphere in coordinate time $dt = d\tau_*$. Therefore:
