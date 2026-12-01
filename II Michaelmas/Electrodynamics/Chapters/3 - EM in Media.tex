@@ -3,8 +3,7 @@
 \begin{document}
 In this chapter we will want to understand how electromagnetic waves propagate in media. In general, this is very complicated because we would have to account for every charge making up the medium and its (most likely complicated) motion. The better approach is therefore to consider macroscopic scales (light propagating through glass has a wavelength $\approx 500~nm$ whereas the length scale of the charge distribution is $\approx 0.1~nm$ -- a very large order of magnitude different), and spatial averaging.
 \section{Basic Electromagnetic Properties of Matter}
-For this section, %TODO: section or chapter??
-we will mostly consider non-conducting materials with no mobile charges.
+For this chapter, we will mostly consider non-conducting materials with no mobile charges.
 \subsection{Dielectric Media}
 \begin{definition}{Dielectric}
     A \underline{dielectric} is an electrical insulator (no mobile charges) that has a significant effect on applied electric fields.
@@ -180,7 +179,7 @@ we can rearrange using the electric displacement, $\vec D = \epsilon_0 \vec E + 
 \end{equation*}
 Then the complications of the medium have been shifted to the relation between $\vec D$ and $\vec E$.
 
-Generally we will work with media that have $\vec P \propto \vec E$, and so $\vec P = \chi_e \epsilon_0 \vec E$ where $\chi_e$ is the dimensionless electrical susceptibility. Now $\vec D = (1 + \chi_e) \epsilon_0 \vec E$ and by defining the relative permittivity $\epsilon_r = 1 + \epsilon_e$, we find:
+Generally we will work with media that have $\vec P \propto \vec E$, and so $\vec P = \chi_e \epsilon_0 \vec E$ where $\chi_e$ is the dimensionless electrical susceptibility. Now $\vec D = (1 + \chi_e) \epsilon_0 \vec E$ and by defining the relative permittivity $\epsilon_r = 1 + \chi_e$, we find:
 \begin{equation*}
     \vec D = \epsilon_r\epsilon_0 \vec E.
 \end{equation*}
@@ -339,4 +338,172 @@ We can rewrite the last equation by substituting for $k_I$ and $k_T$:
     \label{eqnSnellsLaw}
 \end{equation}
 where the last form is Snell's Law for refraction.
+\subsection{Fresnel Equations}
+By the linearity of the Maxwell equations, we can break down an arbitrarily polarised wave into two separate waves (in general out-of-phase):
+\begin{enumerate}
+    \item $\vec{E_I}$ normal to the $x$-$y$ plane,
+    \item $\vec{E_I}$ within / parallel to the $x$-$y$ plane.
+\end{enumerate}
+% First case is in moodle notes
+
+Now consider the second case, with $\vec{E_I}$ in the $x$-$y$ plane. Figure~\ref{figReflectRefractFields} shows the reflection-refraction diagram with the electric fields added.
+
+\begin{figure}
+    \centering
+    \tikzpicname{ReflectRefractFields}
+    \begin{tikzpicture}[scale=1]
+        \tikzset{
+            fieldarrow/.pic={
+                \draw[red, thick, ->] (-0.3, 0) -- (0.3, 0);
+            }
+        }
+        % Interface and normal
+        \draw (0,-2) -- (0,2.3) node[above] {$x = 0$};
+        \draw[dashed] (-3,0) -- (3,0);
+
+        % Incident wave
+        \draw[->, thick] (210:2.6) -- (210:1.5);
+        \draw[thick] (210:1.5) -- (0,0);
+        \node[below right] at (210:2.4) {$\vec{k_I}$};
+
+        % Reflected wave
+        \draw[->, thick] (0,0) -- (150:1.8);
+        \draw[thick] (150:1.8) -- (150:2.5);
+        \node[left] at (150:2.1) {$\vec{k_R}$};
+
+        % Transmitted wave
+        \draw[->, thick] (0,0) -- (20:2.2);
+        \draw[thick] (20:2.2) -- (20:3.2);
+        \node[right] at (20:3.2) {$\vec{k_T}$};
+
+        % Electric fields
+        \pic[rotate=-60] at (210:1.7) {fieldarrow};
+        \node[red] at (-1, -1.1) {$\vec{E_I}$};
+        \pic[rotate=60] at (150:1.7) {fieldarrow};
+        \node[red] at (-1, 1.1) {$\vec{E_R}$};
+        \pic[rotate=-70] at (20:2.5) {fieldarrow};
+        \node[red] at (2.6, 0.4) {$\vec{E_T}$};
+
+        % Angles, measured from the normal
+        \draw (180:1) arc[start angle=180, end angle=210, radius=1];
+        \node at (195:1.4) {$\theta_I$};
+        \draw (180:0.9) arc[start angle=180, end angle=150, radius=0.9];
+        \node at (165:1.4) {$\theta_R$};
+        \draw (0:1.6) arc[start angle=0, end angle=20, radius=1.6];
+        \node at (10:2.05) {$\theta_T$};
+
+        % Media
+        \node[draw] at (-3.5,2.1) {$\epsilon_{r,I}$};
+        \node[draw] at (3.5,2.1) {$\epsilon_{r,T}$};
+    \end{tikzpicture}
+    \caption{Diagram of reflection and refraction with electric fields}
+\end{figure}
+
+By considering the diagram,
+\begin{align*}
+    \vec{E_I} &= E_I \left(\sin(\theta_I) \vec{e_x} - \cos(\theta_I) \vec{e_y}\right) \\
+    \vec{E_R} &= E_R \left(\sin(\theta_I) \vec{e_x} + \cos(\theta_I) \vec{e_y}\right) \\
+    \vec{E_T} &= E_T \left(\sin(\theta_T) \vec{e_x} - \cos(\theta_T) \vec{e_y}\right) \\
+\end{align*}
+Note that the magnetic fields are all along $-\vec{e_z}$ with:
+\begin{align*}
+    \vec{B_I} &= - \frac{E_I}{v_I} \vec{e_z} & \vec{B_R} &= -\frac{E_R}{v_I} \vec{e_z} & \vec{B_T} &= -\frac{E_T}{v_T}\vec{e_z}
+\end{align*}
+The boundary conditions are:
+\begin{itemize}
+    \item perpendicular component of $\vec B$ is continuous -- this is satisfied because $\vec B$ has no perpendicular component;
+    \item parallel component of $\vec H$ is continuous -- this implies:
+        \begin{equation}
+            \frac{E_I + E_R}{v_I} = \frac{E_T}{v_T};
+            \label{eqnRefractMagnetBC}
+        \end{equation}
+    \item parallel component of $\vec E$ is continuous:
+        \begin{equation}
+            E_I \cos(\theta_I) - E_R \cos(\theta_R) = E_T\cos(\theta_T)
+            \label{eqnRefractElecBC}
+        \end{equation}
+    \item perpendicular component of $\vec D$ is continuous, this requires inclusion of relative permittivities:
+        \begin{align}
+            \epsilon_{r, I} (E_I + E_R) \sin(\theta_I) &= \epsilon_{r, T} E_T \sin(\theta_T) \\
+            n_I^2 (E_I + E_R) \sin(\theta_I) &= n_T^2 E_T \sin(\theta_T) \\
+            n_I (E_I + E_R) &= n_T E_T \\
+        \end{align}
+        where the last line is reduced by Snell's law. Note that this gives the same equation as \eqnref{eqnRefractMagnetBC}.
+\end{itemize}
+Combining equations~\ref{eqnRefractMagnetBC} and \ref{eqnRefractElecBC},
+\begin{align}
+    \frac{E_R}{E_I} &= \frac{n_I \cos(\theta_T) - n_I \cos(\theta_T)}{n_I \cos(\theta_T) + n_T\cos(\theta_I)} \label{eqnFresnelReflect} \\
+    \frac{E_T}{E_I} &= \frac{2n_I\cos(\theta_I)}{n_I \cos(\theta_T + n_T \cos(\theta_I))}. \label{eqnFresnelTransmit}
+\end{align}
+These are called the \underline{Fresnel Equations}, and give the proportion of the incident wave that is reflected or transmitted.
+
+If $n_T > n_I$, so $\theta_T \leq \theta_I$, figure~\ref{figReflectPlot} shows how the proportion of light reflected depends on the incident angle.
+
+\begin{figure}
+    \centering
+    \tikzpicname{ReflectPlot}
+    \begin{tikzpicture}[scale=1.5]
+        \draw[->] (-0.1, 0) -- (3.2, 0) node[right] {$\theta_I$};
+        \draw[->] (0, -2.1) -- (0, 2) node[above] {$E_R / E_I$};
+        \draw[domain=0:3, samples=50] plot (\x, {2.5 * cos((0.7 * \x) r)-0.8});
+
+        \draw (-0.1, 1.7) -- (0.1, 1.7)
+            node[pos=0, left] {$\frac{n_T - n_I}{n_T + n_I}$};
+        
+        \draw (-0.1, -2) -- (0.1, -2)
+            node[pos=0, left] {$-1$};
+
+        \draw (1.7787, -0.1) -- (1.7787, 0.1)
+            node[pos=0, below] {$\theta_B$};
+        
+        \draw (3, -0.1) -- (3, 0.1)
+            node[pos=0, below] {$\frac\pi2$};
+    \end{tikzpicture}
+    \caption{Diagram of how proportion of light reflected depends on incident angle}
+\end{figure}
+
+The angle $\theta_B$ in the plot is Brewster's angle, where a wave with electric field polarised parallel to the board does not reflect at all. Solving $E_R / E_I = 0$ gives:
+\begin{align*}
+    n_T \cos(\theta_I) &=n_I \cos(\theta_T) \\
+    \sin(2\theta_I) &= \sin(2\theta_T) \text{ by multiplying with Snell's law} \\
+    \implies \theta_I &= \frac\pi 2 - \theta_T \\
+    \implies \tan(\theta_I) &= \frac{n_T}{n_I} \text{ by Snell's law again}
+\end{align*}
+note that we had to reject the solution $\theta_I = \theta_T$ corresponding to no boundary.
+
+In the case of air to glass ($n_I \approx 1, n_T \approx 1.5$) we have a Brewster's angle of about $56^\circ$.
+\subsection{Total Internal Reflection}
+Consider now the case $n_I > n_T$, so $\theta_I \leq \theta_T$.
+
+In this case, Snell's law is:
+\begin{equation*}
+    \sin(\theta_T) = \frac{n_I}{n_T} \sin(\theta_I)
+\end{equation*}
+which has a peculiarity: since $\frac{n_I}{n_T} > 1$, for some values of $\theta_I$ we have that the sine is greater than $1$. This happens for $\theta_I > \theta_C$ given by:
+\begin{equation*}
+    \theta_C = \sin^{-1} \left(\frac{n_T}{n_I}\right).
+\end{equation*}
+To interpret this, we can write the components of the transmitted wave vector:
+\begin{equation*}
+    \vec{k_T} = k_{T, x} \vec{e_x} + k_{T, y} \vec{e_y}
+\end{equation*}
+Note that we have $\omega^2 = \frac{c^2}{n_T^2} \abs{\vec{k_T}}^2$ and $k_{T, y} = k_{I, y} = k_I \sin(\theta_I)$, where $k_I = \frac{\omega n_I}{c}$. By the dispersion relation, then:
+\begin{align*}
+    k_{T, x}^2 + k_{T, y}^2 &= \frac{n_T^2 \omega^2}{c^2} \\
+    \implies k_{T, x} &= \sqrt{\frac{n_T \omega^2}{c^2} - k_{T, y}^2} \\
+    &= \frac{\omega}{c} \sqrt{n_T^2 - n_I^2\sin^2(\theta_I)}
+\end{align*}
+which gives imaginary values for $\theta_I > \theta_C$. If so, write $k_{T, x} = \pm i\kappa$ where $\kappa$ is real and positive. Then,
+\begin{equation*}
+    e^{i(\vec{k_T} \cdot \vec{x} - \omega t)} = e^{\mp \kappa x} e^{i\omega / c \left(n_I \sin(\theta_I) y - ct\right)}
+\end{equation*}
+Physically, we can only have the decaying exponential, %TODO: does this only apply for infinite media?
+so we exclude the $e^{\kappa x}$ solution and keep only the decaying one. This is an example of an \underline{evanescent wave}, where we have wave propagation parallel to the surface but with exponential decay into the medium.
+
+For $\theta_I > \theta_C$, we have total internal reflection, where all the incident power is reflected. To be able to use the Fresnel equations, we replace $\frac{\omega}{c} n_T \cos(\theta_T)$ with $i\kappa$. \Eqnref{eqnFresnelReflect} then becomes:
+\begin{align*}
+    \frac{E_R}{E_I} &= \frac{n_T\cos(\theta_I) - \frac{n_I}{n_T} \frac{c}{\omega} i\kappa}{n_T \cos(\theta_I) + \frac{n_I}{n_T} \frac{c}{\omega} i\kappa} \\
+    &= \frac{\alpha^*}{\alpha}
+\end{align*}
+for $\alpha \in \C$, which therefore has modulus 1. The evanescent wave only propagates energy parallel to the surface, not into the material.
 \end{document}
