@@ -6,19 +6,20 @@ Recall $f(z) \sim g(z)$ for $z \in \C$ as $x \to z_0$ is generally only valid in
 \begin{example}[Airy equation]
     Recall the Liouville-Green solutions for large $z$:
     \begin{equation*}
-        y \sim \underbrace{Ax^{-\frac14} e^{-\frac23 x^{\frac32}}}_{\Ai} + \underbrace{Bx^{-\frac14} e^{\frac23 x^{\frac32}}}_{\operatorname{Bi}}
+        y \sim \underbrace{Ax^{-\frac14} e^{-\frac23 x^{\frac32}}}_{\Ai} + \underbrace{Bx^{-\frac14} e^{\frac23 x^{\frac32}}}_{\Bi}
         \tag{\ref{eqnAiryPosX}}
     \end{equation*}
-    If $z$ is real, $\operatorname{Bi}$ dominates, and we can neglect $\Ai$. However, if $\abs{z} \to \infty$ in $\C$ along some ray other than the real axis, $\Ai$ can be important.
+    If $z$ is real, $\Bi$ dominates, and we can neglect $\Ai$. However, if $\abs{z} \to \infty$ in $\C$ along some ray other than the real axis, $\Ai$ can be important.
 \end{example}
 Usually, on crossing a sector boundary, an exponentially small term can become exponentially large and the asymptotic approximation changes.
 
 More formally, if $f = g + (f - g)$ with $f \sim g$ in some sector of $\C$ then $f - g \ll f$ and we say that $g$ is \underline{dominant}, and $f - g$ is \underline{recessive}. At a sector boundary, $f - g$ becomes the same order as $g$, and on the other side of the boundary $f - g$ is dominant. This issue usually arises with asymptotic approximations involving exponentials (such as the Liouville-Green method).
 
 Consider a Liouville-Green approximation to an ODE:
-\begin{equation*}
+\begin{equation}
     f(z) \sim h(z) \left[Ae^{S_1(z)} + Be^{S_2(z)}\right]
-\end{equation*}
+    \label{eqnLiouvilleGreenExample}
+\end{equation}
 as $\abs{z} \to\infty$. Suppose that in some sector of $\C$, $\Re(S_2(z)) \ll \Re(S_1(z))$. Then we see that the $e^{S_2}$ component is recessive and the $e^{S_1}$ component is dominant.
 \begin{definition}{Stokes line}
     A \underline{Stokes line} is the set $\subsetselect{z \in \C}{\Re(S_1(z)) = \Re(S_2(z))}$.
@@ -29,5 +30,130 @@ Along this line,
 \end{equation*}
 The dominant and recessive terms trade places when crossing this line.
 
-There is another problem that we can encounter with asymptotic approximations of this form. Recall that $S_1$ and $S_2$ involve $\int \sqrt{Q} dx$, and so we can find issues when crossing branch cuts of $\C$.
+There is another problem that we can encounter with asymptotic approximations of this form. Recall that $S_1$ and $S_2$ involve $\int \sqrt{Q} dx$, and so we can find issues when crossing branch cuts of $\C$. Indeed, \eqnref{eqnLiouvilleGreenExample} cannot be true on all $\C$, and the constants $A$ and $B$ will need to take different values in different regions of $\C$.
+
+The way we deal with this is to choose our branch cuts to be in the region where the relevant term is maximally recessive. For example, the change in value of $B$ should occur when $\Re(S_1) - \Re(S_2)$ is maximal. This usually occurs where $\Im(S_1 - S_2) = 0$. This leads to the definition:
+
+\begin{definition}{Anti-Stokes line}
+    An \underline{anti-Stokes line} is the set:
+    \begin{equation*}
+        \subsetselect{z \in \C}{\Im(S_1) = \Im(S_2)}
+    \end{equation*}
+\end{definition}
+\begin{warning}
+    Many authors swap the terminology of Stokes and anti-Stokes lines.
+\end{warning}
+\begin{example}[Airy Function]
+    Consider the Liouville-Green approximation of the Airy function:
+    \begin{equation*}
+        y \sim Az^{-\frac14} e^{-\frac23 z^{\frac32}} + Bz^{-\frac14} e^{\frac23 z^{\frac32}}
+    \end{equation*}
+    as $\abs{z} \to \infty$. The Stokes lines have $\Re\left(z^{\frac32}\right) = 0$ which corresponds to the lines $\arg(z) = \frac\pi 3, \pi, \frac{5\pi}{3}$.
+
+    The anti-Stokes lines have $\Im\left(z^{\frac32}\right) = 0$, corresponding to $\arg(z) = 0, \frac{2\pi}{3}, \frac{4\pi}{3}$.
+
+    The two solutions of the Airy equation are $\Ai(z)$ and $\Bi(z)$. For the Airy function $\Ai(z)$, we need $A = \frac1{2\sqrt{\pi}}$ on $\C$, and:
+    \begin{equation*}
+        B =
+        \begin{cases}
+            0 & \arg(z) \in \left(-\frac23\pi, \frac23\pi\right) \\
+            \frac{i}{2\sqrt{\pi}} & \text{otherwise}
+        \end{cases}
+    \end{equation*}
+
+    This is to ensure that it does not diverge on the real axis. The function $\Bi(z)$ has:
+    \begin{align*}
+        A &=
+        \begin{cases}
+            \frac{i}{2\sqrt{\pi}} & \arg(z) \in \left(0, \frac43\pi\right) \\
+            -\frac{i}{2\sqrt{\pi}} & \arg(z) \in \left(-\frac23\pi, 0\right)
+        \end{cases} \\
+        B &= 
+        \begin{cases}
+            \frac{1}{\sqrt{\pi}} & \arg(z) \in \left(-\frac23 \pi, \frac23 \pi\right) \\
+            \frac{1}{2\sqrt{\pi}} & \text{otherwise}
+        \end{cases}
+    \end{align*}
+\end{example}
+\section{Super Asymptotics}
+An optimally truncated series is one that is truncated to retain the smallest term in the series, and discards the following terms. This is called a \underline{super-asymptotic} approximation. The error is typically $O(e^{-ax})$.
+\begin{example}[Stieltjes integral]
+    Consider:
+    \begin{equation*}
+        I(\epsilon) = \int_{0}^{\infty} \frac{e^{-t}}{1 + \epsilon t} dt
+    \end{equation*}
+    as $\epsilon \to 0$. Recall that:
+    \begin{equation*}
+        I(\epsilon) = \sum_{n = 0}^\infty (-1)^n n! \epsilon^n + E_N
+    \end{equation*}
+    where the error term was bounded:
+    \begin{equation*}
+        E_N = \int_{0}^{\infty} \frac{e^{-t} (-\epsilon t)^{N+1}}{1 + \epsilon t} dt \leq \epsilon^{N+1} (N+1)!
+    \end{equation*}
+    If we write $I(\epsilon) = \sum_{n = 0}^N a_n + E_n$, then the optimal truncation is when $\abs{a_{n+1} / a_n} > 1$, or when $(n+1)\epsilon > 1$, so set:
+    \begin{equation*}
+        N = \left\lfloor \frac1\epsilon - 1\right\rfloor \sim \frac1\epsilon
+    \end{equation*}
+    and in this case we bound $E_N$ by:
+    \begin{equation*}
+        E_N \leq \left(\frac1\epsilon\right)^{-\frac1\epsilon} \left(\frac1\epsilon\right)! = O\left(\sqrt{\epsilon} e^{-\frac1\epsilon}\right)
+    \end{equation*}
+    which is an exponentially small error.
+\end{example}
+\begin{example}[Airy function]
+    The asymptotic series for $Ai(z)$ is:
+    \begin{equation*}
+        \Ai(z) \sim \frac{e^{-\frac23 z^{\frac32}}}{4\pi^{\frac32}z^\frac14} \sum_{n = 0}^\infty \frac{\Gamma\left(n + \frac56\right) \Gamma\left(n + \frac16\right)}{n! \left(-\frac43 z^{\frac32}\right)^n}
+    \end{equation*}
+    For fixed $z$, the series diverges. We should then optimally truncate, writing the summed quantity as $c_n$ to require:
+    \begin{equation*}
+        \abs{\frac{c_n}{c_{n+1}}} < 1
+    \end{equation*}
+    which means,
+    \begin{equation*}
+        \frac{\frac43(n+1) z^{\frac32}}{\left(n + \frac56\right)\left(n + \frac16\right)} < 1
+    \end{equation*}
+    for large $n$, we set $n = N \approx \left\lfloor \frac43 z^{\frac23} \right\rfloor$.
+
+    With this truncation,
+    \begin{equation*}
+        \Ai(z) \sim \frac{e^{-\frac23 e^{\frac32}}}{4\pi^{\frac32} z^\frac14} \left[\sum_{n=0}^{N}c_n + E_N\right]
+    \end{equation*}
+    and we bound the error:
+    \begin{align*}
+        \abs{E_N} &\propto \frac{\Gamma\left(N + \frac{11}{6}\right) \Gamma\left(N + \frac56\right)}{\Gamma(N + 2) \left(\frac43 z^{\frac32}\right)^{N+1}} \\
+        &\approx \Gamma(N) \left(\frac43 z^{\frac32}\right)^{-N-1} \\
+        &\approx \Gamma(\frac42 z^{\frac32}) \left(\frac43 z^{\frac32}\right)^{-\frac43 z^{\frac32} - 1} \\
+        &\leq \left(\frac43 z^{\frac32}\right)^{-\frac32} e^{-\frac43 z^{\frac32}}
+    \end{align*}
+    which is an exponentially small error.
+\end{example}
+\section{Hyperasymptotics}
+A hyperasymptotic approximation delivers higher accuracy than a super-asymptotic series, by adding terms from an optimally truncated second series, or third series, or futher.
+\begin{example}[Stieltjes integral]
+    Starting from an optimally truncated series, with $N + 1 = \left\lfloor \frac1\epsilon\right\rfloor$, the integrand of $E_N$ is proportional to:
+    \begin{equation*}
+        \frac{e^{-t}t^{N+1}}{1 + \epsilon t}
+    \end{equation*}
+    which has a maximum governed by the quadratic equation $\epsilon t^2 + \epsilon t - \frac1\epsilon$. The solution corresponding to a maximum is at $t \approx \frac1\epsilon$. To better approximate the integrand,
+    \begin{equation*}
+        \frac{1}{1 + \epsilon t} = \frac1{2\left[1 + \frac12 (\epsilon t - 1)\right]} = \frac12 \sum_{k = 0}^M \left(-\frac12\right)^k \left(\epsilon t - 1\right)^k + E_M'
+    \end{equation*}
+    Then our new, better approximation to $I(\epsilon)$ is:
+    \begin{equation*}
+        I(\epsilon) = \sum_{n=0}^{N} (-1)^n n! \epsilon^n + \frac12 \sum_{k=0}^{M} \int_{0}^{\infty} e^{-t} (-\epsilon t)^{N+1} \left(\frac{1 - \epsilon t}{2}\right)^k dt + D_{n, m}(\epsilon)
+    \end{equation*}
+    where $D_{n, M}$ is a hyperasymptotic error term. Writing the summed quantities as:
+    \begin{equation*}
+        I(\epsilon) = \sum_{n=0}^{N} a_n + \sum_{k=0}^{M}b_n + D_{N, M}
+    \end{equation*}
+    then we actually find:
+    \begin{align*}
+        b_0 &= \frac12 a_{N+1} \\
+        b_1 &= \frac14 a_{N+1} + \frac12 a_{N+2} \\
+        b_2 &= \frac18 a_{N+1} + \frac14 a_{N+2} + \frac18 a_{N+3} \\
+        &\vdots
+    \end{align*}
+    We should then optimally truncate this new series. The best way to do this is numerically: fix $\epsilon$ and plot the error against the number of terms. Do this first for the super asymptotic series, and then fix $N$ and plot the hyper-asymptotic series. For $\epsilon = 0.1$, the super-asymptotic series reaches its minimal error of around $10^{-4}$ at $10$ terms. Next, the hyperasymptotic series reaches its own minimum of around $10^{-8}$ at around 25 terms.
+\end{example}
 \end{document}
