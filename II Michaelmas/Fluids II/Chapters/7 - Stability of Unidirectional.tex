@@ -62,9 +62,10 @@ The kinematic boundary conditions of equations~\ref{eqnKBCAbove} and \ref{eqnKBC
 Consider first the case $\rho_1 = \rho_2$.
 
 In \eqnref{eqnDBC}, note that all terms are proportional to $e^{ikx}$ except $f(t)$, so in fact $f(t) = 0$. This gives:
-\begin{equation*}
+\begin{equation}
     \sigma B_1 + i k U_1 B_1 = \sigma B_2 + i k U_2 B_2
-\end{equation*}
+    \label{eqnDBCSimple}
+\end{equation}
 Eliminating $B_1$ and $B_2$ gives:
 \begin{equation*}
     -\left(\sigma + i k U_1\right)^2 = \left(\sigma + i k U_2\right)^2
@@ -81,4 +82,67 @@ which is our \underline{dispersion relation}. Now,
 which is saying that the wave propagates at the average speed of the fluid on either side of the plate. The growth/decay term has two roots (one growing and one decaying), with the growing solution shows that the flow is unstable under small propagations in the surface structure. Furthermore, the growth rate is proportional to $k$ so the most unstable perturbations are those with the largest $k$ (small wavelengths).
 
 This sort of unbounded growth rate as $k \to \infty$ is due to the fact that the Navier-Stokes equations are mathematically ill-posed. It is resolved physically by viscosity, which becomes important at small wavelengths.
+
+The reason for this instability can be understood by considering figure~\ref{figInstabilityPressures}. This is in the frame of reference of average velocity $\frac{U_1 + U_2}{2}$. If there is a small disturbance in the medium, then the fluid above the disturbance will move faster (streamlines move closer together), which causes a pressure drop. This pressure drop forces the boundary upwards further and results in growing waves.
+
+Alternatively, we can consider advection of vorticity (see figure~\ref{figInstabilityVorticity}). On the peaks, the velocity will speed up and in the troughs it will slow down. The difference in velocity is therefore the same on both sides of the boundary, and so vorticity is advected away from point $B$ and accumulates at $A$ and $C$. The action of this vorticity is to pull the crest upwards and pull the trough downwards.
+
+Though we have just done a linear analysis, this continues in to the nonlinear regime to produce "Kelvin-Helmholtz Billows" as in figure~\ref{figKelvHelmBillows}.
+\section{Effects of Gravity and Surface Tension}
+\subsection{Stabilisation of Long Waves by Gravity}
+Suppose that $\rho_1 < \rho_2$ in the above. \Eqnref{eqnDBCSimple} becomes:
+\begin{equation}
+    \rho_1 \left(\sigma + ikU_1\right)B_1 + \rho_1 g A = \rho_2 \left(\sigma + ikU_2\right) B_2 +\rho_2 g A
+    \label{eqnDBCGravity}
+\end{equation}
+We can eliminate $B_1$ and $B_2$ as we did before to get a quadratic in $\sigma$:
+\begin{equation*}
+    \rho_1 (\sigma + ikU_1)^2 + \rho_2(\sigma + i k U_2) + (\rho_2 - \rho_1) gk = 0
+\end{equation*}
+Then (after lots of algebra):
+\begin{equation}
+    \sigma = -ik \frac{\rho_1 U_1 + \rho_2 U_2}{\rho_1 + \rho_2} \pm k\left(\frac{k \sqrt{\Delta}}{\rho_1 + \rho_2}\right)
+    \label{eqnSigmaSoln}
+\end{equation}
+where $\Delta = \rho_1\rho_2 (U_1 - U_2)^2 - (\rho_2^2 - \rho_1^2) \frac{g}{k}$. Then if $\Delta > 0$,
+\begin{equation*}
+    \pm \frac{k\sqrt{\Delta}}{\rho_1 + \rho_2}
+\end{equation*}
+and we have instability as before. If instead $\Delta < 0$, both roots for $\sigma$ are purely imaginary and so we have propagation but no growth (or decay).
+
+The sign of $\Delta$ depends on the size of $k$. If $k$ is large, then the negative term is small and $\Delta > 0$. If $k$ is small (so wavelength is large) then the negative term is large and $\Delta < 0$.
+
+Gravity stabilises long waves with:
+\begin{equation*}
+    k < \frac{\rho_2^2 - \rho_1^2}{\rho_1\rho_2} \frac{g}{(U_1 - U_2)^2}.
+\end{equation*}
+\nonexaminablesubsection{Stability of Short Waves by Surface Tension}
+If the superposed fluids are immiscible then there is a jump in pressure across the interface equal to surface tension $\gamma$ times the curvature $\kappa$ of the surface.
+
+For a roughly flat surface, $\kappa \approx \frac{\partial^{2}\eta}{\partial x^{2}} = - \eta k^2$, and so:
+\begin{equation*}
+    p_1 - p_2 = \gamma\kappa \approx -\gamma\eta k^2
+\end{equation*}
+The dynamic boundary condition~\ref{eqnDBCSimple} becomes:
+\begin{equation}
+    \rho_1 (\sigma + i k U_1)B_1 = \rho_2 (\sigma + i k U_2) B_2 + [(\rho_2 - \rho_1) g + \gamma k^2]A
+    \label{eqnDBCSurfaceTens}
+\end{equation}
+Eliminating $B_1$ and $B_2$ gives a quadratic equation in $\sigma$, which has the same form as \eqnref{eqnSigmaSoln} but now with:
+\begin{equation*}
+    \Delta = \rho_1\rho_2 (U_1 0 U_2)^2 - (\rho_1 + \rho_2) \left[\frac{(\rho_2 - \rho_1)g}{k} + \gamma k\right]
+\end{equation*}
+Then if $\rho_1 = \rho_2$, surface tension (on its own) stabilises short waves with:
+\begin{equation*}
+    k > \frac{\rho(U_1 - U_2)^2}{2\gamma}
+\end{equation*}
+Now if $\rho_1 < \rho_2$ and we have surface tension, we take the minimum value over $k$ of the negative term in $\Delta$ which is $2\sqrt{(\rho_2 - \rho_1)g\gamma}$ and occurs at:
+\begin{equation*}
+    k = \sqrt{\frac{(\rho_2 - \rho_1) g}{\gamma}}
+\end{equation*}
+so we can have stability at all wave numbers if:
+\begin{equation*}
+    (U_1 - U_2)^2 < 2 \left(\frac{1}{\rho_1} + \frac{1}{\rho_2}\right) \sqrt{(\rho_1 - \rho_2) g\gamma}.
+\end{equation*}
+If not, we expect a range of wave numbers $k$ to be unstable.
 \end{document}
