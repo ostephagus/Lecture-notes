@@ -225,19 +225,19 @@ We can represent the logic from this proof using directed graphs. If $I_R \subse
 \end{example}
 \begin{figure}
     \centering
+    \tikzpicname{4CycleGraph}
     \begin{tikzpicture}[scale=1]
         % I_A connects to I_C, I_C connects to I_A and I_B, I_B connects to itself.
     \end{tikzpicture}
     \caption{Diagram of intervals involved in the 4-cycle}
-    \label{fig4CycleGraph}
 \end{figure}
 \begin{theorem}[Sharkovsky's Theorem]
     Consider a reordered sequence of the natural numbers:
     \begin{align*}
-        &1, 2, 2^2, 2^3, \cdots \text{ to $\infty$},
+        &1, 2, 2^2, 2^3, \cdots \text{ to $\infty$}, \\
         &\text{$n$ decreasing from $\infty$} 2^n \times 9, 2^n \times 7, 2^n \times 5, 2^n \times 3 \cdots \\
-        &\cdots, 2^2 \times 9, 2^2 \times 5, 2^2 \times 3,
-        &\cdots, 2 \times 9, 2 \times 5, 2 \times 3,
+        &\cdots, 2^2 \times 9, 2^2 \times 5, 2^2 \times 3, \\
+        &\cdots, 2 \times 9, 2 \times 5, 2 \times 3, \\
         &\cdots, 9 , 7, 5, 3.
     \end{align*}
     Use the symbol $\seqlt$ to denote ordering with respect to this sequence.
@@ -275,4 +275,181 @@ In the case $\mu > 2$, the maximum point of $F$ is greater than one. We can iden
     K_1 = \left(0, \frac1\mu\right),\qquad K_2 = \left(1 - \frac1\mu, 1\right).
 \end{equation*}
 This means $F$ is chaotic.
+
+In the case $\mu \in (1, 2)$, solving $\mu(1-x^*) = x^*$ gives fixed points at $x = 0$ and $x = \frac{\mu}{1+\mu}$.
+
+Considering $J = \left[F^2\left(\frac12\right), F\left(\frac12\right)\right]$, we note:
+\begin{itemize}
+    \item points above $J$ map to below $J$;
+    \item points below $J$ iterate towards $J$;
+    \item once a trajectory reaches $J$, it stays there.
+\end{itemize}
+Consider now $F^2$ given by:
+\begin{equation*}
+    F^2(x) =
+    \begin{cases}
+        \mu^2 x & 0 \leq x \leq \frac1{2\mu} \\
+        \mu(1-\mu x) & \frac1{2\mu} < x \leq \frac12 \\
+        \mu(1-\mu (1-x)) & \frac12 < x \leq 1 - \frac1{2\mu} \\
+        \mu^2(1-x) & 1 - \frac1{2\mu} < x \leq 1
+    \end{cases}
+\end{equation*}
+This is drawn in figure~\ref{figTentMapSquared}.
+
+\begin{figure}
+    \centering
+    \tikzpicname{TentMapSquared}
+    \begin{tikzpicture}[scale=1]
+        \begin{axis}[
+                axis lines=middle,
+                axis equal image,
+                width=9cm,
+                xmin=0, xmax=1.15, ymin=0, ymax=1.15,
+                xlabel={$x_n$}, ylabel={$x_{n+2}$},
+                xlabel style={anchor=west},
+                ylabel style={anchor=south},
+                clip=false,
+                xtick={0.3333333, 0.5, 0.6666667, 1},
+                xticklabels={$\frac1{2\mu}$, $\frac12$, $1-\frac1{2\mu}$, $1$},
+                ytick={0.375, 0.75, 1},
+                yticklabels={$F^2\left(\frac12\right)$, $F\left(\frac12\right)$, $1$},
+            ]
+            % The line x_{n+2} = x_n
+            \addplot[dashed, domain=0:1.05, samples=2] {x}
+                node[right, font=\small] {$x_{n+2} = x_n$};
+            % F^2(x)
+            \addplot[blue!65!black, thick, domain=0:1/3, samples=2] {2.25*x};
+            \addplot[blue!65!black, thick, domain=1/3:1/2, samples=2] {1.5*(1-1.5*x)};
+            \addplot[blue!65!black, thick, domain=1/2:2/3, samples=2] {1.5*(1-1.5*(1-x))};
+            \addplot[blue!65!black, thick, domain=2/3:1, samples=2] {2.25*(1-x)};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Diagram of $F^2$ for the Tent Map ($\mu = 1.5$)}
+\end{figure}
+
+Note that the fixed points of $F$ are also fixed points of $F^2$. Start at $x_0 = \frac{\mu}{1+\mu}$ and consider the points that map to this:
+\begin{align*}
+    x_{-1} &= \frac{1}{1+\mu} \\
+    x_{-2} &= 1 - \frac{1}{\mu(1+\mu)}
+\end{align*}
+
+Considering $[x_0, x_{-2}]$, we find that $F^2$ acts as its own tent map on $[x_0, x_{-2}]$. It has relative maximum $\frac{\mu^2}{2}$, and so the function $F^2$ on $[x_0, x_{-2}]$ has a horseshoe for $\mu \geq \sqrt{2}$. In general, repeating this procedure for further applications of $F$, if $\mu \geq 2^{2^{-n}}$ then $F^{2^n}$ has a horseshoe. From this it follows that if $\mu > 1$ then the map is chaotic.
+
+In summary, for the tent map,
+\begin{itemize}
+    \item $\mu > 1$ implies chaos;
+    \item $\mu = 1$ gives a line of fixed points;
+    \item $\mu < 1$ implies convergence of all points to $0$.
+\end{itemize}
+%TODO: Get an image of the bifurcation diagram for the tent map -- see notes.
+This route to chaos is unusual. 
+\section{Unimodal Maps and the Logistic Map}
+\begin{definition}{Unimodal map}
+    A \underline{unimodal map} on an interval $[a, b]$ is a continuous map $F : [a, b] \mapsto [a, b]$ such that:
+    \begin{itemize}
+        \item $F(a) = F(b) = a$
+        \item for some $c \in (a, b)$, $F$ is strictly increasing in $[a, c)$ and strictly decreasing in $(c, b]$.
+    \end{itemize}
+\end{definition}
+
+Consider the logistic map, with parameter $r < 4$:
+\begin{equation*}
+    x_{n+1} = rx_n(1-x_n).
+\end{equation*}
+This give a parabola, with maximum at $\frac r 4$.
+
+An uninteresting case is $r \in (0, 1)$. This has a single, stable fixed point at $x = 0$.
+
+In the case $r \in (1, 3)$, we find a second fixed point at $x^* = \frac{r-1}{r}$. The derivative is $F'(x^*) = 2-r$, which is less than one in magnitude for $r < 3$, and is therefore stable.
+
+\begin{figure}
+    \centering
+    \tikzpicname{LogisticMapCases}
+    \begin{tikzpicture}[scale=1]
+        \pgfplotsset{
+            logistic panel/.style={
+                axis lines=middle,
+                axis equal image,
+                width=3.9cm,
+                anchor=south west,
+                xmin=0, xmax=1.15, ymin=0, ymax=1.15,
+                xlabel={$x_n$}, ylabel={$x_{n+1}$},
+                xlabel style={anchor=west, font=\small},
+                ylabel style={anchor=south east, font=\small},
+                ytick={1}, yticklabels={$1$},
+                tick label style={font=\footnotesize},
+                title style={font=\small},
+                clip=false,
+            }
+        }
+        % r < 1
+        \begin{axis}[
+                logistic panel,
+                at={(0cm,0cm)},
+                title={$r < 1$},
+                xtick={1}, xticklabels={$1$},
+            ]
+            \addplot[dashed, domain=0:1.05, samples=2] {x};
+            \addplot[blue!65!black, thick, domain=0:1, samples=101] {0.8*x*(1-x)};
+            \addplot[red!80!black, only marks, mark=*, mark size=1.8pt] coordinates {(0,0)};
+        \end{axis}
+        % 1 < r < 3
+        \begin{axis}[
+                logistic panel,
+                at={(4.3cm,0cm)},
+                title={$1 < r < 3$},
+                xtick={0.6, 1}, xticklabels={$x^*$,$1$},
+            ]
+            \addplot[dashed, domain=0:1.05, samples=2] {x};
+            \addplot[blue!65!black, thick, domain=0:1, samples=101] {2.5*x*(1-x)};
+            \addplot[red!80!black, only marks, mark=*, mark size=1.8pt] coordinates {(0,0) (0.6,0.6)};
+        \end{axis}
+        % r > 3
+        \begin{axis}[
+                logistic panel,
+                at={(8.6cm,0cm)},
+                title={$r > 3$},
+                xtick={0.6970, 1}, xticklabels={$x^*$,$1$},
+            ]
+            \addplot[dashed, domain=0:1.05, samples=2] {x};
+            \addplot[blue!65!black, thick, domain=0:1, samples=101] {3.3*x*(1-x)};
+            \addplot[red!80!black, only marks, mark=*, mark size=1.8pt] coordinates {(0,0) (0.6970,0.6970)};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Diagram of the Logistic Map for $r = 0.8$, $r = 2.5$ and $r = 3.3$, with the fixed points marked in red}
+\end{figure}
+
+At $r = 3$, we have $F'(x^*) = -1$ and so $F$ has a period-doubling bifurcation at $x^*$. Considering $F^2$, we find that this has a pitchfork bifurcation.
+
+For $r > 3$, we see that a 2-cycle forms. We want to find the points of the 2-cycle so solve $F^2(x) = x$. Note that the fixed points of $F$ will also be fixed points of $F^2$, so we can factor these out to make the expression easier to solve.
+\begin{align*}
+    F^2(x) &= x \\
+    r^2 x(1-x) \left[1 - rx(1-x)\right] &= x \\
+    x^2 + \frac{r+1}{r} x + \frac{1+r}{r^2} &= 0
+\end{align*}
+which gives us the points on the 2-cycle, $p$ and $q$.
+
+Note that the stability of the 2-cycle can be found: %TODO: WHY?
+\begin{equation*}
+    (F^2)' = F'(p)F'(q) = r(1-2p)r(1-2q) = r^2\left[1-2(p+q) + 4pq\right] = -r^2 + 2r + 4
+\end{equation*}
+Then this means $(F^2)' = -1$ at $r = 1 + \sqrt{6}$ which is approximately $3.45$. 
+
+This process repeats. For successive values of $r$, we find further period-doubling bifurcations:
+\begin{itemize}
+    \item $r_1 = 3$ gives a 2-cycle,
+    \item $r_2 = 3.449$ gives a 4-cycle,
+    \item $r_3 = 3.544$ gives an 8-cycle,
+    \item $r_4 = 3.564$ gives a 16-cycle
+\end{itemize}
+In fact, by $3.57$ we find chaos.
+
+The Feigenbaum constant $\delta = 4.6692$ is the limit of the ratio of differences:
+\begin{equation*}
+    \lim_{n \to \infty} \frac{r_n - r_{n-1}}{r_{n+1} - r_n} = \delta
+\end{equation*}
+\begin{remarks}
+    \item $\delta$ is universal for any unimodal map with a quadratic maximum.
+    \item The tent map is not one of these (its maximum is very degenerate because its derivative is discontinuous).
+\end{remarks}
 \end{document}

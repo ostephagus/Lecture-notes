@@ -1,31 +1,48 @@
 \documentclass[../Main.tex]{subfiles}
 
 \begin{document}
-%TODO: How are we defining a map??
-Consider:
-\begin{equation*}
-    \vec{x_{n+1}} + \vec{F}(\vec{x_n})
-\end{equation*}
-where $\vec{F} : \R^n \mapsto \R^n$.
+\begin{definition}{Map}
+    Let $\vec F : \R^n \mapsto \R^n$. Then $\vec{F}$ induces a \underline{map} on $\R^n$ defined by:
+    \begin{equation*}
+        \vec{x_{n+1}} = \vec F(\vec{x_n}).
+    \end{equation*}
+\end{definition}
 
 An obvious example of this is the discretisation of ODEs, if $\dvec{x} = \vec f(\vec x)$ then we can discretise as $\vec{X_{n+1}} = \vec{X_n} + \delta t f(\vec{x_n})$. Such maps can also occur in systems with discrete timing (this occurs in field like electronics and economics). We can also consider projections in high-dimensional space, where $\vec{X_n}$ are the points at which a high-dimensional system crosses a lower-dimensional plane.
 \section{Motivational Examples of Maps}
-\begin{example}[Logisic Map]
+\begin{example}[Logistic Map]
     \label{exLogisticMap}
     Consider the map:
     \begin{equation}
         x_{n+1} = \mu x_n(1-x_n)
         \label{eqnLogisticMap}
     \end{equation}
-    which gives a parabola in the $x_n$-$x_{n+1}$ plane. See figure~\ref{figLogisticMap}. The way we read such a diagram is to start at a point $x_1$, move right to the line $x_{n+1} = x_n$, then move up to find $x_2$. Continuing the process, we see that there is an interesting fixed point where the straight line crosses the parabola.
+    which gives a parabola in the $x_n$-$x_{n+1}$ plane. See figure~\ref{figLogisticMap}. The way we read such a diagram is to start at a point $x_1$, move up/down to the curve $x_{n+1} = F(x_n)$, then move across to the line $x_{n+1} = x_n$ to find $x_2$. Continuing the process, we see that there is an interesting fixed point where the straight line crosses the parabola.
 \end{example}
 \begin{figure}
     \centering
     \tikzpicname{LogisticMap}
     \begin{tikzpicture}[scale=1]
-        
+        \begin{axis}[
+                axis lines=middle,
+                axis equal image,
+                width=9cm,
+                xmin=0, xmax=1.15, ymin=0, ymax=1.15,
+                xlabel={$x_n$}, ylabel={$x_{n+1}$},
+                xlabel style={anchor=west},
+                ylabel style={anchor=south},
+                clip=false,
+                xtick={0.5,1}, xticklabels={$\frac12$,$1$},
+                ytick={0.7,1}, yticklabels={$\frac{\mu}{4}$,$1$},
+            ]
+            % The line x_{n+1} = x_n
+            \addplot[dashed, domain=0:1.05, samples=2] {x}
+                node[right, font=\small] {$x_{n+1} = x_n$};
+            % F(x)
+            \addplot[blue!65!black, thick, domain=0:1, samples=101] {2.8*x*(1-x)};
+        \end{axis}
     \end{tikzpicture}
-    \caption{Diagram of the Logistic Map}
+    \caption{Diagram of the Logistic Map ($\mu = 2.8$)}
 \end{figure}
 \begin{example}[Tent Map]
     \label{exTentMap}
@@ -34,12 +51,38 @@ An obvious example of this is the discretisation of ODEs, if $\dvec{x} = \vec f(
         x_{n+1} =
         \begin{cases}
             \mu x_n & 0 \leq x_n \leq \frac12 \\
-            \mu(1-x_n) & \frac12 < x \leq 1
+            \mu(1-x_n) & \frac12 < x_n \leq 1
         \end{cases}
         \label{eqnTentMap}
     \end{equation}
     We see that this map has a fixed point for $\mu > 1$.
 \end{example}
+\begin{figure}
+    \centering
+    \tikzpicname{TentMap}
+    \begin{tikzpicture}[scale=1]
+        \begin{axis}[
+                axis lines=middle,
+                axis equal image,
+                width=9cm,
+                xmin=0, xmax=1.15, ymin=0, ymax=1.15,
+                xlabel={$x_n$}, ylabel={$x_{n+1}$},
+                xlabel style={anchor=west},
+                ylabel style={anchor=south},
+                clip=false,
+                xtick={0.5,1}, xticklabels={$\frac12$,$1$},
+                ytick={0.8,1}, yticklabels={$\frac{\mu}{2}$,$1$},
+            ]
+            % The line x_{n+1} = x_n
+            \addplot[dashed, domain=0:1.05, samples=2] {x}
+                node[right, font=\small] {$x_{n+1} = x_n$};
+            % F(x)
+            \addplot[blue!65!black, thick, domain=0:0.5, samples=2] {1.6*x};
+            \addplot[blue!65!black, thick, domain=0.5:1, samples=2] {1.6*(1-x)};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Diagram of the Tent Map ($\mu = 1.6$)}
+\end{figure}
 \begin{example}[Rotation Map]
     \label{exRotMap}
     Consider a map:
@@ -48,13 +91,41 @@ An obvious example of this is the discretisation of ODEs, if $\dvec{x} = \vec f(
     \end{equation*}
     We see that if $\omega$ is rational then we get a periodic solution (with period the denominator). If $\omega$ is irrational then we do not get a periodic solution.
 \end{example}
+\begin{figure}
+    \centering
+    \tikzpicname{RotationMap}
+    \begin{tikzpicture}[scale=1]
+        \begin{axis}[
+                axis lines=middle,
+                axis equal image,
+                width=9cm,
+                xmin=0, xmax=1.15, ymin=0, ymax=1.15,
+                xlabel={$x_n$}, ylabel={$x_{n+1}$},
+                xlabel style={anchor=west},
+                ylabel style={anchor=south},
+                clip=false,
+                xtick={0.7,1}, xticklabels={$1-\omega$,$1$},
+                ytick={0.3,1}, yticklabels={$\omega$,$1$},
+            ]
+            % The line x_{n+1} = x_n
+            \addplot[dashed, domain=0:1.05, samples=2] {x}
+                node[right, font=\small] {$x_{n+1} = x_n$};
+            % F(x)
+            \addplot[blue!65!black, thick, domain=0:0.7, samples=2] {x+0.3};
+            \addplot[blue!65!black, thick, domain=0.7:1, samples=2] {x-0.7};
+            \addplot[blue!65!black, only marks, mark=*] coordinates {(0,0.3) (0.7,0)};
+            \addplot[blue!65!black, only marks, mark=*, mark options={fill=white}] coordinates {(0.7,1) (1,0.3)};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Diagram of the Rotation Map ($\omega = 0.3$)}
+\end{figure}
 \begin{example}[Sawtooth (Bernoulli shift) map]
     \label{exSawToothMap}
     Consider a map:
     \begin{equation*}
         x_{n+1} = 2x_n \mod 1
     \end{equation*}
-    Then this has a fixed point at $(1, 1)$. If we write $x_n$ in binary,
+    Then this has a fixed point at $(0, 0)$. If we write $x_n$ in binary,
     \begin{equation*}
         x_n = 0.a_1a_2a_3\cdots
     \end{equation*}
@@ -69,11 +140,39 @@ An obvious example of this is the discretisation of ODEs, if $\dvec{x} = \vec f(
         \item be aperiodic if $x_0$ is irrational.
     \end{itemize}
 \end{example}
+\begin{figure}
+    \centering
+    \tikzpicname{SawtoothMap}
+    \begin{tikzpicture}[scale=1]
+        \begin{axis}[
+                axis lines=middle,
+                axis equal image,
+                width=9cm,
+                xmin=0, xmax=1.15, ymin=0, ymax=1.15,
+                xlabel={$x_n$}, ylabel={$x_{n+1}$},
+                xlabel style={anchor=west},
+                ylabel style={anchor=south},
+                clip=false,
+                xtick={0.5,1}, xticklabels={$\frac12$,$1$},
+                ytick={1}, yticklabels={$1$},
+            ]
+            % The line x_{n+1} = x_n
+            \addplot[dashed, domain=0:1.05, samples=2] {x}
+                node[right, font=\small] {$x_{n+1} = x_n$};
+            % F(x)
+            \addplot[blue!65!black, thick, domain=0:0.5, samples=2] {2*x};
+            \addplot[blue!65!black, thick, domain=0.5:1, samples=2] {2*x-1};
+            \addplot[blue!65!black, only marks, mark=*] coordinates {(0,0) (0.5,0)};
+            \addplot[blue!65!black, only marks, mark=*, mark options={fill=white}] coordinates {(0.5,1) (1,1)};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Diagram of the Sawtooth Map}
+\end{figure}
 \begin{example}[Baker Map]
     Consider the two-dimensional map:
     \begin{align*}
-        x_n &= 2x_n \mod 1 \\
-        y_n &= \begin{cases}
+        x_{n+1} &= 2x_n \mod 1 \\
+        y_{n+1} &= \begin{cases}
             \frac12 y_n & 0 \leq x_n < \frac12 \\
             \frac12 (y_n + 1) & \frac12 \leq x_n \leq 1
         \end{cases}
