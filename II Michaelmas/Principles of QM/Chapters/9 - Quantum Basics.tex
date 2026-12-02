@@ -90,4 +90,72 @@ For an observable $Q$ acting only on $U$, we then have:
 \begin{equation*}
     \E{Q} = \tr_U(Q_{\overline\rho}).
 \end{equation*}
+\section{EPR Experiments and Bell's Inequality}
+The EPR (Einstein-Podolsky-Rosen) thought experiement (in modern language): consider two spin-$\frac12$ particles produced in an entangled state:
+\begin{equation*}
+    \state = \frac1{\sqrt{2}} = \left(\upst\dnst - \dnst\upst\right)
+\end{equation*}
+The components of spin $\vec\sigma^A$ and $\vec\sigma^B$ are to be measured by experimenters Alice (A) and Bob (B), in some order. However, since spin is not affected by the position of each particle, the particles can be carried arbitrarily far away in space without affecting $\state$. Therefore, if Alice measures $\sigma_z^A$ and gets the result $1$, she knows that Bob will subsequently get the result $-1$ for a measurement of $\sigma_z^B$ with probability $1$, because her measurement has collapsed the state $\state \to \upst\dnst$. Bob does not know this, which seems like a violation of causality, but this is resolved because Alice must still send a signal to Bob.
+
+Our background question for this chapter returns -- could the spin be decided when the particles were created, but we simply do not know it and have to rely on a probabilistic interpretation before a measurement is taken? Could such a classical distribution explain results in QM?
+
+Consider measuring different components of $\vec\sigma$ for a single spin-$\frac12$ particle. In particular, for an angle $\theta$ consider:
+\begin{equation*}
+    \sigma_\theta = \vec{n} \cdot \vec{\sigma} = \begin{pmatrix}\sin\theta \\ 0 \\ \cos\theta\end{pmatrix} \cdot \vec\sigma
+\end{equation*}
+Then this has eigenstates:
+\begin{align*}
+    \ket{\uparrow_\theta} &= \cos\frac\theta2 \upst + \sin\frac\theta2 \dnst \\
+    \ket{\downarrow_\theta} &= -\sin\frac\theta2 \upst + \cos\frac\theta2 \dnst.
+\end{align*}
+Note the following inner products:
+\begin{align*}
+    \abs{\inn{\uparrow_\theta}{\uparrow}}^2 &= \abs{\inn{\downarrow_\theta}{\downarrow}} = \cos^2 \frac\theta2 \\
+    \abs{\inn{\uparrow_\theta}{\downarrow}}^2 &= \abs{\inn{\downarrow_\theta}{\uparrow}} = \sin^2 \frac\theta2
+\end{align*}
+These results depend only on the angle $\theta$ between $\vec{n}$ and $\vec{e_z}$, so for eigenstates of $\sigma_\theta$ and $\sigma_\phi$, we have as above but for the difference $(\theta -\phi)$.
+
+Now return to the two-particle system, and note that because $\state$ is spin-0, the state is invariant under rotation and can be written as:
+\begin{equation*}
+    \state = \frac1{\sqrt{2}} \left(\ket{\uparrow_\theta} \ket{\downarrow_\theta} - \ket{\downarrow_\theta} \ket{\uparrow_\theta}\right)
+\end{equation*}
+for any $\theta$. We can now calculate the probability for any given outcomes when Alice measures one of $\sigma_z^A, \sigma_\theta^A, \sigma_\phi^A$ then Bob measures one of $\sigma_z^B, \sigma_\theta^B, \sigma_\phi^B$.
+
+For example, if Alice measures $\sigma_z^A = 1$ (with probability $\frac12$), this collapses $\state$ to $\upst\dnst$ and so if Bob measures $\sigma_\theta^B$ to be $-1$ then this has probability $\cos^2\frac\theta2$. The total probability is then:
+\begin{equation*}
+    P(\sigma_z^A = 1, \sigma_\theta^B = -1) = \frac12 \cos^2\frac\theta2
+\end{equation*}
+Some other probabilities are useful:
+\begin{align*}
+    P(\sigma_z^A = -1, \sigma_\phi^B = 1) &= \frac12 \cos^2\frac\phi2 \\
+    P(\sigma_\theta^A = 1, \sigma_\phi^B = 1) &= \frac12 \sin^2 \left(\frac{\theta - \phi}{2}\right)
+\end{align*}
+Our key question can now be formulated as: \textit{could there exist classical variables $s_z^A, s_\theta^A, s_\phi^A, s_z^B, s_\theta^B, s_\phi^B$ taking values $\pm 1$ according to some probability distribution with values assigned as the particles are created, which reproduces the QM results?}
+
+We can first make the simplification that Bob's measurement is always the opposite of Alice's measurement (due to anti-correlation of spins in the state). Therefore, we can limit attention to $s_z^A, s_\theta^A, s_\phi^A$. Then probability distribution can be written in terms of $P(s_z^A, s_\theta^A, s_\phi^A)$.
+\begin{align*}
+    P(s_\theta^A = 1, s_\phi^A = -1) &= p(1, 1, -1) + p(-1, 1, -1) \\
+    &\leq p(1, 1, -1) + p(1, 1, 1)\\
+    &\qquad + p(-1, 1, -1) + p(-1, -1, -1) \\
+    &= P(s_z^A = 1, s_\theta^A = 1) + p(s_z^A = -1, s_\phi^A = -1)
+\end{align*}
+To compare to the QM measurements, re-express in terms of one measurement by Alice and then one by Bob:
+\begin{equation*}
+    P(s_\theta^A = 1, s_\phi^B = 1) \leq P(s_z^a = 1, s_\theta^B = -1) + P(s_z^a = -1, s_\phi^B = 1)
+    \label{eqnBellsIneq}
+\end{equation*}
+which is Bell's Inequality, which a classical probability distribution must satisfy. We can now compare to the QM results:
+\begin{align*}
+    P(s_\theta^A = 1, s_\phi^B = 1) &\leq P(s_z^a = 1, s_\theta^B = -1) + P(s_z^a = -1, s_\phi^B = 1) \\
+    \iff \frac12 \sin^2 \left(\frac{\theta - \phi}{2}\right) &\leq \frac12 \cos^2\frac\theta2 + \frac12 \cos^2 \frac\phi2
+\end{align*}
+which is not true for all $\theta$ and $\phi$, which we can see by taking $\theta = \frac{3\pi}{4}, \phi = \frac{3\pi}{2}$ and get:
+\begin{align*}
+    -\left(\cos^2\left(\frac{3\pi}{8}\right) - \sin^2 \left(\frac{3\pi}{8}\right)\right) &\leq \cos^2\left(\frac{3\pi}{4}\right) \\
+    \iff \cos\left(\frac{3\pi}{4}\right) \leq \cos^2\left(\frac{3\pi}{4}\right) \\
+    \iff \frac1{\sqrt{2}} &\leq \frac12
+\end{align*}
+which is false.
+
+We conclude that this approach of an underlying classical distribution cannot reproduce quantum mechanics, and leads to a difference that can be experimentally tested. With the assumptions we see that the indeterminate nature of the quantum mechanical state is inescapable.
 \end{document}
