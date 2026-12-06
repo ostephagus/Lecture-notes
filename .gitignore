@@ -1,0 +1,18 @@
+*
+!*/
+!*.tex
+!*.png
+!*.jpg
+!*.webp
+!*.bib
+!*.dat
+!**/tikz/**
+
+# Ignore log files even when in the tikz directory
+*.log
+
+# Git hooks
+!.githooks/*
+
+# Track this file
+!/.gitignore
