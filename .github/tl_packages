@@ -1,1 +1,77 @@
-scheme-full
+# TeX Live packages for CI. If a new \usepackage or TikZ library breaks the
+# build, add the package that provides it (tlmgr search --global --file name.sty).
+
+# Engine, build tool, format and hyphenation
+latex-bin
+latexmk
+latex
+latexconfig
+hyphen-english
+kpathsea
+
+# Loaded by lecturenotes.sty
+amsfonts
+amsmath
+babel
+babel-english
+changepage
+datetime2
+datetime2-english
+etoolbox
+fancyhdr
+framed
+graphics
+graphics-cfg
+graphics-def
+hyperref
+pgf
+pgfplots
+subfiles
+tikz-3dplot
+tools
+xcolor
+xstring
+
+# Loaded by individual courses
+diagbox
+jknapltx    # mathrsfs
+nicematrix
+rsfs        # fonts for mathrsfs
+scalerel
+
+# Fonts
+cm
+cm-super
+ec
+fontname
+
+# Dependencies of the packages above
+atbegshi
+atveryend
+auxhook
+bigintcalc
+bitset
+epstopdf-pkg
+gettitlestring
+hycolor
+iftex
+import
+infwarerr
+intcalc
+kvdefinekeys
+kvoptions
+kvsetkeys
+l3kernel
+l3packages
+letltxmacro
+ltxcmds
+mptopdf
+pdfescape
+pdftexcmds
+pict2e
+refcount
+rerunfilecheck
+tracklang
+uniquecounter
+url
+xkeyval

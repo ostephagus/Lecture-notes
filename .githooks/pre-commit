@@ -1,0 +1,14 @@
+#!/bin/sh
+# Keep .github/tl_packages up to date. Never blocks a commit.
+# Enable once per clone with: git config core.hooksPath .githooks
+
+list=.github/tl_packages
+
+if ! git diff --quiet -- "$list"; then
+    echo "tl_packages: has unstaged edits, so not updating it"
+elif python .githooks/update_tl_packages.py; then
+    git add -- "$list"
+else
+    echo "tl_packages: update failed, committing without it"
+fi
+exit 0
