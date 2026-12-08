@@ -453,7 +453,46 @@ In the case of $a = 1$, we find a supercritical Hopf bifurcation, and $a = -1$ c
     \centering
     \tikzpicname{Hopf}
     \begin{tikzpicture}[scale=1]
-        \node at (0, 0) {TODO}; %TODO
+        % Each ellipse is a periodic orbit in the (x, y) plane, seen in perspective
+        % at the value of mu where it sits on the horizontal axis.
+
+        % Supercritical Hopf
+        \begin{scope}
+            \draw[->] (-2, 0) -- (2.3, 0) node[right] {$\mu$};
+            \draw[->] (0, -2) -- (0, 2) node[above] {$x$};
+
+            % Fixed point at the origin: stable for mu < 0, unstable for mu > 0
+            \draw[blue] (-2, 0) -- (0, 0);
+            \draw[dashed, blue] (0, 0) -- (2, 0);
+
+            % Stable limit cycles, of radius sqrt(mu)
+            \draw[blue] plot[domain=0:1.4142, samples=50, smooth] ({\x*\x}, {\x});
+            \draw[blue] plot[domain=0:1.4142, samples=50, smooth] ({\x*\x}, {-\x});
+            \foreach \t in {0.6, 0.9, 1.2, 1.4} {
+                \draw[blue] ({\t*\t}, 0) ellipse [x radius=0.2, y radius=\t];
+            }
+
+            \node[below] at (0, -2) {Supercritical};
+        \end{scope}
+
+        % Subcritical Hopf
+        \begin{scope}[shift={(6.5, 0)}]
+            \draw[->] (-2, 0) -- (2.3, 0) node[right] {$\mu$};
+            \draw[->] (0, -2) -- (0, 2) node[above] {$x$};
+
+            % Fixed point at the origin: stable for mu < 0, unstable for mu > 0
+            \draw[blue] (-2, 0) -- (0, 0);
+            \draw[dashed, blue] (0, 0) -- (2, 0);
+
+            % Unstable limit cycles, of radius sqrt(-mu)
+            \draw[dashed, blue] plot[domain=0:1.4142, samples=50, smooth] ({-\x*\x}, {\x});
+            \draw[dashed, blue] plot[domain=0:1.4142, samples=50, smooth] ({-\x*\x}, {-\x});
+            \foreach \t in {0.6, 0.9, 1.2, 1.4} {
+                \draw[dashed, blue] ({-\t*\t}, 0) ellipse [x radius=0.2, y radius=\t];
+            }
+
+            \node[below] at (0, -2) {Subcritical};
+        \end{scope}
     \end{tikzpicture}
     \caption{Diagram of supercritical and subcritical Hopf bifurcations}
 \end{figure}

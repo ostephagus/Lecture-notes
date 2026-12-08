@@ -55,7 +55,7 @@ An obvious example of this is the discretisation of ODEs, if $\dvec{x} = \vec f(
         \end{cases}
         \label{eqnTentMap}
     \end{equation}
-    We see that this map has a fixed point for $\mu > 1$.
+    We see that this map has a fixed point for $\mu > 1$. We will revisit this in the chaos chapter.
 \end{example}
 \begin{figure}
     \centering
@@ -177,7 +177,6 @@ An obvious example of this is the discretisation of ODEs, if $\dvec{x} = \vec f(
             \frac12 (y_n + 1) & \frac12 \leq x_n \leq 1
         \end{cases}
     \end{align*}
-    %TODO: Draw the stretch/stack diagram.
 \end{example}
 \section{Stability of Maps}
 \subsection{Definitions}
@@ -284,7 +283,7 @@ Then fixed points occur at $x_n = \pm \sqrt{-\frac{6f_{x\mu}}{f_{xxx}}\mu}$ and 
     x_{n+1} = x_n + x_n(\mu - ax_n)^2
 \end{equation*}
 with $a = \pm 1$. This corresponds to a pitchfork bifurcation.
-\subsection{One-Dimensional Bifurcations with Negative Eigenvalue}
+\subsection{Period-Doubling Bifurcations}
 For $\lambda = -1$, we get some different behaviour. Assume that $F(0;\mu) = 0$, and now $F_x(0;0) = -1$.
 
 In the previous subsection we found it was appropriate to use the scaling $x_n \sim \mu^{\frac12}$ to know which terms to keep.
@@ -318,5 +317,7 @@ That is, the point is stable for $A\mu > 0$ and unstable for $A\mu < 0$. For $x_
 \end{align*}
 Then this has the opposite stability as $0$, $A\mu > 0$ gives an unstable periodic orbit, and $A\mu < 0$ gives an unstable periodic orbit.
 
-Note that this period doubling bifurcation occurs for any setup with $\lambda < 0$.
+Note that this period doubling bifurcation occurs for any setup with $\lambda < 0$. For $F^2$ we usually get a pitchfork bifurcation (though other degenerate cases can occur).
+
+We may then find further period-doubling bifurcations that turn the 2-cycle into a 4-cycle, and so on. For further detail see section~\ref{secUnimodalMaps}.
 \end{document}

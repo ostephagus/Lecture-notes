@@ -10,8 +10,8 @@ Chaos generally involves:
 It is impossible to make long-time predictions for chaotic systems, because any small error in the initial measurement will be propagated into a much larger error in the eventual solution.
 \subsection{D-Chaos}
 \begin{definition}{Sensitive dependence on initial conditions}
-    Consider a continuous map $F : I \mapsto I$ of a bounded interval $I \subset R$ onto itself. Let $\Lambda$ be a set invariant under $F$. $F$ has \underline{sensitive dependence on}\\\underline{initial conditions} (SDIC) on $\Lambda$ if, for any $\epsilon > 0$ and any $x \in \Lambda$, there exists $y \in \Lambda, \delta > 0$ and $n \in \N$ such that $\abs{x - y} < \epsilon$ and $\abs{F^n(x) - F^n(y)} > \delta$.
-\end{definition} %TODO: check -- I wonder if we can choose any $\delta$ and then it is $n(\delta)$.
+    Consider a continuous map $F : I \mapsto I$ of a bounded interval $I \subset R$ onto itself. Let $\Lambda$ be a set invariant under $F$. $F$ has \underline{sensitive dependence on}\\\underline{initial conditions} (SDIC) on $\Lambda$ if there exists $\delta > 0$ such that, for any $\epsilon > 0$ and any $x \in \Lambda$, there exist $y \in \Lambda$ and $n \in \N$ such that $\abs{x - y} < \epsilon$ and $\abs{F^n(x) - F^n(y)} > \delta$.
+\end{definition}
 \begin{definition}{Topological transitivity}
     With $F$ as above defined, it is \underline{topologically transitive} (TT) on $\Lambda$ if for any non-empty open sets $U, V \subset \Lambda$, there exists $n > 0$ such that $F^n(U) \cap V \neq \emptyset$.
 \end{definition}
@@ -53,10 +53,51 @@ It is impossible to make long-time predictions for chaotic systems, because any 
 \begin{definition}{Horseshoe}
     $F : I \mapsto I$ has a \underline{horseshoe} if there exists an open interval $J \subseteq I$ and disjoint open subsets $K_0, K_1 \subset J$ such that $F(K_i) = J$ for $i = 0$ and $1$.
 \end{definition}
+We will often find it useful to have figure~\ref{figHorseshoe} in mind when looking for horseshoes. Note, however, that this is not the most general picture.
+\begin{figure}
+    \centering
+    \tikzpicname{Horseshoe}
+    \begin{tikzpicture}[scale=1]
+        \begin{axis}[
+                axis lines=middle,
+                axis equal image,
+                width=9cm,
+                xmin=0, xmax=1.15, ymin=0, ymax=1.3,
+                xlabel={$x_n$}, ylabel={$x_{n+1}$},
+                xlabel style={anchor=west},
+                ylabel style={anchor=south},
+                xtick=\empty, ytick=\empty,
+                clip=false,
+            ]
+            % The line x_{n+1} = x_n
+            \addplot[dashed, domain=0:1.05, samples=2] {x}
+                node[right, font=\small] {$x_{n+1} = x_n$};
+            % F(x), a parabola with maximum above the top of J
+            \addplot[blue!65!black, thick, domain=0:1, samples=101] {4.8*x*(1-x)};
+
+            % Projections of the points where F = 1 onto the x-axis
+            \draw[dotted] (axis cs:0,1) -- (axis cs:1,1);
+            \draw[dotted] (axis cs:0.2959,1) -- (axis cs:0.2959,0);
+            \draw[dotted] (axis cs:0.7041,1) -- (axis cs:0.7041,0);
+
+            % K_0 and K_1 on the x-axis
+            \draw[|-|, thick, red!80!black] (axis cs:0,-0.07) -- (axis cs:0.2959,-0.07)
+                node[midway, below] {$K_0$};
+            \draw[|-|, thick, red!80!black] (axis cs:0.7041,-0.07) -- (axis cs:1,-0.07)
+                node[midway, below] {$K_1$};
+
+            % J on both axes
+            \draw[|-|, thick, green!50!black] (axis cs:0,-0.24) -- (axis cs:1,-0.24)
+                node[midway, below] {$J$};
+            \draw[|-|, thick, green!50!black] (axis cs:-0.07,0) -- (axis cs:-0.07,1)
+                node[midway, left] {$J$};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Diagram of a horseshoe, with $F$ a parabola. Both $K_0$ and $K_1$ are mapped onto all of $J$.}
+\end{figure}
 \begin{definition}{G-Chaos}
     A map $x_{n+1} = F(x_n)$ is \underline{G-chaotic} if $F^n$ has a horseshoe for some $n \geq 1$.
 \end{definition}
-% TODO: diagram?
 \section{Sawtooth Map}
 Recall the sawtooth map,
 \begin{equation*}
@@ -125,33 +166,34 @@ Note also that we can understand the sawtooth map as a binary shift, writing $x_
         which is periodic with period $N$. Choosing $N$ large means that $\omega_N$ is arbitrarily close to $\omega$, and so periodic orbits are dense.
     \end{subproof}
 \end{proof}
-\section{Horseshoe and Shift Map}
-Suppose $F$ has a horseshoe on $J \subset \R$ and accompanying open subsets $K_1, K_2 \subset J$. Define closed intervals $I$ to be $J$ with its ends included, and $I_i$ to be $K_i$ with their ends included. For simplicity assume that $F$ is monotonic in $I_i$. Since $I_1 \cap I_2 = \emptyset$, then if $F(x) \in I$ then $x \in I_1$ or $I_2$. Now, define:
+\section{Characterising Chaos}
+\subsection{Horseshoe as a Sufficient Condition for Chaos}
+Suppose $F$ has a horseshoe on $J \subset \R$ and accompanying open subsets $K_0, K_1 \subset J$. Define closed intervals $I$ to be $J$ with its ends included, and $I_i$ to be $K_i$ with their ends included. For simplicity assume that $F$ is monotonic in $I_i$. Since $I_0 \cap I_1 = \emptyset$, then if $x \in I$ and $F(x) \in I$ then $x \in I_0$ or $I_1$. Now, define:
 \begin{equation*}
     \Lambda = \subsetselect{x}{F^n(x) \in I~\forall n \geq 0}
 \end{equation*}
-which is a \underline{contour-like set}. It is closed, has an uncountable number of points and has measure zero. We can also write it as:
+which is a \underline{Cantor-like set}. It is closed, has an uncountable number of points and has measure zero. We can also write it as:
 \begin{equation*}
-    \Lambda = \bigcap_{k=1}^\infty F^{-k}(I).
+    \Lambda = \bigcap_{k=0}^\infty F^{-k}(I)
 \end{equation*}
 where $F^{-1}(I)$ is defined to be the set of points that map to $I$ under $F$.
 \begin{proposition}
-    The contour-like set $\Lambda$ is invariant.
-    \label{propContourLikeInvariant}
+    The Cantor-like set $\Lambda$ is invariant.
+    \label{propCantorLikeInvariant}
 \end{proposition}
 \begin{proof}
-    If $x \in \Lambda$, then $F(x) \in \Lambda$ immediately from the definition. Also, for $x \in \Lambda$ there exists $y$ such that $y \in I$ and $x = F(y)$. This follows from the intermediate value theorem (recall that we required monotonicity in $I_1$ and $I_2$). Then,
+    If $x \in \Lambda$, then $F(x) \in \Lambda$ immediately from the definition. Also, for $x \in \Lambda$ there exists $y$ such that $y \in I$ and $x = F(y)$. This follows from the intermediate value theorem (recall that we required monotonicity in $I_0$ and $I_1$ which gives us that $y$ is unique). Then,
     \begin{equation*}
         F^n(y) = F^{n-1}(x) \in I \implies y \in \Lambda
     \end{equation*}
-    which means $\Lambda \in F(\Lambda)$ and so in fact $\Lambda = F(\Lambda)$.
+    which means $\Lambda \subseteq F(\Lambda)$ and so in fact $\Lambda = F(\Lambda)$.
 \end{proof}
-For each $x \in \Lambda$ we have $F^n(x) \in I$ and $F^{n-1}(x) \in I_1$ or $I_2$. Define:
+For each $x \in \Lambda$ we have $F^n(x) \in I$ and $F^{n-1}(x) \in I_0$ or $I_1$. Define:
 \begin{equation*}
     a_n = 
     \begin{cases}
-        0 & F^{n-1}(x) \in I_1 \\
-        1 & F^{n-1}(x) \in I_2
+        0 & F^{n-1}(x) \in I_0 \\
+        1 & F^{n-1}(x) \in I_1
     \end{cases}
 \end{equation*}
 and form a correspondence:
@@ -159,7 +201,7 @@ and form a correspondence:
     x \mapsto 0.a_1a_2a_3\cdots
 \end{equation*}
 Acting on this binary expansion with $F$ results as a shift of the binary expansion, so this correspondence shows that the map $F$ is equivalent to a sawtooth map. In particular, the existence of a horseshoe is then sufficient to show that $F$ is D-chaotic by \thmref{propSawtoothChaos}.
-\section{Period 3 Implies Chaos}
+\section{3-Cycle as a Sufficient Criterion for Chaos}
 \begin{theorem}
     If a continuous map $F : I \mapsto I$ has a 3-cycle, then $F^2$ has a horseshoe and so $F$ is chaotic.
     \label{thmPeriodThree}
@@ -171,7 +213,7 @@ Acting on this binary expansion with $F$ results as a shift of the binary expans
     \end{equation*}
     which means the map $F(x) - x$ changes sign in $(x_2, x_3)$.
 
-    By the intermediate value theorem, we must have $x \in (x_2, x_3)$ such that $F(z) = z$.
+    By the intermediate value theorem, we must have $x \in (x_2, x_3)$ such that $F(z) = z$. See figure~\ref{fig3CycleF}.
 
     Next, note that $F(x_1) = x_2 < z$ and $F(x_2) = x_3 > z$. Therefore, the function $F(x) - z$ changes sign in the interval $(x_1, x_2)$ and there exists $y \in (x_1, x_2)$ with $F(y) = z$.
 
@@ -180,16 +222,119 @@ Acting on this binary expansion with $F$ results as a shift of the binary expans
         F^2(y) &= F(z) = z > y \\
         F^2(x_2) &= F(x_3) = x_1 < y
     \end{align*}
-    this means $F^2(x) - y$ changes sign in $(y, x_2)$. There must exist, therefore, a point $r \in (y, x_2)$ with $F(r) = y$. We can also show that $F^2(x) - y$ also changes sign in $(x_2, z)$ and so there exists $s \in (x_2, y)$ such that $F(s) = y$. This means the map must have a horseshoe (see figure~\ref{figHorseshoe}), with $J = (y, z)$ and $K_1 = (y, r), K_2 = (s, z)$.
+    this means $F^2(x) - y$ changes sign in $(y, x_2)$. There must exist, therefore, a point $r \in (y, x_2)$ with $F^2(r) = y$. We can also show that $F^2(x) - y$ also changes sign in $(x_2, z)$ and so there exists $s \in (x_2, z)$ such that $F^2(s) = y$. This means the map must have a horseshoe (see figure~\ref{fig3CycleFSquared}), with $J = (y, z)$ and $K_0 = (y, r), K_1 = (s, z)$.
 
     By the previous section, we have shown that $F$ is chaotic.
 \end{proof}
-%TODO: draw the diagram of all the different points.
+\begin{figure}
+    \centering
+    \tikzpicname{3CycleF}
+    \begin{tikzpicture}[scale=1]
+        \pgfplotsset{
+            threecycle panel/.style={
+                axis lines=middle,
+                axis equal image,
+                width=9cm,
+                xmin=0.8, xmax=3.3, ymin=0.8, ymax=3.3,
+                xlabel style={anchor=west},
+                ylabel style={anchor=south},
+                tick label style={font=\small},
+                clip=false,
+            }
+        }
+        % F: the 3-cycle x_1 -> x_2 -> x_3 -> x_1, with F(y) = z and F(z) = z
+        \begin{axis}[
+                threecycle panel,
+                xlabel={$x_n$}, ylabel={$x_{n+1}$},
+                xtick={1, 1.3333, 2, 2.3333, 3},
+                xticklabels={$x_1$, $y$, $x_2$, $z$, $x_3$},
+                ytick={1, 2, 2.3333, 3},
+                yticklabels={$x_1$, $x_2$, $z$, $x_3$},
+            ]
+            \addplot[dashed, domain=0.8:3.2, samples=2] {x};
+            \addplot[blue!65!black, thick, domain=1:2, samples=2] {x+1};
+            \addplot[blue!65!black, thick, domain=2:3, samples=2] {7-2*x};
+
+            % The 3-cycle
+            \draw[dotted] (axis cs:1,0.8) -- (axis cs:1,2) -- (axis cs:0.8,2);
+            \draw[dotted] (axis cs:2,0.8) -- (axis cs:2,3) -- (axis cs:0.8,3);
+            \draw[dotted] (axis cs:3,0.8) -- (axis cs:3,1) -- (axis cs:0.8,1);
+            \addplot[blue!65!black, only marks, mark=*, mark size=1.5pt]
+                coordinates {(1,2) (2,3) (3,1)};
+            % F(y) = z, and the fixed point z
+            \draw[dotted] (axis cs:1.3333,0.8) -- (axis cs:1.3333,2.3333) -- (axis cs:2.3333,2.3333) -- (axis cs:2.3333,0.8);
+            \draw[dotted] (axis cs:0.8,2.3333) -- (axis cs:1.3333,2.3333);
+            \addplot[blue!65!black, only marks, mark=*, mark size=1.5pt] coordinates {(1.3333,2.3333)};
+            \addplot[red!80!black, only marks, mark=*, mark size=1.8pt] coordinates {(2.3333,2.3333)};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Simplified diagram of $F$ for theorem \ref{thmPeriodThree}}
+\end{figure}
+\begin{figure}
+    \centering
+    \tikzpicname{3CycleFSquared}
+    \begin{tikzpicture}[scale=1]
+        \pgfplotsset{
+            threecycle panel/.style={
+                axis lines=middle,
+                axis equal image,
+                width=9cm,
+                xmin=0.8, xmax=3.3, ymin=0.8, ymax=3.3,
+                xlabel style={anchor=west},
+                ylabel style={anchor=south},
+                tick label style={font=\small},
+                clip=false,
+            }
+        }
+        % F^2
+        \begin{axis}[
+                threecycle panel,
+                xlabel={$x_n$}, ylabel={$x_{n+2}$},
+                xtick={1, 1.3333, 1.8333, 2, 2.0833, 2.3333, 3},
+                xticklabels={$x_1$, $y$, $r$, {}, $s$, $z$, $x_3$},
+                ytick={1.3333, 2.3333}, yticklabels={$y$, $z$},
+            ]
+            \addplot[dashed, domain=0.8:3.2, samples=2] {x};
+            \addplot[blue!65!black, thick, domain=1:2, samples=2] {5-2*x};
+            \addplot[blue!65!black, thick, domain=2:2.5, samples=2] {4*x-7};
+            \addplot[blue!65!black, thick, domain=2.5:3, samples=2] {8-2*x};
+
+            % Levels y and z, which bound J
+            \draw[dotted] (axis cs:0.8,1.3333) -- (axis cs:3.2,1.3333);
+            \draw[dotted] (axis cs:0.8,2.3333) -- (axis cs:3.2,2.3333);
+            % F^2(y) = z, F^2(r) = F^2(s) = y, F^2(z) = z
+            \draw[dotted] (axis cs:1.3333,0.8) -- (axis cs:1.3333,2.3333);
+            \draw[dotted] (axis cs:1.8333,0.8) -- (axis cs:1.8333,1.3333);
+            \draw[dotted] (axis cs:2.0833,0.8) -- (axis cs:2.0833,1.3333);
+            \draw[dotted] (axis cs:2.3333,0.8) -- (axis cs:2.3333,2.3333);
+            \addplot[blue!65!black, only marks, mark=*, mark size=1.5pt]
+                coordinates {(1.3333,2.3333) (1.8333,1.3333) (2.0833,1.3333)};
+            \addplot[red!80!black, only marks, mark=*, mark size=1.8pt] coordinates {(2.3333,2.3333)};
+
+            % x_2, staggered below the other labels
+            \node[font=\small] at (axis cs:2,0.8) [anchor=north, yshift=-0.25cm] {$x_2$};
+
+            % J on the vertical axis, K_0 and K_1 on the horizontal axis
+            \draw[thick, green!50!black] (axis cs:0.8,1.3333) -- (axis cs:0.8,2.3333)
+                node[midway, right] {$J$};
+            \draw[thick, red!80!black] (axis cs:1.3333,0.8) -- (axis cs:1.8333,0.8)
+                node[midway, above] {$K_0$};
+            \draw[thick, red!80!black] (axis cs:2.0833,0.8) -- (axis cs:2.3333,0.8)
+                node[anchor=south west, xshift=2pt] {$K_1$};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Simplified diagram of $F^2$ for theorem \ref{thmPeriodThree}}
+\end{figure}
 \section{Existence of Periodic Orbits}
 \begin{lemma}
-    If $F$ is continuous and $V \in F(U)$ where $U, V$ are closed intervals, then there exists a closed interval $K$ such that $F(K) = V$.
-    \label{lemExpandInterval}
+    Let $F$ be continuous. Let $U, V$ be closed intervals such that $V \subseteq F(U)$.
+
+    There exists a closed interval $K \subseteq U$ such that $F(K) = V$.
+    \label{lemIVTInterval}
 \end{lemma}
+\begin{proof}
+    A consequence of the Intermediate Value Theorem.
+\end{proof}
 \begin{theorem}
     If a continuous map $F$ acting on an interval $I \subseteq \R$ has a 3-cycle, then $F$ has an $N$-cycle for all $N \geq 1$.
     \label{thmPeriodicOrbits}
@@ -206,20 +351,45 @@ Acting on this binary expansion with $F$ results as a shift of the binary expans
         F(I_R) &\supseteq I_R
     \end{align*}
 
-    Next, choose $J_N = I_R$ and define $J_{N-1}$ by $F(J_{N-1}) = J_N, J_{N-1} \subseteq I_L$. This is by \thmref{lemExpandInterval}. Define $J_{N-2}, \cdots, J_1, J_0 \subseteq I_R$ such that:
+    Define $J_N = I_R$. Given that $I_R \subseteq F(I_L)$, use \thmref{lemIVTInterval} to get $J_{N-1} \subseteq I_L$ such that $F(J_{N-1}) = J_N$. Repeating this process, define $J_{N-2}, \cdots, J_0 \subseteq I_R$ such that:
     \begin{equation*}
-        F(J_{i+1}) = F(J_i)
+        J_{i+1} = F(J_i)
     \end{equation*}
 
-    Thus, $F^N(J_0) = J_N$, so there exist $a, b \in J_0$ such that $F^N(a) = x_2$ and $F^N(b) = x_3$. But, since $J_0 \subseteq I_R$, we know $a \geq x_2 = F^N(a)$ and $b \leq x^3 = F^N(b)$. Therefore, $F^N(x) - x$ changes sign in $J_0$, so there exists $z \in [a, b]$ such that $F^N(z) - z = 0$, or:
+    Thus, $F^N(J_0) = J_N$, so there exist $a, b \in J_0$ such that $F^N(a) = x_2$ and $F^N(b) = x_3$. But, since $J_0 \subseteq I_R$, we know $a \geq x_2 = F^N(a)$ and $b \leq x_3 = F^N(b)$. Therefore, $F^N(x) - x$ changes sign in $J_0$, so there exists $z$ between $a$ and $b$ such that $F^N(z) - z = 0$, or:
     \begin{equation*}
         F^N(z) = z
     \end{equation*}
     which implies the existence of a periodic orbit. However, we must still show that $F(z), F^2(z), \cdots, F^{N-1}(z)$ are not equal to $z$. 
     
-    Because $F^{N-1}(z) \in I_L$, the only way that $F^{N-1}(z)$ can be non-distinct is if in fact $F^{N-1}(z) \in I_L \cap I_R$. However, then $F^N(z) = F(F^{N-1}(z)) = F(x_2) = x_3$ which is a contradiction.
+    Because $F^{N-1}(z) \in I_L$, the only way that $F^{N-1}(z)$ can be non-distinct is if in fact $F^{N-1}(z) \in I_L \cap I_R = \{x_2\}$. However, then $F^N(z) = F(F^{N-1}(z)) = F(x_2) = x_3$, so $z = x_3$.
+
+    For $N \geq 3$, this gives $F(z) = x_1 \notin I_R$ \contradiction
+
+    For $N = 2$, this gives $F^2(z) = x_2 \neq z$ \contradiction
 \end{proof}
-We can represent the logic from this proof using directed graphs. If $I_R \subseteq F(I_L)$, we draw an arrow from $I_L$ to $I_R$. See figure~\ref{figDirGraph}. Then cycles are implied when there are closed paths in such diagrams.
+We can represent the logic from this proof using directed graphs. To do this, we need the following definition.
+\begin{definition}{$F$-covering}
+    Let $F : I \mapsto I$ and let $I_1, I_2 \subseteq I$ be closed intervals. Then $I_1$ \underline{$F$-covers} $I_2$ if $I_2 \subseteq F(I_1)$.
+\end{definition}
+Now, if $I_L$ $F$-covers $I_R$, we draw an arrow from $I_L$ to $I_R$. See figure~\ref{figDirGraph}. For such diagrams, a cycle with $N$ hops implies the existence of a point $z$ with $F^N(z) = z$. If the cycle visits a node multiple times, this can mean that $F^k(z) = z$ for some $k < N$. Further argument is therefore needed, but note that $k$ must divide $N$.
+\begin{figure}
+    \centering
+    \tikzpicname{DirGraph}
+    \begin{tikzpicture}[scale=1]
+        \tikzset{
+            interval/.style={circle, draw, thick, minimum size=1cm},
+            covers/.style={->, >={Stealth[length=2.5mm]}, thick, blue!65!black},
+        }
+        \node[interval] (L) at (0, 0) {$I_L$};
+        \node[interval] (R) at (3, 0) {$I_R$};
+
+        \draw[covers] (L) to[bend left] (R);
+        \draw[covers] (R) to[bend left] (L);
+        \draw[covers] (R) to[loop right] (R);
+    \end{tikzpicture}
+    \caption{Directed graph of the intervals for a map with a 3-cycle}
+\end{figure}
 \begin{example}
     Consider a map with a 4-cycle, $x_1 < x_3 < x_2 < x_4$ with $F(x_i) = x_{i + 1 \mod 4}$. Defining $I_A = [x_1, x_3], I_B = [x_3, x_2], I_C = [x_2, x_4]$, we draw the directed graph as in figure~\ref{fig4CycleGraph}.
 \end{example}
@@ -227,7 +397,19 @@ We can represent the logic from this proof using directed graphs. If $I_R \subse
     \centering
     \tikzpicname{4CycleGraph}
     \begin{tikzpicture}[scale=1]
-        % I_A connects to I_C, I_C connects to I_A and I_B, I_B connects to itself.
+        % I_A connects to I_C, I_C connects to I_A, I_B connects to itself and I_C.
+        \tikzset{
+            interval/.style={circle, draw, thick, minimum size=1cm},
+            covers/.style={->, >={Stealth[length=2.5mm]}, thick, blue!65!black},
+        }
+        \node[interval] (A) at (0, 0) {$I_A$};
+        \node[interval] (C) at (3, 0) {$I_C$};
+        \node[interval] (B) at (6, 0) {$I_B$};
+
+        \draw[covers] (A) to[bend left] (C);
+        \draw[covers] (C) to[bend left] (A);
+        \draw[covers] (B) -- (C);
+        \draw[covers] (B) to[loop right] (B);
     \end{tikzpicture}
     \caption{Diagram of intervals involved in the 4-cycle}
 \end{figure}
@@ -242,7 +424,7 @@ We can represent the logic from this proof using directed graphs. If $I_R \subse
     \end{align*}
     Use the symbol $\seqlt$ to denote ordering with respect to this sequence.
 
-    IF $F : \R \mapsto \R$ is continuous, with a $k$-cycle and $l \seqlt k$, then $F$ also has an $l$-cycle.
+    If $F : \R \mapsto \R$ is continuous, with a $k$-cycle and $l \seqlt k$, then $F$ also has an $l$-cycle.
     \label{thmSharkovsky}
 \end{theorem}
 \begin{proof}
@@ -272,7 +454,7 @@ The most interesting case is therefore $\mu > 1$. We split this further into $\m
 
 In the case $\mu > 2$, the maximum point of $F$ is greater than one. We can identify a horseshoe, with $J = (0, 1)$ and:
 \begin{equation*}
-    K_1 = \left(0, \frac1\mu\right),\qquad K_2 = \left(1 - \frac1\mu, 1\right).
+    K_0 = \left(0, \frac1\mu\right),\qquad K_1 = \left(1 - \frac1\mu, 1\right).
 \end{equation*}
 This means $F$ is chaotic.
 
@@ -344,6 +526,7 @@ In summary, for the tent map,
 %TODO: Get an image of the bifurcation diagram for the tent map -- see notes.
 This route to chaos is unusual. 
 \section{Unimodal Maps and the Logistic Map}
+\label{secUnimodalMaps}
 \begin{definition}{Unimodal map}
     A \underline{unimodal map} on an interval $[a, b]$ is a continuous map $F : [a, b] \mapsto [a, b]$ such that:
     \begin{itemize}
