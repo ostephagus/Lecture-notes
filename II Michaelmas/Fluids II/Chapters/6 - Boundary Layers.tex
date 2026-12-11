@@ -5,7 +5,7 @@ In this chapter, we consider a better method than that of IB Fluid Dynamics for 
 \section{Euler and Prandtl Limits}
 Recall \eqnref{eqnNavierStokes} (Navier-Stokes equation):
 \begin{equation*}
-    \rho \frac{D \vec u}{D t} = \vec f = \nabla p + \mu \nabla^2 \vec u
+    \rho \frac{D \vec u}{D t} = \vec f - \nabla p + \mu \nabla^2 \vec u
     \tag{\ref{eqnNavierStokes}}
 \end{equation*}
 As an example, consider flow at speed $U$ past a body of size $L$. The nondimensionalisation with respect to $U$, $L$ and $P = \rho U^2$ is:
@@ -23,8 +23,6 @@ However, this argument is dangerous! Mathematically, \eqnref{eqnNavierStokes} (N
 The Euler limit \textit{is} a good approximation sometimes: it is good for behaviour far from boundaries (such as water waves), impulsive motion (at small time scales from the impulse, where the viscosity has not had time to diffuse yet) and the lift on an aerofoil (but not the drag). The key result from IB Fluid Dynamics that indicated this is not such a good limit was that there is no drag on a translating sphere -- d'Alambert's Paradox.
 
 The flaw in the argument is assuming that the flow has a length scale $L$ everywhere. Instead, near the rigid boundaries, we observe thin regions of the flow where there are large spatial gradients, and so $\mu \nabla^2 \vec u$ is comparable to $\rho (\vec{u} \cdot \nabla) \vec u$. These thin regions allow the no-slip boundary condition to be satisfied. See example~\ref{exStagnationPoint}, where such a thin layer was observed to be confining vorticity.
-
-%TODO: Consider whether to include the example of flow past a rigid plate.
 
 These thin layers are called \underline{boundary layers}. They have a width $\delta \sim \sqrt{\nu T}$ (the diffusive length), and note that:
 \begin{equation*}
@@ -45,18 +43,22 @@ The Prandtl limit concerns the details of the flow in these thin layers and lead
         \begin{axis}[
                 axis lines=middle,
                 xlabel={$x$},
-                ylabel={$y$}
+                ylabel={$y$},
+                legend style={at={(0.98,0.7)}, anchor=east},
+                legend cell align=left,
+                every axis plot/.append style={semithick}
             ]
-            \def\smallepsilon{0.1}
-            \addplot[samples=25, domain=0:1] {(exp(-x) - exp(-x / \smallepsilon)) / (1 - \smallepsilon)};
-            \addplot[samples=25, domain=1:5] {(exp(-x) - exp(-x / \smallepsilon)) / (1 - \smallepsilon)};
+            \def\smallepsilon{0.05}
+            % Plot parametrically with x = t^2, so samples are denser near the origin
+            \addplot[samples=60, domain=0:sqrt(5)] ({x^2}, {(exp(-x^2) - exp(-x^2 / \smallepsilon)) / (1 - \smallepsilon)});
+            \addlegendentry{True solution}
 
-            \addplot[red, samples=20, domain=0:1] {1-exp(-x / \smallepsilon)};
-            \addplot[red, samples=5, domain=1:5] {1-exp(-x / \smallepsilon)} node[right] {$Y(\xi)$};
+            \addplot[red, samples=60, domain=0:sqrt(5)] ({x^2}, {1-exp(-x^2 / \smallepsilon)});
+            \addlegendentry{Boundary layer solution}
 
             \addplot[blue, samples=25, domain=0:5] {exp(-x)};
+            \addlegendentry{Bulk solution}
         \end{axis}
-        %TODO: Perhaps add a key? Also figure out why the blue line does not match
     \end{tikzpicture}
     \caption{Plot of toy problem}
 \end{figure}
@@ -64,7 +66,7 @@ The Prandtl limit concerns the details of the flow in these thin layers and lead
 \begin{example}[Illustrative toy model]
     Consider the ODE problem:
     \begin{equation*}
-        \epsilon y''(x) + y' + e^{-x}
+        \epsilon y''(x) + y' + e^{-x} = 0
     \end{equation*}
     with boundary conditions $y(0) = 0, y \to 0$ as $x \to \infty$. Here $0 < \epsilon \ll 1$.
 
@@ -74,8 +76,7 @@ The Prandtl limit concerns the details of the flow in these thin layers and lead
     \begin{equation*}
         \frac{e^{-x} - e^{-\frac x \epsilon}}{1-\epsilon}
     \end{equation*}
-    %TODO: plot this.
-    We see that there is a layer of width $O(\epsilon$) near the origin where $y \propto x$, and far from the origin we see $y \propto \frac1x$. We will also see how to solve this with the two limiting procedures.
+    We see that there is a layer of width $O(\epsilon$) near the origin where $y \propto x$, and far from the origin we see $y \propto e^{-x}$. We will also see how to solve this with the two limiting procedures.
 
     In the ``Euler limit'', set $\epsilon = 0$ to get $y = e^{-x} + A$. We can only get one boundary condition to work, $y(\infty) = 0$, which requires $A = 0$. The fact that we cannot get the $y(0)$ boundary condition suggests we need a layer on which $y''$ is large.
 
@@ -101,7 +102,23 @@ Consider two-dimensional flow with $\Re \gg 1$. Assume the outer inviscid fluid 
     \centering
     \tikzpicname{BoundaryLayer}
     \begin{tikzpicture}[scale=1]
-        
+        % Axes
+        \draw[<->] (0.3, 1.3) node[right] {$y$} -- (0.3, 0.4) -- (1.2, 0.4) node[right] {$x$};
+
+        % Wall, hatched on the underside
+        \draw[thick, hatch side, decoration={mirror}] (1.8, 0) -- (8, 0);
+
+        % Edge of the boundary layer
+        \draw[dashed] plot[smooth] coordinates {(1.9, 0.43) (3, 0.55) (4, 0.6) (5, 0.58) (6, 0.43) (7, 0.52) (8, 0.5)};
+        \draw[|-|] (8.2, 0.12) -- (8.2, 0.5) node[midway, right] {$\delta(x)$};
+
+        % Velocity profile
+        \draw[blue, dashed] (4, 0) -- (4, 2.5);
+        \draw[blue, thick] (4, 0) .. controls (4.45, 0.3) and (4.7, 0.6) .. (4.7, 1.1) -- (4.7, 2.5);
+        \node[blue, right] at (4.8, 2.2) {$\vec{u} \to U(x, t)$};
+
+        % Length scale
+        \draw[<->] (1.8, -0.8) -- (8, -0.8) node[midway, below] {$L$};
     \end{tikzpicture}
     \caption{Diagram of Boundary Layers}
 \end{figure}
@@ -113,8 +130,8 @@ Consider a setup as in figure~\ref{figBoundaryLayer}. Assume that the boundary l
     \item In $(\vec{u} \cdot \nabla)\vec u$, we find $u \frac{\partial }{\partial x} \sim v \frac{\partial }{\partial y}$ by point 1, which both scale like $\frac U L$. If we have a time-dependent problem then $T \sim \frac L U$ and so $\frac{\partial }{\partial t} \sim \frac{U}{L}$ also. The boundary layer thickness $\delta$ is determined by a balance between advection and viscous diffusion in the momentum equation (or vorticity equation):
         \begin{align*}
             \rho (\vec{u} \cdot \nabla)u &\sim \mu \nabla^2u \\
-            \rho \frac{U}{L} U \sim \mu \frac{1}{\delta^2} U \\
-            \implies \delta &= \sqrt{\frac{\nu L}{U}}
+            \rho \frac{U}{L} U &\sim \mu \frac{1}{\delta^2} U \\
+            \implies \delta &\sim \sqrt{\frac{\nu L}{U}}
         \end{align*}
     \item Outside the boundary layer, $\frac y \delta \to \infty$ and $u \to U(x, t)$. The $x$-momentum equation reduces to:
         \begin{equation*}
@@ -124,24 +141,29 @@ Consider a setup as in figure~\ref{figBoundaryLayer}. Assume that the boundary l
         \begin{equation*}
             \rho \frac{D v}{D t} = -\frac{\partial p}{\partial y} + \mu \frac{\partial^{2}v}{\partial y^{2}}
         \end{equation*}
-        and by point 3, we have chosen $\delta$ so that the advection term and diffusion terms are comparable -- they are both of order $\rho \frac U L \frac\delta L U = \rho U^2 \delta$. Therefore, the pressure variation across the boundary layer is $\Delta_y p \sim \rho U^2 \delta^2 / L^2$ which is much less than the variation $\Delta_x p$ across the boundary layer. We can therefore say that $p \approx p(x, t)$.
+        and by point 3, we have chosen $\delta$ so that the advection term and diffusion terms are comparable -- they are both of order $\rho \frac U L \frac\delta L U = \frac{\rho U^2 \delta}{L^2}$. Therefore, the pressure variation across the boundary layer is $\Delta_y p \sim \rho U^2 \delta^2 / L^2$ which is much less than the variation $\Delta_x p$ across the boundary layer. We can therefore say that $p \approx p(x, t)$.
 \end{enumerate}
-In summary, in a boundary layer we have:
+In summary, we require:
+\begin{align*}
+    \Re = \frac{UL}{\nu} &\gg 1 \\
+    \frac{\delta}{L} \sim \Re^{-\frac12} &\ll 1
+\end{align*}
+and then in the boundary layer we have:
 \begin{align}
-    \rho \left(\frac{\partial u}{\partial t} + u \frac{\partial u}{\partial x} + v \frac{\partial u}{\partial y}\right) &= \rho \frac{\partial U}{\partial t} + U \frac{\partial U}{\partial x} \label{eqnBdyLayer} \\
-    \frac{\partial u}{\partial x} &= \frac{\partial v}{\partial y} \nonumber
+    \rho \left(\frac{\partial u}{\partial t} + u \frac{\partial u}{\partial x} + v \frac{\partial u}{\partial y}\right) &= \rho \left(\frac{\partial U}{\partial t} + U \frac{\partial U}{\partial x}\right) + \mu \frac{\partial^{2}u}{\partial y^{2}} \label{eqnBdyLayer} \\
+    \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} &= 0 \nonumber
 \end{align}
 where \eqnref{eqnBdyLayer} is known as the \underline{boundary layer equation}. Technically, we should refer to the \textit{boundary layer equations} with the incompressibility equation included.
 
-The boundary conditions are generally one from the problem and one matching condition. For example, for a stationary rigid body at $y = 0$,
+To apply these equations, $U$ is required first. The boundary conditions are generally one from the problem and one matching condition. For example, for a stationary rigid body at $y = 0$,
 \begin{align*}
-    u = v = 0 \text{ on } y = 0& \quad\text{no slip/penetration} \\
-    u \to U(x, t) \text{ as } \frac y \delta \to \infty& \quad\text{matching condition}
+    u = v = 0 \text{ on } y = 0& \quad\text{no slip/penetration,} \\
+    u \to U(x, t) \text{ as } \frac y \delta \to \infty& \quad\text{matching condition.}
 \end{align*}
 \section{Boundary Layer on a Flat Plate}
 Consider a uniform flow $U(x, t) = \text{const}$. Consider a flat, semi-infinite plate $y = 0, x > 0$. As stated, there is no length scale $L$ in the $x$ direction. Assume $L = O(1)$, so $L = x$. As with the scalings, set $\delta = \sqrt{\frac{\nu x}{U}}$.
 
-We can work in terms of a streamfunction $\psi(x, y)$, so $u = \frac{\partial \psi}{\partial x}$ and $v = -\frac{\partial\psi}{\partial x}$. This scales as $\psi \sim U\delta(x)$, and so we try a similarity solution of the form:
+We can work in terms of a streamfunction $\psi(x, y)$, so $u = \frac{\partial \psi}{\partial y}$ and $v = -\frac{\partial\psi}{\partial x}$. This scales as $\psi \sim U\delta(x)$, and so we try a similarity solution of the form:
 \begin{equation*}
     \psi(x, y) = U \delta(x) f(\eta)
 \end{equation*}
