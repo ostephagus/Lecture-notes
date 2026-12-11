@@ -253,7 +253,7 @@ Defining the \underline{refractive index} $n = \sqrt{\epsilon_r \mu_r}$, we find
 \end{align*}
 where we implicitly take the real part to get the fields. The polarisation vectors $\vec{E_0}$ and $\vec{B_0}$ are generally complex-valued and must be orthogonal to $\vec k$. $\vec k$ and $\omega$ are related by the \underline{dispersion relation}:
 \begin{equation*}
-    \omega^2 = v^2 \abs{\vec k}^2
+    \omega^2 = v^2 \, \vec k \cdot \vec k
 \end{equation*}
 and $\vec{E_0}$ and $\vec{B_0}$ are related by:
 \begin{equation*}
@@ -319,7 +319,7 @@ The electric fields are:
 \end{align*}
 and the electric field for $x < 0$ is $\vec{E_{inc}} + \vec{E_{ref}}$. Note that the dispersion relation gives:
 \begin{equation*}
-    \omega^2 = v_I^2 \abs{\vec{k_I}}^2 = v_T^2 \abs{\vec{k_T}}^2
+    \omega^2 = v_I^2 \, \vec{k_I} \cdot \vec{k_I} = v_T^2 \, \vec{k_T} \cdot \vec{k_T}
 \end{equation*}
 Our boundary conditions applied at all points with $x = 0$, and all times, requires:
 \begin{equation}
@@ -344,7 +344,28 @@ By the linearity of the Maxwell equations, we can break down an arbitrarily pola
     \item $\vec{E_I}$ normal to the $x$-$y$ plane,
     \item $\vec{E_I}$ within / parallel to the $x$-$y$ plane.
 \end{enumerate}
-% First case is in moodle notes
+The first case, normal polarisation, has $\vec{E_I} = E_I \vec{e_z}$, for $E_I$ complex. The reflected and transmitted electric fields are also along $\vec{e_z}$, so we can write them similarly.
+
+The boundary conditions are simple for the electric field. Continuity of perpendicular $\vec D$ is true because it is zero both sides. Continuity of parallel $\vec E$ requires:
+\begin{equation*}
+    E_I + E_R = E_T
+\end{equation*}
+
+The magnetic fields follow from $\vec{B_0} = \vec k \times \frac1\omega \vec{E_0}$, and we have:
+\begin{align*}
+    \vec{B_I} &= \frac{E_I}{v_I} \left(\sin(\theta_I) \vec{e_x} - \cos(\theta_I) \vec{e_y}\right) \\
+    \vec{B_R} &= \frac{E_R}{v_I} \left(\sin(\theta_I) \vec{e_x} + \cos(\theta_I) \vec{e_y}\right) \\
+    \vec{B_T} &= \frac{E_T}{v_T} \left(\sin(\theta_T) \vec{e_x} - \cos(\theta_T) \vec{e_y}\right)
+\end{align*}
+Continuity of perpendicular $\vec B$ gives no information (it reduces to $E_I + E_R = E_T$ by Snell's Law), and continuity of parallel $\vec H$ (equivalent to continuity of $\vec B$, because $\mu_r = 1$) gives:
+\begin{equation*}
+    \left(\frac{E_I - E_R}{v_I}\right) \cos(\theta_I) = \frac{E_T}{v_T} \cos(\theta_T)
+\end{equation*}
+Combining these give the Fresnel equations for normal polarisation,
+\begin{align*}
+    \frac{E_R}{E_I} &= \frac{n_I \cos(\theta_I) - n_T \cos(\theta_T)}{n_I \cos(\theta_I) + n_T \cos(\theta_T)} \\
+    \frac{E_T}{E_I} &= \frac{2n_I \cos(\theta_I)}{n_I \cos(\theta_I) + n_T \cos(\theta_T)}. \\
+\end{align*}
 
 Now consider the second case, with $\vec{E_I}$ in the $x$-$y$ plane. Figure~\ref{figReflectRefractFields} shows the reflection-refraction diagram with the electric fields added.
 
@@ -432,8 +453,8 @@ The boundary conditions are:
 \end{itemize}
 Combining equations~\ref{eqnRefractMagnetBC} and \ref{eqnRefractElecBC},
 \begin{align}
-    \frac{E_R}{E_I} &= \frac{n_I \cos(\theta_T) - n_I \cos(\theta_T)}{n_I \cos(\theta_T) + n_T\cos(\theta_I)} \label{eqnFresnelReflect} \\
-    \frac{E_T}{E_I} &= \frac{2n_I\cos(\theta_I)}{n_I \cos(\theta_T + n_T \cos(\theta_I))}. \label{eqnFresnelTransmit}
+    \frac{E_R}{E_I} &= \frac{n_T \cos(\theta_I) - n_I \cos(\theta_T)}{n_I \cos(\theta_T) + n_T\cos(\theta_I)} \label{eqnFresnelReflect} \\
+    \frac{E_T}{E_I} &= \frac{2n_I\cos(\theta_I)}{n_I \cos(\theta_T) + n_T \cos(\theta_I)}. \label{eqnFresnelTransmit}
 \end{align}
 These are called the \underline{Fresnel Equations}, and give the proportion of the incident wave that is reflected or transmitted.
 
@@ -487,7 +508,7 @@ To interpret this, we can write the components of the transmitted wave vector:
 \begin{equation*}
     \vec{k_T} = k_{T, x} \vec{e_x} + k_{T, y} \vec{e_y}
 \end{equation*}
-Note that we have $\omega^2 = \frac{c^2}{n_T^2} \abs{\vec{k_T}}^2$ and $k_{T, y} = k_{I, y} = k_I \sin(\theta_I)$, where $k_I = \frac{\omega n_I}{c}$. By the dispersion relation, then:
+Note that we have $\omega^2 = \frac{c^2}{n_T^2} \vec{k_T} \cdot \vec{k_T}$ and $k_{T, y} = k_{I, y} = k_I \sin(\theta_I)$, where $k_I = \frac{\omega n_I}{c}$. By the dispersion relation, then:
 \begin{align*}
     k_{T, x}^2 + k_{T, y}^2 &= \frac{n_T^2 \omega^2}{c^2} \\
     \implies k_{T, x} &= \sqrt{\frac{n_T \omega^2}{c^2} - k_{T, y}^2} \\
@@ -497,8 +518,7 @@ which gives imaginary values for $\theta_I > \theta_C$. If so, write $k_{T, x} =
 \begin{equation*}
     e^{i(\vec{k_T} \cdot \vec{x} - \omega t)} = e^{\mp \kappa x} e^{i\omega / c \left(n_I \sin(\theta_I) y - ct\right)}
 \end{equation*}
-Physically, we can only have the decaying exponential, %TODO: does this only apply for infinite media?
-so we exclude the $e^{\kappa x}$ solution and keep only the decaying one. This is an example of an \underline{evanescent wave}, where we have wave propagation parallel to the surface but with exponential decay into the medium.
+Physically, for semi-infinite media, we can only have the decaying exponential so we exclude the $e^{\kappa x}$ solution and keep only the decaying one. This is an example of an \underline{evanescent wave}, where we have wave propagation parallel to the surface but with exponential decay into the medium.
 
 For $\theta_I > \theta_C$, we have total internal reflection, where all the incident power is reflected. To be able to use the Fresnel equations, we replace $\frac{\omega}{c} n_T \cos(\theta_T)$ with $i\kappa$. \Eqnref{eqnFresnelReflect} then becomes:
 \begin{align*}
@@ -506,4 +526,134 @@ For $\theta_I > \theta_C$, we have total internal reflection, where all the inci
     &= \frac{\alpha^*}{\alpha}
 \end{align*}
 for $\alpha \in \C$, which therefore has modulus 1. The evanescent wave only propagates energy parallel to the surface, not into the material.
+\section{Electromagnetic Waves in Conductors}
+We will now consider conducting materials, which have free currents (and charges).
+\subsection{Drude Model}
+The Drude model is a simple description of conductors. Positive ions are considered fixed, and consist of nuclei and bound electrons. Around the ions is a delocalised ``sea'' of electrons which move in all directions. The electron velocity is randomised by ``collisions'', with a mean time between collisions of $\tau \sim 10^{-14} s$.
+
+The average velocity of the electrons is zero if there is no electric field. If a field is applied, we find a collective drift of the electrons, which constitutes a free current.
+
+In the case that the field is uniform, $\vec{E}(\vec x, t) = \vec E(t)$,
+\begin{equation}
+    m_e \frac{\partial \vec v}{\partial t} = -e \vec E(t) - m_e \frac{\vec v}{\tau}
+    \label{eqnDrudeModel}
+\end{equation}
+where $m_e$ is the electron mass, $\vec v$ is the average electron velocity and $e$ is the electron charge. We argue that, because $\abs{\vec v} \ll c$, we can neglect effects of any applied magnetic field. We can also apply this model for spatially varying fields as long as the wavelength of spatial variations is sufficiently large.
+
+Consider an oscillatory field, $\vec E = \Re\left(\vec E(\omega) e^{-i\omega t}\right)$, and write the electron velocities in a similar form:
+\begin{equation*}
+    \vec v(t) = \Re\left(\vec v(\omega) e^{-i\omega t}\right)
+\end{equation*}
+Then \eqnref{eqnDrudeModel} gives:
+\begin{equation*}
+    \vec v(\omega) \left[-i\omega + \frac1\tau\right] = -\frac{e}{m_e} \vec E(\omega)
+\end{equation*}
+Then the macroscopic free current at any point is $\vec{J_{free}} = -e n_e \vec v$ where $n_e$ is the number of electrons per volume (electron number density). Writing $\vec{J_{free}}(t) = \Re\left(\vec{J_{free}}(\omega) e^{-i\omega t}\right)$,
+\begin{equation*}
+    \vec{J_{free}}(\omega) = \frac{n_e e^2 \tau}{m_e} \left(\frac{1}{1-i\omega\tau}\right) \vec{E}(\omega)
+\end{equation*}
+which has a form similar to Ohm's law, with frequency-dependent conductivity given by:
+\begin{equation*}
+    \sigma(\omega) = \frac{n_e e^2 \tau}{m_e} \left(1 - i\omega t\right) = \frac{\sigma_{DC}}{1 - i \omega \tau}
+\end{equation*}
+and note that $\lim_{\omega \to 0} \sigma(\omega) = \sigma_{DC}$.
+
+Here our conductivity is complex. The real part describes a dissipation of energy.
+
+In the case $\omega\tau \gg 1$, $\sigma(\omega) \to \frac{i\sigma_{DC}}{\omega\tau}$ with is both imaginary and independent of $\tau$. This is beacuse the collisions have become unimportant and the electrons are behaving like free electrons.
+\subsection{Propagation of Waves in Conductors}
+Consider $\mu_r = 1$ and $\epsilon_r = 1$. We look for plane wave solutions of the form:
+\begin{align*}
+    \vec E(t, \vec x) &= \vec{E_0}(\omega) e^{i (\vec{k} \cdot \vec{x} - \omega t)} \\
+    \vec B(t, \vec x) &= \vec{B_0}(\omega) e^{i (\vec{k} \cdot \vec{x} - \omega t)}
+\end{align*}
+The electric displacement is simply related to $\vec E$ by $\vec D = \epsilon_0 \vec E$.
+
+The free current density is:
+\begin{equation*}
+    \vec{J_{free}} = \sigma(\omega) \vec{E_0} e^{i(\vec{k} \cdot \vec{x} - \omega t)}
+\end{equation*}
+Charge continuity for the free electrons is:
+\begin{equation*}
+    \frac{\partial \rho_{free}}{\partial t} + \nabla \cdot \vec{J_{free}} = 0
+\end{equation*}
+which means we have a non-zero free charge density if $\nabla \cdot \vec{J_{free}} \neq 0$, which we assume has the form:
+\begin{equation*}
+    \rho_{free}(t, \vec x) = \frac{\sigma(\omega)}{\omega} \vec{k} \cdot \vec{E_0}(\omega) e^{i(\vec{k} \cdot \vec{x} - \omega t)}
+\end{equation*}
+which vanishes if $\vec{k} \cdot \vec{E_0} = 0$.
+
+Now work through the Maxwell equations. $\nabla \cdot \vec{D} = \rho_{free}$ gives:
+\begin{align}
+    i\epsilon_0 \vec{k} \cdot \vec{E_0}(\omega) &= \frac{\sigma(\omega)}{\omega} \vec{k} \cdot \vec{E_0}(\omega) \nonumber\\
+    \iff &\underbrace{\left[\epsilon_0 + \frac{i\sigma(\omega)}{\omega}\right]}_{\epsilon_0\epsilon_r^{eff}(\omega)} \vec{k} \cdot \vec{E_0} = 0 \label{eqnEMConductorDivD}
+\end{align}
+where $\epsilon_r^{eff}(\omega)$ is the effective electric permittivity. $\vec{k} \cdot \vec{E_0}(\omega) = 0$ unless $\epsilon_r^{eff}(\omega) = 0$, which we will consider later.
+
+The other Maxwell's equations give:
+\begin{align*}
+    \nabla \cdot \vec{B} &= 0 \implies \vec{k} \cdot \vec{B_0} = 0 \\
+    \nabla \times \vec{H} &= \vec{J_{free}} + \frac{\partial \vec D}{\partial t} \\
+    \implies \frac1{\mu_0} i \vec{k} \times \vec{B_0}(\omega) &= \sigma(\omega) \vec{E_0}(\omega) - i \omega \epsilon_0 \vec{E_0}(\omega) \\
+    &= -i\omega\epsilon_0 \left[1 + \frac{i\sigma(\omega)}{\epsilon_0\omega}\right] \vec{E_0}(\omega) \\
+    &= -i\omega\epsilon_0 \epsilon_r^{eff}(\omega) \vec{E_0}(\omega) \\
+\end{align*}
+and so:
+\begin{equation*}
+    \vec{k} \times \vec{B_0}(\omega) = -\frac{\omega}{c^2} \epsilon_r^{eff}(\omega) \vec{E_0}(\omega)
+\end{equation*}
+and the last Maxwell equation is $\nabla \times \vec{E} = -\frac{\partial \vec B}{\partial t}$ which means $\vec{k} \times \vec{E_0}(\omega) = \omega\vec{B_0}(\omega)$.
+
+We can derive the dispersion relation:
+\begin{equation*}
+    c^2 \, \vec k \cdot \vec k = \omega^2 \epsilon_r^{eff}(\omega)
+\end{equation*}
+\subsection{Low-Frequency Limit}
+Recall the effective permittivity:
+\begin{equation*}
+    \epsilon_r^{eff}(\omega) = 1 + \frac{i}{\epsilon_0\omega} \frac{\sigma_{DC}}{1 - i \omega\tau}
+\end{equation*}
+In the low frequency limit, this becomes $\frac{i\sigma_{DC}}{\epsilon_0 \omega}$ to first order. Choose coordinates so $\vec k$ is parallel to $\vec{e_z}$ and write it in terms of real and imaginary parts, $\vec k = (k_1 + ik_2) \vec{e_z}$. The dispersion relation becomes:
+\begin{equation*}
+    c^2 (k_1 + ik_2)^2 = \frac{\omega^2 i \sigma_{DC}}{\epsilon_0\omega}
+\end{equation*}
+taking the square root:
+\begin{equation*}
+    k_1 + ik_2 = \pm\sqrt{\frac{\mu_0\omega\sigma_{DC}}{2}} (1 + i) = \pm\frac{1+i}{\delta}
+\end{equation*}
+where $\delta$ is the \underline{skin depth}. For propagations along the positive $z$ axis,
+\begin{equation*}
+    \vec{E}(t, \vec x) = \vec{E_0}(\omega)e^{-z / \delta} e^{i(z / \delta - \omega t)}
+\end{equation*}
+then this has a travelling wave part and an exponentially decaying part with characteristic decay length $\delta$. This is saying that, for low frequencies, the electromagnetic waves can only get as far as the skin depth due to ohmic dissipation.
+\subsection{High-Frequency Limit}
+Consider $\omega\tau \gg 1$. Then $\sigma(\omega) \to i\sigma_{DC} / \omega\tau$ as collisions become unimportant. The effective permittivity then becomes:
+\begin{equation*}
+    \epsilon_r^{eff}(\omega) \to 1 - \frac{\sigma_{DC}}{\epsilon_0\omega^2\tau} = 1 - \frac{\omega_p^2}{\omega^2}
+\end{equation*}
+where $\omega_p$ is the \underline{plasma frequency},
+\begin{equation*}
+    \omega_p^2 = \frac{\sigma_{DC}}{\epsilon_0\tau} = \frac{n_e e^2}{\epsilon_0m_e}
+\end{equation*}
+which is usually around $10^{16}$ radians per second, which is around ultraviolet in the EM spectrum.
+
+We consider three separate cases.
+\begin{enumerate}
+    \item $\omega > \omega_p$.
+        Then $\epsilon_r^{eff}(\omega) > 0$, and $\vec k \in \R^3$. This corresponds to simple wave propagation, with no dissipation. The interpretation of this is that conductors like metals are partially transparent to radiation with high frequency. The dispersion relation gives:
+        \begin{equation*}
+            c^2 \, \vec k \cdot \vec k = \omega^2 - \omega_p^2
+        \end{equation*}
+        which means that the wave speed depends on frequency.
+    \item $\omega < \omega_p$.
+        Then $\epsilon_r^{eff}(\omega) < 0$ and $\vec k \cdot \vec k < 0$, so (taking $\vec k$ along a fixed real direction) the wave number is purely imaginary. This represents an evanescent wave, which cannot propagate into the material.
+\end{enumerate}
+\subsection{Plasma Oscillations}
+Returning to \eqnref{eqnEMConductorDivD}, suppose that $\epsilon_r^{eff}(\omega_*) = 0$. This means $\vec{k} \cdot \vec{E_0}$ is not necessarily zero. The remaining Maxwell equations become:
+\begin{align*}
+    \vec{k} \times \vec{E_0}(\omega_*) &= \omega_* \vec{B_0}(\omega_*) \\
+    \vec{k} \cdot \vec{B_0} &= 0 \\
+    \vec{k} \times \vec{B_0} &= 0
+\end{align*}
+Crossing the third equation with $\vec k$ shows that in fact $\vec{B_0}(\omega_*) = 0$. This means $\vec k \times \vec{E_0}(\omega_*) = 0$, so the solution is a longitudinal wave ($\vec{E_0}$ is parallel to $\vec k$). Furthermore, for a longitudinal wave the electrons must be oscillating with frequency $\omega_p$. These are called \underline{plasma oscillations}.
 \end{document}
