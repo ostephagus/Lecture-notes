@@ -422,7 +422,8 @@ Our solution, with $u_r \propto \frac1r, u_\theta = 0, \psi = Qf(\theta)$, works
     \item a boundary layer solution for inflow ($Q < 0$), with $u_r \propto \frac1r$ for the bulk of the fluid and the boundary layers taking care of no-slip;
     \item unphysical solutions for outflow for $\Re\gtrapprox 10$, because the source flow is strongly decelerating and the boundary layers detach.
 \end{itemize}
-\section{Boundary Layers in a Free Surface}
+\section{Free-Surface Flows}
+\subsection{Boundary Layers in a Free Surface}
 At a free surface, the no-slip condition $\vec u = \vec U$ is replaced by the condition of no tangential stress, $\vec t \cdot \sigma\vec n = 0$. Potential flow, the leading-order outer solution, will typically not satisfy this condition (because it involves viscosity, and the Euler limit ignores viscosity), so we must ``fix'' the solution with a boundary layer near the free surface.
 
 In IB Fluid Dynamics, we considered water waves with a free surface $z = \zeta(x, t) = A\cos(kx-\omega t)$, and $u = \nabla \phi$. The stress is:
@@ -442,16 +443,16 @@ which, at the free surface where $\frac{\partial \phi}{\partial z} = \frac{\part
     \end{equation*}
     Then the stress at the boundary for an Euler solution is:
     \begin{equation*}
-        \sigma_{r\theta} = \mu \frac r 2 \frac{\partial }{\partial r} \left(\frac{u_\theta}{r}\right) = -\frac{3\mu}2 \frac{U\sin \theta}{a} \neq 0
+        \sigma_{r\theta} = \mu r \frac{\partial }{\partial r} \left(\frac{u_\theta}{r}\right) = -\frac{3\mu U\sin \theta}{a} \neq 0
     \end{equation*}
     
-    Therefore, we need a boundary layer to satisfy the stress-free condition. However, we only need a small change $\Delta u$: viscous stress scales like $\mu \frac U L$ in the outer flow which is cancelled by a change that scales like $\mu \frac{\Delta U}{\delta}$ in the boudnary layer on the boundary. Therefore, $\Delta U \sim U \frac{\delta}{L}$ with $\delta \sim \sqrt{\frac{\nu L}{U}}$. That is,
+    Therefore, we need a boundary layer to satisfy the stress-free condition. However, we only need a small change $\Delta u$: viscous stress scales like $\mu \frac U L$ in the outer flow which is cancelled by a change that scales like $\mu \frac{\Delta U}{\delta}$ in the boundary layer on the boundary. Therefore, $\Delta U \sim U \frac{\delta}{L}$ with $\delta \sim \sqrt{\frac{\nu L}{U}}$. That is,
     \begin{equation*}
         \Delta U \sim U \Re^{-\frac12} \ll U
     \end{equation*}
     This is a very weak effect, so we can linearise the boundary layer equations. Furthermore, we find that there is no separation as there would be for a rigid sphere.
 \end{example}
-\section{Dissipation}
+\subsection{Dissipation}
 Recall that dissipation is given by $2\mu \int e_{ij}e_{ij} dV$. We can split this into the bulk and the boundary layer:
 \begin{equation*}
     D = 2\mu \int_{BL} e_{ij} e_{ij} dV + 2\mu \int_{bulk} e_{ij} e_{ij} dV
@@ -464,7 +465,7 @@ For a rigid surface, these contributions are:
 so in flows with rigid boundaries, the dissipation is dominated by the contribution from the boundary layers.
 
 For a free surface, we find that the boundary layer term is now at most $\mu \left(\frac U L\right)^2 \delta L^2 = \mu U^2 L \frac{\delta}{L} \ll \mu U^2$. This is because the shear rate in the boundary layer is at most that of the Euler solution (and by design decreases to zero at the boundary), so the scaling difference is due to the much smaller volume on which boundary-layer dissipation occurs. That is, dissipation here is dominated by the bulk and so we can ignore the boundary layer (for most applications).
-\section{Drag on a Steadily Rising Bubble}
+\subsection{Drag on a Steadily Rising Bubble}
 \begin{figure}
     \centering
     \tikzpicname{RisingBubble}
@@ -490,7 +491,7 @@ In steady state, the rate of working by buoyancy is $\vec{F} \cdot \vec{U}$ and 
 \begin{equation*}
     2\mu \int_{r > a} e_{ij} e_{ij} dV.
 \end{equation*}
-From IB Fluid Dynamics, we have potential flow outside the bubble given by:
+Work in the frame in which the fluid is stationary, at $t=0$ when the origin coincides with the centre of the bubble. From IB Fluid Dynamics, we have potential flow outside the bubble given by:
 \begin{align*}
     u &= \nabla \phi, \nabla^2 \phi = 0 \\
     \frac{\partial \phi}{\partial n} &= \vec{U} \cdot \vec{n} \text{ on } r = a \\

@@ -5,9 +5,34 @@ Many steady laminar flows are unstable at sufficiently high $\Re$ due to advecti
 
 We proceed by perturbation analysis. Starting with a steady base flow, we add a small perturbation and see whether the perturbations grow (and if so, which grow fastest) or decay (which means the flow is stable).
 \section{Kelvin-Helmholtz Instability}
+\begin{figure}
+    \centering
+    \tikzpicname{KelvinHelmholtz}
+    \begin{tikzpicture}[scale=1]
+        % Interface
+        \draw[thick] (0, 0) node[left] {$y = 0$} -- (7, 0);
+
+        % Velocity profiles, measured from the dash-dotted line
+        \draw[blue, dash dot] (3, -1.8) -- (3, 1.9);
+        \draw[blue, thick] (3.7, 0) -- (3.7, 2) node[pos=1, above left] {$U_1$};
+        \draw[blue, thick] (3.35, 0) -- (3.35, -1.7) node[pos=1, below] {$U_2$};
+
+        \foreach \y in {0.9, 1.5} {
+            \draw[blue, ->] (3, \y) -- (3.7, \y);
+        }
+        \foreach \y in {-0.45, -1.25} {
+            \draw[blue, ->] (3, \y) -- (3.35, \y);
+        }
+
+        % Axes
+        \draw[<->] (8.2, 0.8) node[right] {$y$} -- (8.2, 0) -- (9, 0) node[right] {$x$};
+    \end{tikzpicture}
+    \caption{Diagram of the Kelvin-Helmholtz setup}
+\end{figure}
+
 Consider a simple example of 2D, inviscid, unidirectional, piecewise uniform flow. Let there be a boundary at $y = 0$, with fluid of speed $U_1$ above and of speed $U_2 < U_1$ below. See figure~\ref{figKelvinHelmholtz}. Ignore the details of thin viscous boundary layers between the fluids. Perturb the interface between the flows to $y = \eta(x, t)$. This produces perturbation flows in each of the fluids. We assume that these are also potential flows:
 \begin{equation*}
-    vec u(\vec x) =
+    \vec u(\vec x) =
     \begin{cases}
         (U_1, 0) + \nabla \phi_1 & y > \eta \\
         (U_2, 0) + \nabla \phi_2 & y < \eta
@@ -17,7 +42,7 @@ Incompressibility gives $\nabla^2 \phi_1 = \nabla^2 \phi_2 = 0$, and we also nee
 \begin{equation*}
     \left|\frac{\partial \eta}{\partial x}\right| \ll 1 \implies \left|\nabla \phi\right| \ll U
 \end{equation*}
-The kinematic boundary condition is $\frac{D}{D t} (\eta(x, t) - y) = 0$ which expands to:
+The kinematic boundary condition is $\frac{D}{D t} (\eta(x, t) - y) = 0$ which gives:
 \begin{equation*}
     \frac{\partial \eta}{\partial t} + \left(U + \frac{\partial \phi}{\partial x}\right) \frac{\partial \eta}{\partial x} = \frac{\partial \phi}{\partial y}
 \end{equation*}
@@ -35,9 +60,9 @@ where both are evaluated at $y = 0$ rather than $y = \eta$.
 
 The dynamic boundary condition is simply pressure matching, $p_1 = p_2$ at $y = \eta(x, t)$. For inviscid, irrotational fluids, as we saw in IB Fluid Dynamics, 
 \begin{equation*}
-    \rho \frac{\partial \phi}{\partial t} + \rho |\vec u|^2 + p + \chi = f(t) \text{ independent of $x$}.
+    \rho \frac{\partial \phi}{\partial t} + \frac12\rho |\vec u|^2 + p + \chi = f(t) \text{ independent of $x$}.
 \end{equation*}
-We know $|\vec u|^2 + 2U \frac{\partial \phi}{\partial x} + |\nabla \phi|^2$ and since $\frac12 \rho U^2$ is constant we can absorb it into $f(t)$. Linearising and moving onto $y = 0$ (by Taylor expansion),
+We know $|\vec u|^2 = U^2 + 2U \frac{\partial \phi}{\partial x} + |\nabla \phi|^2$ and since $\frac12 \rho U^2$ is constant we can absorb it into $f(t)$. Linearising and moving onto $y = 0$ (by Taylor expansion),
 \begin{align*}
     \rho_1 \frac{\partial \phi_1}{\partial t} + \rho_1 U_1 \frac{\partial \phi_1}{\partial x} + p_1 + \rho_1 g \eta &= f_1(t) \\
     \rho_2 \frac{\partial \phi_2}{\partial t} + \rho_2 U_2 \frac{\partial \phi_2}{\partial x} + p_2 + \rho_2 g \eta &= f_2(t)
@@ -85,9 +110,91 @@ This sort of unbounded growth rate as $k \to \infty$ is due to the fact that the
 
 The reason for this instability can be understood by considering figure~\ref{figInstabilityPressures}. This is in the frame of reference of average velocity $\frac{U_1 + U_2}{2}$. If there is a small disturbance in the medium, then the fluid above the disturbance will move faster (streamlines move closer together), which causes a pressure drop. This pressure drop forces the boundary upwards further and results in growing waves.
 
-Alternatively, we can consider advection of vorticity (see figure~\ref{figInstabilityVorticity}). On the peaks, the velocity will speed up and in the troughs it will slow down. The difference in velocity is therefore the same on both sides of the boundary, and so vorticity is advected away from point $B$ and accumulates at $A$ and $C$. The action of this vorticity is to pull the crest upwards and pull the trough downwards.
+Alternatively, we can consider advection of vorticity (see figure~\ref{figInstabilityVorticity}). On the peaks, the velocity will speed up and in the troughs it will slow down. The jump in velocity is therefore the same on both sides of the boundary, and so vorticity is advected away from point $B$ and accumulates at $A$ and $C$. The action of this vorticity is to pull the crest upwards and pull the trough downwards.
+
 
 Though we have just done a linear analysis, this continues in to the nonlinear regime to produce "Kelvin-Helmholtz Billows" as in figure~\ref{figKelvHelmBillows}.
+
+\begin{figure}[p]
+    \centering
+    \tikzpicname{InstabilityPressures}
+    \begin{tikzpicture}[scale=0.8]
+        % Perturbed interface: crest at x = 0, trough at x = 5
+        \draw[thick, domain=-2.2:7.5, samples=100] plot (\x, {cos(36 * \x)});
+
+        % Streamlines bunching together above the crest
+        \draw[blue, ->] (-2.6, 1.3) to[out=3, in=180] (-1.05, 1.4);
+        \draw[blue, ->] (-2.6, 0.85) to[out=18, in=188] (-1, 1.22);
+        \draw[blue, ->] (-2.55, 0.45) to[out=28, in=195] (-0.95, 1.05);
+
+        % Forces on the interface
+        \draw[red, double, double distance=2pt, -{Implies}] (0, 0.45) -- (0, 1.65);
+        \draw[red, double, double distance=2pt, -{Implies}] (5, -0.45) -- (5, -1.65);
+
+        % Perturbed velocities and pressures at the crest
+        \node[blue] at (-0.45, 1.4) {$u_+$};
+        \node at (0.45, 1.4) {$p_-$};
+        \node[blue] at (-0.45, 0.6) {$u_-$};
+        \node at (0.45, 0.6) {$p_+$};
+
+        % Perturbed velocities and pressures at the trough
+        \node[blue] at (4.55, -0.6) {$u_-$};
+        \node at (5.45, -0.6) {$p_+$};
+        \node[blue] at (4.55, -1.4) {$u_+$};
+        \node at (5.45, -1.4) {$p_-$};
+
+        % Base flow in the frame moving with the average velocity
+        \draw[blue, ->] (1.7, 2.1) -- (2.8, 2.1)
+            node[right] {$\dfrac{U_1 - U_2}{2}$};
+        \draw[blue, <-] (1.2, -2.3) -- (2.6, -2.3)
+            node[right] {$\dfrac{U_1 - U_2}{2}$};
+    \end{tikzpicture}
+    \caption{Diagram of the pressure mechanism of the instability}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \tikzpicname{InstabilityVorticity}
+    \begin{tikzpicture}[scale=0.8]
+        % Perturbed interface: trough at x = 2, crest at x = 6
+        \draw[thick, domain=-1:9, samples=100] plot (\x, {-0.8 * sin(45 * \x)});
+
+        % Advection of vorticity along the interface, away from B
+        \draw[blue, ->, domain=4.5:7.1, samples=40] plot (\x, {0.25 - 0.8 * sin(45 * \x)});
+        \draw[blue, ->, domain=3.5:0.9, samples=40] plot (\x, {-0.25 - 0.8 * sin(45 * \x)});
+
+        % Accumulated (clockwise) vorticity
+        \foreach \x in {0, 8} {
+            \draw[red, thick, ->] (\x, 0) ++(160:0.5) arc[start angle=160, end angle=-150, radius=0.5];
+        }
+
+        % Motion induced by the accumulated vorticity
+        \draw[red, thick, ->] (6, 1.2) -- (6, 1.9);
+        \draw[red, thick, ->] (2, -1.2) -- (2, -1.9);
+
+        % Labelled points
+        \foreach \x/\name in {0/A, 4/B, 8/C} {
+            \fill (\x, 0) circle [radius=0.05];
+        }
+        \node[above] at (0, 0.5) {$A$};
+        \node[above left] at (4, 0) {$B$};
+        \node[above] at (8, 0.5) {$C$};
+
+        % Base flow in the frame moving with the average velocity
+        \draw[blue, ->] (2, 1.7) -- (3.1, 1.7)
+            node[right] {$\dfrac{U_1 - U_2}{2}$};
+        \draw[blue, <-] (4.5, -1.7) -- (5.6, -1.7)
+            node[right] {$\dfrac{U_1 - U_2}{2}$};
+    \end{tikzpicture}
+    \caption{Diagram of the vorticity mechanism of the instability}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\textwidth]{{Assets/KelvHelmBillows}}
+    \caption{Formation of Kelvin-Helmholtz billows}
+    \label{figKelvHelmBillows}
+\end{figure}
 \section{Effects of Gravity and Surface Tension}
 \subsection{Stabilisation of Long Waves by Gravity}
 Suppose that $\rho_1 < \rho_2$ in the above. \Eqnref{eqnDBCSimple} becomes:
@@ -97,11 +204,11 @@ Suppose that $\rho_1 < \rho_2$ in the above. \Eqnref{eqnDBCSimple} becomes:
 \end{equation}
 We can eliminate $B_1$ and $B_2$ as we did before to get a quadratic in $\sigma$:
 \begin{equation*}
-    \rho_1 (\sigma + ikU_1)^2 + \rho_2(\sigma + i k U_2) + (\rho_2 - \rho_1) gk = 0
+    \rho_1 (\sigma + ikU_1)^2 + \rho_2(\sigma + i k U_2)^2 + (\rho_2 - \rho_1) gk = 0
 \end{equation*}
 Then (after lots of algebra):
 \begin{equation}
-    \sigma = -ik \frac{\rho_1 U_1 + \rho_2 U_2}{\rho_1 + \rho_2} \pm k\left(\frac{k \sqrt{\Delta}}{\rho_1 + \rho_2}\right)
+    \sigma = -ik \frac{\rho_1 U_1 + \rho_2 U_2}{\rho_1 + \rho_2} \pm k\left(\frac{\sqrt{\Delta}}{\rho_1 + \rho_2}\right)
     \label{eqnSigmaSoln}
 \end{equation}
 where $\Delta = \rho_1\rho_2 (U_1 - U_2)^2 - (\rho_2^2 - \rho_1^2) \frac{g}{k}$. Then if $\Delta > 0$,
@@ -130,7 +237,7 @@ The dynamic boundary condition~\ref{eqnDBCSimple} becomes:
 \end{equation}
 Eliminating $B_1$ and $B_2$ gives a quadratic equation in $\sigma$, which has the same form as \eqnref{eqnSigmaSoln} but now with:
 \begin{equation*}
-    \Delta = \rho_1\rho_2 (U_1 0 U_2)^2 - (\rho_1 + \rho_2) \left[\frac{(\rho_2 - \rho_1)g}{k} + \gamma k\right]
+    \Delta = \rho_1\rho_2 (U_1 - U_2)^2 - (\rho_1 + \rho_2) \left[\frac{(\rho_2 - \rho_1)g}{k} + \gamma k\right]
 \end{equation*}
 Then if $\rho_1 = \rho_2$, surface tension (on its own) stabilises short waves with:
 \begin{equation*}
@@ -142,7 +249,7 @@ Now if $\rho_1 < \rho_2$ and we have surface tension, we take the minimum value 
 \end{equation*}
 so we can have stability at all wave numbers if:
 \begin{equation*}
-    (U_1 - U_2)^2 < 2 \left(\frac{1}{\rho_1} + \frac{1}{\rho_2}\right) \sqrt{(\rho_1 - \rho_2) g\gamma}.
+    (U_1 - U_2)^2 < 2 \left(\frac{1}{\rho_1} + \frac{1}{\rho_2}\right) \sqrt{(\rho_2 - \rho_1) g\gamma}.
 \end{equation*}
 If not, we expect a range of wave numbers $k$ to be unstable.
 \end{document}
