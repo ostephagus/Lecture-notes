@@ -76,7 +76,7 @@ The Prandtl limit concerns the details of the flow in these thin layers and lead
     \begin{equation*}
         \frac{e^{-x} - e^{-\frac x \epsilon}}{1-\epsilon}
     \end{equation*}
-    We see that there is a layer of width $O(\epsilon$) near the origin where $y \propto x$, and far from the origin we see $y \propto e^{-x}$. We will also see how to solve this with the two limiting procedures.
+    We see that there is a layer of width $O(\epsilon)$ near the origin where $y \propto x$, and far from the origin we see $y \propto e^{-x}$. We will also see how to solve this with the two limiting procedures.
 
     In the ``Euler limit'', set $\epsilon = 0$ to get $y = e^{-x} + A$. We can only get one boundary condition to work, $y(\infty) = 0$, which requires $A = 0$. The fact that we cannot get the $y(0)$ boundary condition suggests we need a layer on which $y''$ is large.
 
@@ -188,7 +188,7 @@ and by cancelling $\delta$, we get the ODE:
 \begin{equation*}
     -\frac12 f(\eta) f''(\eta) = f'''(\eta)
 \end{equation*}
-with boundary conditions $f(0) = f'(0) = 0$, $f'(\eta) \to 1$ as $\eta \to\infty$. This must be solved numerically and the shooting method discussed in example~\ref{exStagnationPoint} is appropriate. The numerical solution for $f'$ gets within $1\%$ of its limit $1$ by $\eta = 5$, and thereafter tends to $1$ exponentially. It also has $f \sim \eta - 1.72$ as $\eta \to \infty$, which means:
+with boundary conditions $f(0) = f'(0) = 0$, $f'(\eta) \to 1$ as $\eta \to\infty$. This must be solved numerically, and the shooting method discussed in example~\ref{exStagnationPoint} is appropriate. The numerical solution for $f'$ gets within $1\%$ of its limit $1$ by $\eta = 5$, and thereafter tends to $1$ exponentially. It also has $f \sim \eta - 1.72$ as $\eta \to \infty$, which means:
 \begin{equation*}
     v = \frac12 \frac{U\delta}{x}(\eta f'(\eta) - f(\eta)) \sim 0.86 \frac{U\delta}{x} = 0.86 \sqrt{\frac{\nu U}{x}}
 \end{equation*}
