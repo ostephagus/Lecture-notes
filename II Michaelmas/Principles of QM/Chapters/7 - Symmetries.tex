@@ -5,7 +5,7 @@
 \begin{definition}{Transformation}
     Given a unitary operator $U$, define a \underline{transformation} of a quantum system to be either a map of states:
     \begin{equation*}
-        \state \mapsto U\state,\qquad \ket{\phi} \mapsto \ket{\phi}U^\dagger
+        \state \mapsto U\state,\qquad \bra{\phi} \mapsto \bra{\phi}U^\dagger
     \end{equation*}
     or a map of operators:
     \begin{equation*}
@@ -15,7 +15,7 @@
 \begin{remarks}
     \item Mapping state and mapping operators are equivalent because inner products of states are unchanged. However, matrix elements do change in general:
         \begin{equation*}
-            \opbraket \phi A \psi \mapsto \opbraket\phi{U^dagger A U}\psi.
+            \opbraket \phi A \psi \mapsto \opbraket\phi{U^\dagger A U}\psi.
         \end{equation*}
     \item Unlike changing pictures we change states or operators but not both.
 \end{remarks}
@@ -267,7 +267,7 @@ For $j = \frac12$, we have states $\ket{\frac12~\frac12}$ and $\ket{\frac12~-\fr
 \end{equation*}
 and the property $(\vec{n} \cdot \sigma)^2 = 1$. This allows us to compute the rotation operator explicitly for any $\theta, \vec n$:
 \begin{equation*}
-    U(\vec\theta) = \exp\left(-\frac i \hbar \theta \vec{n} \cdot \vec{J}\right) = \exp\left(\frac{i\theta}{2} \vec{n} \cdot \sigma\right)
+    U(\vec\theta) = \exp\left(-\frac i \hbar \theta \vec{n} \cdot \vec{J}\right) = \exp\left(-\frac{i\theta}{2} \vec{n} \cdot \sigma\right)
 \end{equation*}
 On Ex3Q3, we see that this is:
 \begin{equation*}
@@ -275,9 +275,9 @@ On Ex3Q3, we see that this is:
 \end{equation*}
 The effect of rotation on a general state $\ket\chi$ is:
 \begin{equation*}
-    \ket\chi \mapsto \left(\cos\frac\theta2 - i \vec{n} \cdot \sigma\right) \ket\chi
+    \ket\chi \mapsto \left(\cos\frac\theta2 - i \vec{n} \cdot \sigma \sin\frac\theta2\right) \ket\chi
 \end{equation*}
-Note the $\frac\theta2$ in these expressions. This means that under a rotation of $\theta = 2\pi$, we see $\ket\chi \mapsto -\ket\chi$, which does not change the physical contents of the state but it does change it mathematically. This shows why spin $\frac12$ cannot be realised in terms of eigenstates if $\vec L^2$ and $L_3$. We have to rotate by a multiple of $4\pi$ to leave the state unchanged.
+Note the $\frac\theta2$ in these expressions. This means that under a rotation of $\theta = 2\pi$, we see $\ket\chi \mapsto -\ket\chi$, which does not change the physical contents of the state but it does change it mathematically. This shows why spin $\frac12$ cannot be realised in terms of eigenstates of $\vec L^2$ and $L_3$. We have to rotate by a multiple of $4\pi$ to leave the state unchanged.
 \section{Reflections and Parity}
 Parity, or spatial inversion, is given by the transform:
 \begin{equation*}
@@ -316,26 +316,18 @@ As well as the notion of spin, there is also a notion of intrinsic parity, where
 \begin{equation*}
     U\ket a = \eta_a \ket a,\qquad \eta_a = \pm 1
 \end{equation*}
-This does not arise solely from some internal structure. In general, we see that for a system of particles there is a notion of total parity which is a product of the spatial parity and all the internal parities.
+This does not arise solely from some internal structure. In general, we see that for a system of particles there is a notion of total parity which is a product of the spatial parity (parity of the wavefunction) and all the internal parities.
 For example, consider particles $a$ and $b$ with relative position $\vec{x}$ in an angular momentum state $\psi_{lm}(\vec{x})$. Then the total parity is $(-1)^l \eta_a \eta_b$. Here $\eta_a$ is the intrinsic parity of the particle $a$.
 
-Parity gives rise to a multiplicative conservation law, but it not a symmetry of weak interactions responsible for phenomena like beta decay.
+Parity gives rise to a multiplicative conservation law, but it is not a symmetry of weak interactions responsible for phenomena like beta decay.
 
-\begin{example}[Example use of conservation laws and intrinsic parity]
-    Consider an interaction where a pion and a deuteron decay into two neutrons. The spin of the pion is zero and the spin of the deuteron is 1. The spin of the neutrons are each $\frac12$. Suppose this is mediated by the strong force, so parity must be conserved as well as spin.
+\begin{example}[Use of conservation laws]
+    Consider a strong interaction of a pion and deuteron that produces two neutrons. Suppose that the spin of the pion is $0$, the spin of the deuteron is $1$ and the spins of both the neutrons are $\frac12$. Let the intrinsic parities of the deuteron and neutrons be $1$, and let the initial setup have zero orbital angular momentum.
 
-    Suppose the system before interaction ($\pi d$) has zero orbital angular momentum. The total spin will be $1$ and so the total angular momentum will be $j = 1$.
+    There is only one way to combine a spin-$0$ particle with a spin-$1$ particle, giving a total spin before interaction of $1$. Combining this with $l=0$ and using the same logic, we get that $j = 1$ before the interaction.
 
-    Now consider the system after interaction ($nn$). The orbital angular momentum is to be determined, but note that the spatial part of the state is $(-1)^l$. 
+    The total angular momentum number $j$ must be conserved. After interaction the neutrons can have total spin $0$ or $1$ (combination of two spin-$\frac12$ particles). If the total spin is zero then the orbital angular momentum after interaction must be $l=1$; if the total spin is $1$ then the orbital angular momentum can be $l \in \{0, 1, 2\}$. 
 
-    The total spin is $s = 0$ or $s = 1$. In the case of $s = 0$, we get an antisymmetric spin state so by the Fermi statistic we need $l$ to be even (symmetric spatial state), but then $j = l$ is even which is not allowed (we must conserve $j = 1$).
-
-    We must therefore have $s = 1$, and choose a symmetric spin state, so that we have $l$ odd. Therefore, we have $j = l = s = 1$.
-
-    Now considering parity, equating either side gives:
-    \begin{equation*}
-        (-1)^0 \eta_\pi \eta_d = (-1)^1 \eta_n^2 = -1
-    \end{equation*}
-    and so if $\eta_d = 1$ then we require $\eta_\pi = -1$.
+    We can now apply Fermi-Dirac statistics: we need the RHS to be antisymmetric under exchange of neutrons. $s = 0$ is antisymmetric, and $s = 1$ has all symmetric states. The spatial part gives a contribution $(-1)^l$ when swapping particles, and we conclude that the only possibility from the above is $s = l = 1$. Finally, the total parity of the RHS is $-1$ (due to the contribution from $l = 1$), and for strong interactions parity is conserved which means $\eta_\pi = -1$.
 \end{example}
 \end{document}
